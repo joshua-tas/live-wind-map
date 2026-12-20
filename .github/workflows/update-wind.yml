@@ -1,0 +1,51 @@
+name: Update wind data
+
+# GitHub's own cron is unreliable on small repos (it can skip an hour or more), so each run keeps going for ~55 minutes,
+# sampling every ~5 minutes, then starts the next run itself. The cron line is only a safety net to restart the chain.
+on:
+  schedule:
+    - cron: "6,36 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-wind
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install jq
+        run: sudo apt-get update -q && sudo apt-get install -y -q jq
+      - name: Sample every ~5 minutes
+        run: |
+          git config user.name "wind-bot"
+          git config user.email "wind-bot@users.noreply.github.com"
+          python3 scripts/cwop_listen.py 3400 > /tmp/cwop.log 2>&1 &
+          LISTENER=$!
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            bash scripts/fetch-bom.sh || true
+            bash scripts/fetch-rems.sh || true
+            bash scripts/fetch-pv.sh || true
+            bash scripts/fetch-cwop.sh || true
+            bash scripts/log-data.sh || true
+            if [ "$i" -eq 10 ]; then python3 scripts/build-rose.py || true; fi
+            git add data
+            if ! git diff --cached --quiet; then
+              git commit -m "Update data"
+              git pull --rebase --autostash -q || true
+              git push -q || { git pull --rebase -q && git push -q; } || true
+            fi
+            if [ "$i" -lt 10 ]; then sleep 280; fi
+          done
+          kill $LISTENER 2>/dev/null || true
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-wind.yml --repo "$GITHUB_REPOSITORY"
