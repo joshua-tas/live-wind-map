@@ -1050,7 +1050,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-20T15:06:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.5,6.6,281
 2026-12-20T15:06:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,7.5,10.1,178
 2026-12-20T15:07:00Z,bom,94619,Hobart Airport,-42.8333,147.5119,5,7,135
+2026-12-20T15:09:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,8.6,10.4,217
 2026-12-20T15:09:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,8.1,10.4,180
+2026-12-20T15:09:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,12.4,14.1,174
+2026-12-20T15:09:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,4.3,6.4,254
+2026-12-20T15:09:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,8.2,11.6,180
 2026-12-20T15:10:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.19,,346
 2026-12-20T15:10:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.25,,330
 2026-12-20T15:10:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.54,,330
@@ -1082,3 +1086,37 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-20T15:12:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,3.6,5.5,298
 2026-12-20T15:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,8.2,11.6,174
 2026-12-20T15:15:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,0.0,0.9,155
+2026-12-20T15:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,4.2,6.2,274
+2026-12-20T15:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,5.4,6.9,261
+2026-12-20T15:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.2,5.5,292
+2026-12-20T15:18:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,4.7,6.2,278
+2026-12-20T15:18:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,8.5,9.9,218
+2026-12-20T15:18:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,7.5,9.9,184
+2026-12-20T15:18:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,11.7,13.5,169
+2026-12-20T15:18:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,5.4,7.1,266
+2026-12-20T15:18:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,5.4,6.7,262
+2026-12-20T15:18:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.4,5.5,293
+2026-12-20T15:18:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,6.7,10.5,164
+2026-12-20T15:20:00Z,bom,94619,Hobart Airport,-42.8333,147.5119,5,7,135
+2026-12-20T15:20:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.20,,360
+2026-12-20T15:20:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.22,,354
+2026-12-20T15:20:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.60,,327
+2026-12-20T15:20:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.12,,23
+2026-12-20T15:20:00Z,rems_cur1,rc604,Tasman Bridge South,-42.8673,147.3469,0.10,,130
+2026-12-20T15:20:00Z,rems_cur1,rc619,Risdon,-42.8349,147.3267,0.50,,328
+2026-12-20T15:20:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.15,,57
+2026-12-20T15:20:00Z,rems_cur2,rc604,Tasman Bridge South,-42.8673,147.3469,0.22,,21
+2026-12-20T15:20:00Z,rems_cur2,rc619,Risdon,-42.8349,147.3267,0.74,,325
+2026-12-20T15:20:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.17,,355
+2026-12-20T15:20:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.27,,352
+2026-12-20T15:20:00Z,rems_tide,rt616,Low Head tide gauge,-41.0676,146.7979,1.13,1.17,
+2026-12-20T15:20:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.17,1.17,
+2026-12-20T15:20:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,2,3,133
+2026-12-20T15:20:00Z,rems_wind,rw602,Hobart Port Tower,-42.8831,147.3398,2,2,130
+2026-12-20T15:20:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,2,2,126
+2026-12-20T15:20:00Z,rems_wind,rw608,Low Head,-41.0671,146.798,5,6,111
+2026-12-20T15:20:00Z,rems_wind,rw609,Port Admin (Bell Bay),-41.135,146.8696,2,4,62
+2026-12-20T15:20:00Z,rems_wind,rw610,Long Reach,-41.163,146.9192,4,4,180
+2026-12-20T15:20:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,3,3,44
+2026-12-20T15:20:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,3,4,128
+2026-12-20T15:20:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,1,2,206
