@@ -2866,13 +2866,18 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-20T19:24:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.5,5.4,342
 2026-12-20T19:24:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,4.3,5.9,101
 2026-12-20T19:27:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,5.6,6.8,328
+2026-12-20T19:27:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,5.2,6.8,319
 2026-12-20T19:27:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,7.8,8.7,73
+2026-12-20T19:27:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,3.5,6,93
+2026-12-20T19:27:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,3.9,5.8,352
 2026-12-20T19:27:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,4.7,5.7,345
 2026-12-20T19:27:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.4,5.2,344
+2026-12-20T19:27:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,4,5.2,97
 2026-12-20T19:28:00Z,bom,95966,Launceston Airport,-41.5476,147.2156,3,4,0
 2026-12-20T19:30:00Z,bom,94619,Hobart Airport,-42.8333,147.5119,5,9,337.5
 2026-12-20T19:30:00Z,bom,94759,Terrey Hills,-33.6908,151.2253,4,5,0
 2026-12-20T19:30:00Z,bom,94766,Canterbury Racecourse,-33.9057,151.1134,0,2,
+2026-12-20T19:30:00Z,bom,94767,Sydney Airport,-33.9465,151.1731,5,6,337.5
 2026-12-20T19:30:00Z,bom,94768,Sydney Observatory Hill,-33.8593,151.2048,3,,270
 2026-12-20T19:30:00Z,bom,94769,Fort Denison,-33.8551,151.2254,3,4,270
 2026-12-20T19:30:00Z,bom,94780,Little Bay,-33.9829,151.2502,3,5,292.5
@@ -2938,8 +2943,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-20T19:30:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,3,4,154
 2026-12-20T19:30:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,9,11,7
 2026-12-20T19:30:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,8,9,32
+2026-12-20T19:31:00Z,bom,94865,Laverton,-37.8565,144.7565,3,4,270
 2026-12-20T19:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,4.8,6.9,325
 2026-12-20T19:33:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,7.8,8.9,87
+2026-12-20T19:33:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,4.1,5.1,352
+2026-12-20T19:33:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,3.5,4.6,334
 2026-12-20T19:36:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,4.6,6.9,316
 2026-12-20T19:36:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,4.5,6.2,324
 2026-12-20T19:36:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,7.9,8.9,90
@@ -2949,6 +2957,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-20T19:36:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,3.7,5,333
 2026-12-20T19:36:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,5,6.1,98
 2026-12-20T19:39:00Z,bom,95966,Launceston Airport,-41.5476,147.2156,3,4,0
+2026-12-20T19:39:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,8.2,9.4,89
 2026-12-20T19:40:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.21,,104
 2026-12-20T19:40:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.18,,145
 2026-12-20T19:40:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.27,,154
@@ -2971,3 +2980,12 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-20T19:40:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,3,3,118
 2026-12-20T19:40:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,9,12,13
 2026-12-20T19:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,8,10,25
+2026-12-20T19:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,4.4,5.7,306
+2026-12-20T19:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,3.7,5.7,318
+2026-12-20T19:42:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,8.8,10.2,89
+2026-12-20T19:42:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,2.9,4.1,62
+2026-12-20T19:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,3.8,5.9,348
+2026-12-20T19:42:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,3.1,4.6,337
+2026-12-20T19:42:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,3.9,4.9,339
+2026-12-20T19:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,5.1,6.6,92
+2026-12-20T19:45:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,0.0,0.0,105
