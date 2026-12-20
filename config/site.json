@@ -938,5 +938,15 @@
    }
   ]
  },
- "visitLog": ""
+ "visitLog": "",
+ "beacon": {
+  "name": "RGYC No. 10 Beacon (Hopetoun #10)",
+  "id": "beacon10",
+  "logName": "RGYC No.10 Beacon",
+  "lat": -38.12328,
+  "lon": 144.40202,
+  "page": "https://rgyc.com.au/wind/10_beacon.htm",
+  "img": "https://rgyc.com.au/wind/10_beacon.jpg",
+  "area": "corio"
+ }
 }

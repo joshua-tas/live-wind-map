@@ -291,6 +291,7 @@ if(HAS_WIND)addLayer("tpw","Port-authority wind (TasPorts)","Measured · live, ~
 if(CFG.bom&&CFG.bom.stations.length)addLayer("bom","BOM stations","Measured · updated via GitHub Action");
 if(CFG.pv&&CFG.pv.stations.length)addLayer("pv","Ports Victoria","Measured · via GitHub Action");
 if(CFG.cwop&&CFG.cwop.stations.length)addLayer("cwop","CWOP citizen stations","Measured · citizen weather, ~15 min");
+if(CFG.beacon)addLayer("beacon","RGYC No. 10 Beacon","Measured · club display, read by our Action");
 if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
 if(HAS_TIDE)addLayer("tide","Tide gauges (TasPorts)","Measured · live");
 if(OM_GRID.length)addLayer("om","Forecast model arrows (Open-Meteo)","Modelled, not measured · off by default");
@@ -459,6 +460,27 @@ async function loadCWOP(){
   }catch(e){setInfo("cwop","Waiting for the first report (about every 15 min)");return false}
 }
 
+/* ---------- RGYC beacon: data/rgyc.json + data/rgyc_hist.json + live image ---------- */
+async function loadBeacon(){
+  const g=layers.beacon.group;g.clearLayers();
+  const get=async f=>{try{const r=await fetch(f+"?"+Date.now());return r.ok?await r.json():null}catch(e){return null}};
+  const [d,hist]=await Promise.all([get("data/rgyc.json"),get("data/rgyc_hist.json")]);
+  const series=(hist||[]).map(x=>({t:new Date(x.t),kn:x.kn,gust:x.gust,dir:x.dir}));
+  const extra=`${link(CFG.beacon.page,"Club page")}<img class="live" src="${CFG.beacon.img}?${Date.now()}" alt="Live beacon display">`
+    +`<div class="note">Our GitHub Action tries to read this display about every 15 min, but the club’s website sometimes blocks it – when that happens you see the live image above and the last good reading is used until it goes stale. “Gust” is the club display’s 10-minute maximum.</div>`;
+  const ok=d&&d.ok&&d.kn!=null&&ageMin(d.time)<=STALE_MIN;
+  const base={name:CFG.beacon.name,lat:CFG.beacon.lat,lon:CFG.beacon.lon,series,extra,res24:"Readings taken by our Action – gaps are normal.",res1:"Readings taken by our Action."};
+  if(ok){
+    addLoc("beacon",{...base,kn:d.kn,dir:d.dir,gust:d.gust,time:d.time,kind:`Measured at the beacon · read from the club display${d.source?` (${d.source})`:""}`},false,true);
+    setInfo("beacon",`Measured · ${d.kn.toFixed(1)} kn · ${ago(d.time)}`);
+  }else{
+    L.marker([CFG.beacon.lat,CFG.beacon.lon],{icon:L.divIcon({className:"",iconSize:[0,0],html:'<div class="pin">★</div>'}),zIndexOffset:900})
+     .on("click",e=>{L.DomEvent.stopPropagation(e);openSheet({...base,kind:"Live display from the club (image only – no reading available right now)"});lift([CFG.beacon.lat,CFG.beacon.lon])}).addTo(g);
+    setInfo("beacon","Image only (no recent reading)");
+  }
+  return true;
+}
+
 /* ---------- Ports Victoria wind (OMC PortWeather) via data/pv.json ---------- */
 async function loadPV(){
   if(!layers.pv)return;const g=layers.pv.group;
@@ -482,7 +504,7 @@ async function loadLogs(){
 /* ---------- orchestration ---------- */
 async function loadAll(){
   $("#status").textContent="Updating…";
-  await Promise.all([loadOM(),loadBOM(),loadPV(),loadCWOP(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
+  await Promise.all([loadOM(),loadBOM(),loadPV(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
   $("#status").textContent="Updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
 }
 loadAll();setInterval(loadAll,5*60*1000);
