@@ -2935,3 +2935,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-20T19:30:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,3,4,154
 2026-12-20T19:30:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,9,11,7
 2026-12-20T19:30:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,8,9,32
+2026-12-20T19:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,4.8,6.9,325
