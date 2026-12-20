@@ -3339,8 +3339,12 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-20T20:30:00Z,bom,95988,Maria Island,-42.6621,148.0179,7,9,0
 2026-12-20T20:30:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,0.9,4.3,101
 2026-12-20T20:30:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,4.2,5.5,358
+2026-12-20T20:30:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,5.4,7.5,345
+2026-12-20T20:30:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,2.5,4.1,55
+2026-12-20T20:30:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,3.4,6.5,6
 2026-12-20T20:30:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,4,5.8,12
 2026-12-20T20:30:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4,6.3,357
+2026-12-20T20:30:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,4.5,7.3,59
 2026-12-20T20:30:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.25,,130
 2026-12-20T20:30:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.25,,151
 2026-12-20T20:30:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.51,,149
@@ -3370,3 +3374,36 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-20T20:33:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,3.7,5.8,14
 2026-12-20T20:33:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.4,6.5,5
 2026-12-20T20:33:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,4.7,7.5,58
+2026-12-20T20:36:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,3.7,5.2,359
+2026-12-20T20:36:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,3.2,4.4,35
+2026-12-20T20:36:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,3.5,6.5,21
+2026-12-20T20:39:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,3.5,4.7,27
+2026-12-20T20:39:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,4.9,6.8,333
+2026-12-20T20:39:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,6,7.3,76
+2026-12-20T20:39:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,2,3.4,85
+2026-12-20T20:39:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,3.8,7,21
+2026-12-20T20:39:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,3.4,5.8,33
+2026-12-20T20:39:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,3.9,7.1,13
+2026-12-20T20:39:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,5.4,7.2,36
+2026-12-20T20:40:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.28,,118
+2026-12-20T20:40:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.24,,141
+2026-12-20T20:40:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.61,,162
+2026-12-20T20:40:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.61,,149
+2026-12-20T20:40:00Z,rems_cur1,rc604,Tasman Bridge South,-42.8673,147.3469,0.64,,161
+2026-12-20T20:40:00Z,rems_cur1,rc619,Risdon,-42.8349,147.3267,0.71,,161
+2026-12-20T20:40:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.11,,110
+2026-12-20T20:40:00Z,rems_cur2,rc604,Tasman Bridge South,-42.8673,147.3469,0.13,,79
+2026-12-20T20:40:00Z,rems_cur2,rc619,Risdon,-42.8349,147.3267,0.42,,162
+2026-12-20T20:40:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.14,,29
+2026-12-20T20:40:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.14,,26
+2026-12-20T20:40:00Z,rems_tide,rt616,Low Head tide gauge,-41.0676,146.7979,3.15,3.22,
+2026-12-20T20:40:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.26,1.30,
+2026-12-20T20:40:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,13,14,335
+2026-12-20T20:40:00Z,rems_wind,rw602,Hobart Port Tower,-42.8831,147.3398,12,12,24
+2026-12-20T20:40:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,14,13,340
+2026-12-20T20:40:00Z,rems_wind,rw608,Low Head,-41.0671,146.798,4,4,187
+2026-12-20T20:40:00Z,rems_wind,rw609,Port Admin (Bell Bay),-41.135,146.8696,2,3,185
+2026-12-20T20:40:00Z,rems_wind,rw610,Long Reach,-41.163,146.9192,2,3,163
+2026-12-20T20:40:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,4,4,114
+2026-12-20T20:40:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,13,14,354
+2026-12-20T20:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,14,16,25
