@@ -5140,9 +5140,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T00:42:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.2,15.4,56
 2026-12-21T00:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,6.2,7.6,66
 2026-12-21T00:45:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,2.2,8,194
+2026-12-21T00:45:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,7,8.7,166
 2026-12-21T00:45:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.2,20.8,2
 2026-12-21T00:45:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,15.1,21.9,6
 2026-12-21T00:45:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,10.6,18.3,18
+2026-12-21T00:45:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,6.5,8.1,65
 2026-12-21T00:48:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,3,8,236
 2026-12-21T00:48:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,7.9,10.9,167
 2026-12-21T00:48:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,1.4,2.1,318
@@ -5173,3 +5175,68 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T00:50:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,6,7,331
 2026-12-21T00:50:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,14,15,171
 2026-12-21T00:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,12,13,229
+2026-12-21T00:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,4.1,11.9,288
+2026-12-21T00:51:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,11.9,19.1,358
+2026-12-21T00:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,14.8,22,358
+2026-12-21T00:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,12.7,19,10
+2026-12-21T00:54:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,7.5,8.8,157
+2026-12-21T00:54:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,0.7,1.4,321
+2026-12-21T00:54:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,13.9,18.2,65
+2026-12-21T00:54:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.5,20.9,2
+2026-12-21T00:54:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,15.6,21.7,355
+2026-12-21T00:54:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,13.1,18.4,16
+2026-12-21T00:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,5.8,7.1,61
+2026-12-21T01:00:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,1.7,6.1,153
+2026-12-21T01:00:00Z,openmeteo,om0,Harbour entrance,-33.77856,151.23135,8.7,21.2,52
+2026-12-21T01:00:00Z,openmeteo,om1,Inner harbour,-33.848858,151.19551,7.9,20.0,54
+2026-12-21T01:00:00Z,openmeteo,om10,Southern bay,-38.207382,144.65587,3.6,13.2,99
+2026-12-21T01:00:00Z,openmeteo,om11,Mornington / Dromana,-38.34798,145.04736,4.9,13.2,344
+2026-12-21T01:00:00Z,openmeteo,om12,Mid bay west,-37.996487,144.55644,7.1,15.6,131
+2026-12-21T01:00:00Z,openmeteo,om13,Mid bay east,-38.066784,145.1144,1.8,3.5,236
+2026-12-21T01:00:00Z,openmeteo,om14,Mordialloc offshore,-37.926186,145.08725,6.1,17.5,327
+2026-12-21T01:00:00Z,openmeteo,om15,Brighton offshore,-37.85589,145.0134,7.5,20.2,344
+2026-12-21T01:00:00Z,openmeteo,om16,Hobsons Bay,-37.85589,144.89276,2.8,3.1,16
+2026-12-21T01:00:00Z,openmeteo,om17,Point Cook offshore,-37.926186,144.72484,3.9,13.0,137
+2026-12-21T01:00:00Z,openmeteo,om18,Bass Strait off Low Head,-40.94903,146.79488,5.7,8.2,12
+2026-12-21T01:00:00Z,openmeteo,om19,Low Head,-41.08963,146.82858,6.4,17.1,343
+2026-12-21T01:00:00Z,openmeteo,om2,Middle Harbour,-33.77856,151.23135,8.7,21.2,52
+2026-12-21T01:00:00Z,openmeteo,om20,Greens Beach,-41.08963,146.82858,6.4,17.1,343
+2026-12-21T01:00:00Z,openmeteo,om21,Lower Tamar,-41.15993,146.90987,5.0,14.8,335
+2026-12-21T01:00:00Z,openmeteo,om22,Long Reach,-41.23023,146.9914,4.3,12.2,333
+2026-12-21T01:00:00Z,openmeteo,om23,Upper Tamar,-41.370827,147.02586,4.3,12.2,356
+2026-12-21T01:00:00Z,openmeteo,om24,Launceston,-41.441124,147.10791,4.6,13.6,336
+2026-12-21T01:00:00Z,openmeteo,om25,Geelong / Corio,-38.13708,144.33961,3.8,12.8,75
+2026-12-21T01:00:00Z,openmeteo,om26,Mid Corio Bay,-38.207382,144.53441,3.9,12.4,71
+2026-12-21T01:00:00Z,openmeteo,om27,Point Wilson (model),-37.996487,144.55644,7.1,15.6,131
+2026-12-21T01:00:00Z,openmeteo,om28,Clifton Springs,-38.207382,144.65587,3.6,13.2,99
+2026-12-21T01:00:00Z,openmeteo,om29,Portarlington,-38.207382,144.65587,3.6,13.2,99
+2026-12-21T01:00:00Z,openmeteo,om3,Parramatta River,-33.77856,151.1194,3.9,12.6,49
+2026-12-21T01:00:00Z,openmeteo,om30,Bay centre-east,-38.207382,144.65587,3.6,13.2,99
+2026-12-21T01:00:00Z,openmeteo,om31,Indented Head,-38.27768,144.4865,4.9,13.8,89
+2026-12-21T01:00:00Z,openmeteo,om32,Barwon Heads,-38.27768,144.36487,3.8,11.9,108
+2026-12-21T01:00:00Z,openmeteo,om33,Derwent entrance,-42.987698,147.23625,4.4,15.6,107
+2026-12-21T01:00:00Z,openmeteo,om34,Storm Bay,-43.057995,147.7232,6.5,17.9,233
+2026-12-21T01:00:00Z,openmeteo,om35,Mid Derwent,-42.9174,147.28487,4.8,15.6,109
+2026-12-21T01:00:00Z,openmeteo,om36,Hobart,-42.8471,147.33334,4.7,14.8,126
+2026-12-21T01:00:00Z,openmeteo,om37,Upper Derwent,-42.8471,147.20001,3.9,13.4,68
+2026-12-21T01:00:00Z,openmeteo,om38,Frederick Henry Bay,-42.8471,147.73334,3.7,15.6,175
+2026-12-21T01:00:00Z,openmeteo,om39,D’Entrecasteaux Channel,-43.198593,147.22389,6.0,17.1,83
+2026-12-21T01:00:00Z,openmeteo,om4,Botany Bay,-33.989456,151.1236,7.1,18.5,52
+2026-12-21T01:00:00Z,openmeteo,om40,Bruny Island north,-43.198593,147.22389,6.0,17.1,83
+2026-12-21T01:00:00Z,openmeteo,om41,Seabreeze – Sydney,-33.848858,151.19551,7.9,20.0,54
+2026-12-21T01:00:00Z,openmeteo,om42,BayWinds – Port Phillip,-38.066784,144.87213,6.2,8.4,142
+2026-12-21T01:00:00Z,openmeteo,om43,Windy.app – Corio Bay,-38.13708,144.33961,3.8,12.8,75
+2026-12-21T01:00:00Z,openmeteo,om44,Seabreeze – Corio / Point Henry,-38.066784,144.38762,5.7,15.4,109
+2026-12-21T01:00:00Z,openmeteo,om45,WillyWeather – Rippleside,-38.13708,144.33961,3.8,12.8,75
+2026-12-21T01:00:00Z,openmeteo,om46,Windguru – Geelong,-38.207382,144.41295,3.1,11.1,51
+2026-12-21T01:00:00Z,openmeteo,om47,WillyWeather – West Channel Pile,-38.207382,144.65587,3.6,13.2,99
+2026-12-21T01:00:00Z,openmeteo,om48,RGYC No. 10 Beacon (Hopetoun #10),-38.066784,144.38762,5.7,15.4,109
+2026-12-21T01:00:00Z,openmeteo,om49,Windfinder – Hobart Airport,-42.8471,147.46667,7.3,19.2,169
+2026-12-21T01:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,13.9,17.7,25
+2026-12-21T01:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,4.7,14.8,126
+2026-12-21T01:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,4.7,14.8,126
+2026-12-21T01:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,4.8,15.6,109
+2026-12-21T01:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,16.7,21.0,28
+2026-12-21T01:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,9.5,22.9,56
+2026-12-21T01:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,5.7,15.4,109
+2026-12-21T01:00:00Z,openmeteo,om9,Port Phillip Heads,-38.207382,144.65587,3.6,13.2,99
