@@ -3633,7 +3633,10 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T21:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,11.1,20.1,354
 2026-12-21T21:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,10.2,11.7,42
 2026-12-21T21:16:48Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,11.7,14,28
+2026-12-21T21:18:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,11.8,14.1,353
 2026-12-21T21:18:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11,16.8,33
+2026-12-21T21:18:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,18.5,26,15
+2026-12-21T21:18:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,17.5,24.5,3
 2026-12-21T21:20:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.25,,111
 2026-12-21T21:20:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.21,,158
 2026-12-21T21:20:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.49,,156
@@ -3664,3 +3667,49 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T21:21:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,16.1,21.5,4
 2026-12-21T21:21:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,12,19.2,355
 2026-12-21T21:21:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,9.6,10.8,44
+2026-12-21T21:24:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,29,39,315
+2026-12-21T21:24:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,16.8,19.1,6
+2026-12-21T21:24:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,12.4,19.6,0
+2026-12-21T21:24:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,12.4,22,355
+2026-12-21T21:24:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,9.9,10.9,44
+2026-12-21T21:27:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,14.2,19.7,356
+2026-12-21T21:27:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,16.5,18.5,5
+2026-12-21T21:27:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,9.1,12,44
+2026-12-21T21:27:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,18.7,25.2,14
+2026-12-21T21:27:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,11.8,19.6,359
+2026-12-21T21:27:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,17.9,22.7,4
+2026-12-21T21:27:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,12.5,18.3,353
+2026-12-21T21:27:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,10.3,12.7,44
+2026-12-21T21:30:00Z,bom,94619,Hobart Airport,-42.8333,147.5119,6,9,292.5
+2026-12-21T21:30:00Z,bom,94951,Dunalley,-42.9017,147.7894,4,9,315
+2026-12-21T21:30:00Z,bom,94964,Bushy Park,-42.7097,146.8983,2,3,135
+2026-12-21T21:30:00Z,bom,94970,Hobart (Ellerslie Road),-42.8897,147.3278,11,14,337.5
+2026-12-21T21:30:00Z,bom,94988,Dennes Point (Bruny Island),-43.0639,147.3567,19,23,22.5
+2026-12-21T21:30:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,11,17,337.5
+2026-12-21T21:30:00Z,bom,95972,Campania,-42.6867,147.4258,10,14,0
+2026-12-21T21:30:00Z,bom,95977,Grove,-42.9844,147.0756,13,23,0
+2026-12-21T21:30:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,29,36,315
+2026-12-21T21:30:00Z,bom,95988,Maria Island,-42.6621,148.0179,20,22,0
+2026-12-21T21:30:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.20,,132
+2026-12-21T21:30:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.24,,134
+2026-12-21T21:30:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.52,,142
+2026-12-21T21:30:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.45,,142
+2026-12-21T21:30:00Z,rems_cur1,rc604,Tasman Bridge South,-42.8673,147.3469,0.63,,145
+2026-12-21T21:30:00Z,rems_cur1,rc619,Risdon,-42.8349,147.3267,0.63,,146
+2026-12-21T21:30:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.12,,163
+2026-12-21T21:30:00Z,rems_cur2,rc604,Tasman Bridge South,-42.8673,147.3469,0.14,,99
+2026-12-21T21:30:00Z,rems_cur2,rc619,Risdon,-42.8349,147.3267,0.35,,139
+2026-12-21T21:30:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.09,,104
+2026-12-21T21:30:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.10,,104
+2026-12-21T21:30:00Z,rems_tide,rt616,Low Head tide gauge,-41.0676,146.7979,3.30,3.22,
+2026-12-21T21:30:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.36,1.34,
+2026-12-21T21:30:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,8,8,335
+2026-12-21T21:30:00Z,rems_wind,rw602,Hobart Port Tower,-42.8831,147.3398,8,8,336
+2026-12-21T21:30:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,8,8,340
+2026-12-21T21:30:00Z,rems_wind,rw608,Low Head,-41.0671,146.798,10,11,181
+2026-12-21T21:30:00Z,rems_wind,rw609,Port Admin (Bell Bay),-41.135,146.8696,2,3,168
+2026-12-21T21:30:00Z,rems_wind,rw610,Long Reach,-41.163,146.9192,3,3,130
+2026-12-21T21:30:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,2,3,156
+2026-12-21T21:30:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,9,9,5
+2026-12-21T21:30:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,19,18,27
+2026-12-21T21:32:47Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,11.6,14,33
