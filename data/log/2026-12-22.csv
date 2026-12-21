@@ -3857,6 +3857,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T21:50:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,5,5,347
 2026-12-21T21:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,15,15,26
 2026-12-21T21:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,15.2,18.7,7
+2026-12-21T21:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,19.9,22.1,1
 2026-12-21T21:51:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,13.1,18.4,25
 2026-12-21T21:51:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,16.4,23.5,13
 2026-12-21T21:51:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,11.4,17.8,8
@@ -4005,6 +4006,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T22:06:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,16,20.2,18
 2026-12-21T22:06:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,17.2,24.5,15
 2026-12-21T22:09:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,14.9,18.4,6
+2026-12-21T22:09:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,18,20.7,356
+2026-12-21T22:09:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,16,18.7,18
 2026-12-21T22:09:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,17.3,24.2,13
 2026-12-21T22:10:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.14,,114
 2026-12-21T22:10:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.19,,129
@@ -4033,6 +4036,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T22:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,18.5,20.8,356
 2026-12-21T22:12:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,16.1,19.4,18
 2026-12-21T22:12:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,15.5,22.6,13
+2026-12-21T22:13:00Z,bom,94863,She Oaks,-37.9075,144.1303,14,21,337.5
 2026-12-21T22:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,13.6,16.9,2
 2026-12-21T22:15:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,18.3,20.8,355
 2026-12-21T22:15:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.7,19.8,20
@@ -4066,3 +4070,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T22:20:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,1,1,182
 2026-12-21T22:20:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,12,12,44
 2026-12-21T22:21:48Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,14.0,20,336
+2026-12-21T22:24:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,11.8,19.4,351
+2026-12-21T22:24:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,18.6,20.7,355
+2026-12-21T22:24:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.6,18.5,19
+2026-12-21T22:24:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,17.5,26.1,15
