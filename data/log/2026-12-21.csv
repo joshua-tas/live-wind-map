@@ -8297,6 +8297,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T08:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,10.2,23.3,42
 2026-12-21T08:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,6.7,13.0,80
 2026-12-21T08:00:00Z,openmeteo,om9,Port Phillip Heads,-38.207382,144.65587,9.0,15.2,63
+2026-12-21T08:00:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,10,11.1,355
+2026-12-21T08:00:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,9.7,10.1,55
+2026-12-21T08:00:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,14.6,16.8,73
 2026-12-21T08:00:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,5.4,11.5,2
 2026-12-21T08:00:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,9.4,17.6,356
 2026-12-21T08:00:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,13.7,14.9,68
@@ -8331,3 +8334,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T08:03:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,10.2,15.6,354
 2026-12-21T08:03:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,13.1,14.6,65
 2026-12-21T08:07:51Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,13.3,16,69
+2026-12-21T08:09:51Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,12.3,15,70
