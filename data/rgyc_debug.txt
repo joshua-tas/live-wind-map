@@ -1,1 +1,1 @@
-attempt 1 2026-12-21T04:50:07Z dial kn=[12.9] wedge=[72] gust=[15] min=[10]
+attempt 1 2026-12-21T04:51:14Z dial kn=[12.1] wedge=[72] gust=[15] min=[10]
