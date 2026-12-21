@@ -10091,5 +10091,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-21T12:10:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,2,2,297
 2026-12-21T12:10:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,6,6,101
 2026-12-21T12:10:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,4,4,224
+2026-12-21T12:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,13.3,14.5,10
+2026-12-21T12:12:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,5.9,8.6,34
 2026-12-21T12:15:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.9,5.2,308
 2026-12-21T12:15:51Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,6.0,7,183
+2026-12-21T12:16:50Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,6.0,7,183
