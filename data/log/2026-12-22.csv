@@ -6813,6 +6813,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T04:30:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,26.6,34.4,328
 2026-12-22T04:30:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,21.5,31.4,355
 2026-12-22T04:30:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,17.9,31.8,4
+2026-12-22T04:30:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,25.8,33.6,0
 2026-12-22T04:30:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,19,24.9,336
 2026-12-22T04:30:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.47,,354
 2026-12-22T04:30:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.43,,340
@@ -6845,3 +6846,41 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T04:33:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,19.2,29.8,4
 2026-12-22T04:33:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,19.7,24.9,340
 2026-12-22T04:33:48Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,21.3,34,352
+2026-12-22T04:34:00Z,bom,94857,Geelong Racecourse,-38.1737,144.3766,15,27,0
+2026-12-22T04:34:00Z,bom,94863,She Oaks,-37.9075,144.1303,19,30,0
+2026-12-22T04:35:00Z,bom,95752,Wattamolla,-34.1407,151.1185,17,26,45
+2026-12-22T04:36:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,23.1,31.5,349
+2026-12-22T04:36:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,10.1,12.2,11
+2026-12-22T04:36:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,19,26.7,6
+2026-12-22T04:38:00Z,bom,94970,Hobart (Ellerslie Road),-42.8897,147.3278,15,27,315
+2026-12-22T04:39:00Z,bom,94988,Dennes Point (Bruny Island),-43.0639,147.3567,16,23,135
+2026-12-22T04:39:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.4,31.5,355
+2026-12-22T04:39:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,22,28.5,326
+2026-12-22T04:39:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,10,11.4,11
+2026-12-22T04:39:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,22.9,33.6,5
+2026-12-22T04:39:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,21.6,36.2,11
+2026-12-22T04:39:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,26.2,43.2,7
+2026-12-22T04:39:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,16.1,25.1,5
+2026-12-22T04:39:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,18.4,25.5,357
+2026-12-22T04:40:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.40,,354
+2026-12-22T04:40:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.41,,342
+2026-12-22T04:40:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.58,,311
+2026-12-22T04:40:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.79,,142
+2026-12-22T04:40:00Z,rems_cur1,rc604,Tasman Bridge South,-42.8673,147.3469,0.78,,102
+2026-12-22T04:40:00Z,rems_cur1,rc619,Risdon,-42.8349,147.3267,0.54,,285
+2026-12-22T04:40:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.22,,10
+2026-12-22T04:40:00Z,rems_cur2,rc604,Tasman Bridge South,-42.8673,147.3469,0.32,,4
+2026-12-22T04:40:00Z,rems_cur2,rc619,Risdon,-42.8349,147.3267,0.67,,325
+2026-12-22T04:40:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.30,,349
+2026-12-22T04:40:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.38,,343
+2026-12-22T04:40:00Z,rems_tide,rt616,Low Head tide gauge,-41.0676,146.7979,0.71,0.66,
+2026-12-22T04:40:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,0.48,0.40,
+2026-12-22T04:40:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,16,17,318
+2026-12-22T04:40:00Z,rems_wind,rw602,Hobart Port Tower,-42.8831,147.3398,11,18,307
+2026-12-22T04:40:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,17,18,325
+2026-12-22T04:40:00Z,rems_wind,rw608,Low Head,-41.0671,146.798,12,16,53
+2026-12-22T04:40:00Z,rems_wind,rw609,Port Admin (Bell Bay),-41.135,146.8696,10,12,323
+2026-12-22T04:40:00Z,rems_wind,rw610,Long Reach,-41.163,146.9192,15,17,337
+2026-12-22T04:40:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,8,12,327
+2026-12-22T04:40:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,16,22,325
+2026-12-22T04:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,20,23,206
