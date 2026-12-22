@@ -3641,4 +3641,16 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T21:12:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,6.8,9.2,336
 2026-12-22T21:12:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,2.3,3.4,318
 2026-12-22T21:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,26.7,33,243
+2026-12-22T21:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,3.4,5.5,283
+2026-12-22T21:15:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,9.4,11,287
+2026-12-22T21:15:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.4,18.5,315
+2026-12-22T21:15:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,9,14.5,356
+2026-12-22T21:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,9.6,15.2,339
+2026-12-22T21:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,1.7,3.2,323
+2026-12-22T21:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,26.4,32.6,244
 2026-12-22T21:19:07Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,16.7,21,252
+2026-12-22T21:20:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.17,,126
+2026-12-22T21:20:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.30,,159
+2026-12-22T21:20:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.08,,90
+2026-12-22T21:20:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.14,,63
+2026-12-22T21:20:07Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,16.7,21,252
