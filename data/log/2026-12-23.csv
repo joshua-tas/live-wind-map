@@ -4318,6 +4318,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T22:54:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,17.6,22.9,249
 2026-12-22T22:54:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,17.1,22.5,261
 2026-12-22T22:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,15.9,21.1,234
+2026-12-22T22:57:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,14.5,19.9,240
+2026-12-22T22:57:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,21,24.4,203
+2026-12-22T22:57:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.7,24.4,242
+2026-12-22T22:57:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,33.2,38.5,226
+2026-12-22T22:57:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,8.6,15.2,234
+2026-12-22T22:57:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,17.5,23.8,247
+2026-12-22T22:57:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,15.3,20.7,259
+2026-12-22T22:57:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,17.5,21.2,238
 2026-12-22T23:00:00Z,openmeteo,om0,Harbour entrance,-33.77856,151.23135,10.1,23.5,331
 2026-12-22T23:00:00Z,openmeteo,om1,Inner harbour,-33.848858,151.19551,10.3,24.9,327
 2026-12-22T23:00:00Z,openmeteo,om10,Southern bay,-38.207382,144.65587,14.6,25.7,235
@@ -4393,3 +4401,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T23:00:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,5,7,324
 2026-12-22T23:00:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,6,7,326
 2026-12-22T23:00:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,7,7,356
+2026-12-22T23:03:07Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,18.3,24,251
