@@ -617,6 +617,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T14:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,8.2,14.5,173
 2026-12-22T14:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,6,8.8,183
 2026-12-22T14:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,6.9,8.4,184
+2026-12-22T14:18:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,9.2,11.3,161
+2026-12-22T14:18:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,9,10.9,184
 2026-12-22T14:18:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,4.6,9.3,147
 2026-12-22T14:18:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,5.7,8.5,178
 2026-12-22T14:20:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.13,,58
@@ -650,3 +652,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T14:21:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,6.3,8.5,175
 2026-12-22T14:21:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,7.6,9.2,181
 2026-12-22T14:26:08Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,3.4,4,180
+2026-12-22T14:28:08Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,3.6,4,180
