@@ -7091,5 +7091,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T05:00:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,9,11,307
 2026-12-22T05:00:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,12,14,307
 2026-12-22T05:00:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,22,23,212
+2026-12-22T05:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,22.2,29.5,335
+2026-12-22T05:03:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,22,27.3,344
+2026-12-22T05:03:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,14.2,16.4,6
+2026-12-22T05:03:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,22.9,37.9,2
+2026-12-22T05:03:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.7,23.5,336
+2026-12-22T05:03:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,25.6,33.6,346
+2026-12-22T05:03:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,19.8,30.4,355
+2026-12-22T05:03:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,20.6,25.2,348
 2026-12-22T05:05:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,2.6,7.8,282
 2026-12-22T05:06:46Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,22.8,36,352
+2026-12-22T05:07:48Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,22.3,36,352
