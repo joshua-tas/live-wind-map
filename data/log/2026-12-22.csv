@@ -10180,3 +10180,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T11:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,15.7,20.5,179
 2026-12-22T11:55:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.9,2.6,330
 2026-12-22T11:56:08Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,11.9,14,152
+2026-12-22T11:57:08Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,11.9,14,152
