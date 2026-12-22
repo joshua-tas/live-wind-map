@@ -10093,8 +10093,10 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T11:36:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,13.4,15.5,357
 2026-12-22T11:36:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,15.3,18,353
 2026-12-22T11:36:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,7.7,19.9,215
+2026-12-22T11:36:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,21.1,24.4,199
 2026-12-22T11:36:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,7.2,11.5,24
 2026-12-22T11:36:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,9.8,12.7,15
+2026-12-22T11:36:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,8.5,11.8,19
 2026-12-22T11:36:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,18.3,25.7,184
 2026-12-22T11:39:00Z,bom,95966,Launceston Airport,-41.5476,147.2156,19,35,0
 2026-12-22T11:39:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,13.9,17.9,356
@@ -10132,6 +10134,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T11:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,15.1,16.5,354
 2026-12-22T11:42:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,8,20.5,214
 2026-12-22T11:42:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,22.7,24.8,198
+2026-12-22T11:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,7.6,10.6,25
 2026-12-22T11:42:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11.4,14.8,14
 2026-12-22T11:42:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,9.4,13.1,18
 2026-12-22T11:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,18,24,179
@@ -10145,8 +10148,13 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T11:45:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,9.5,13.1,18
 2026-12-22T11:45:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,18,23.7,176
 2026-12-22T11:46:00Z,bom,94898,Cerberus,-38.3646,145.1785,15,25,225
+2026-12-22T11:48:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,13.6,15.9,357
+2026-12-22T11:48:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,14.7,16.7,353
+2026-12-22T11:48:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,6.9,16.7,213
 2026-12-22T11:48:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,21.6,24.1,199
+2026-12-22T11:48:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,10.5,14.8,15
 2026-12-22T11:48:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,9.1,12,18
+2026-12-22T11:48:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,17.5,23.7,177
 2026-12-22T11:49:00Z,bom,95966,Launceston Airport,-41.5476,147.2156,22,34,0
 2026-12-22T11:50:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.12,,93
 2026-12-22T11:50:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.32,,79
@@ -10178,6 +10186,92 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T11:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,9.8,12.8,13
 2026-12-22T11:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,9.2,11.8,18
 2026-12-22T11:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,15.7,20.5,179
+2026-12-22T11:54:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,19.7,23.3,200
+2026-12-22T11:54:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,9.7,13.2,18
 2026-12-22T11:55:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.9,2.6,330
 2026-12-22T11:56:08Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,11.9,14,152
+2026-12-22T11:57:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,13.8,15.7,352
+2026-12-22T11:57:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,11.2,13.9,347
+2026-12-22T11:57:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,7,16.5,213
+2026-12-22T11:57:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,16.5,20.9,201
+2026-12-22T11:57:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,5.6,9.7,22
+2026-12-22T11:57:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11,13.8,11
+2026-12-22T11:57:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,9.1,13.2,14
+2026-12-22T11:57:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,13.1,17.8,181
 2026-12-22T11:57:08Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,11.9,14,152
+2026-12-22T12:00:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,1.7,7.8,261
+2026-12-22T12:00:00Z,openmeteo,om0,Harbour entrance,-33.77856,151.23135,7.4,19.8,17
+2026-12-22T12:00:00Z,openmeteo,om1,Inner harbour,-33.848858,151.19551,6.6,20.6,14
+2026-12-22T12:00:00Z,openmeteo,om10,Southern bay,-38.207382,144.65587,12.1,25.5,340
+2026-12-22T12:00:00Z,openmeteo,om11,Mornington / Dromana,-38.34798,145.04736,12.6,25.3,12
+2026-12-22T12:00:00Z,openmeteo,om12,Mid bay west,-37.996487,144.55644,10.0,19.6,354
+2026-12-22T12:00:00Z,openmeteo,om13,Mid bay east,-38.066784,145.1144,14.3,16.7,14
+2026-12-22T12:00:00Z,openmeteo,om14,Mordialloc offshore,-37.926186,145.08725,11.2,26.6,12
+2026-12-22T12:00:00Z,openmeteo,om15,Brighton offshore,-37.85589,145.0134,11.5,25.9,8
+2026-12-22T12:00:00Z,openmeteo,om16,Hobsons Bay,-37.85589,144.89276,13.0,16.7,6
+2026-12-22T12:00:00Z,openmeteo,om17,Point Cook offshore,-37.926186,144.72484,13.3,24.1,1
+2026-12-22T12:00:00Z,openmeteo,om18,Bass Strait off Low Head,-40.94903,146.79488,22.7,28.8,23
+2026-12-22T12:00:00Z,openmeteo,om19,Low Head,-41.08963,146.82858,11.6,21.6,49
+2026-12-22T12:00:00Z,openmeteo,om2,Middle Harbour,-33.77856,151.23135,7.4,19.8,17
+2026-12-22T12:00:00Z,openmeteo,om20,Greens Beach,-41.08963,146.82858,11.6,21.6,49
+2026-12-22T12:00:00Z,openmeteo,om21,Lower Tamar,-41.15993,146.90987,8.3,19.2,53
+2026-12-22T12:00:00Z,openmeteo,om22,Long Reach,-41.23023,146.9914,10.8,22.2,37
+2026-12-22T12:00:00Z,openmeteo,om23,Upper Tamar,-41.370827,147.02586,10.2,21.4,22
+2026-12-22T12:00:00Z,openmeteo,om24,Launceston,-41.441124,147.10791,8.9,20.8,14
+2026-12-22T12:00:00Z,openmeteo,om25,Geelong / Corio,-38.13708,144.33961,6.2,15.6,269
+2026-12-22T12:00:00Z,openmeteo,om26,Mid Corio Bay,-38.207382,144.53441,4.5,21.4,313
+2026-12-22T12:00:00Z,openmeteo,om27,Point Wilson (model),-37.996487,144.55644,10.0,19.6,354
+2026-12-22T12:00:00Z,openmeteo,om28,Clifton Springs,-38.207382,144.65587,12.1,25.5,340
+2026-12-22T12:00:00Z,openmeteo,om29,Portarlington,-38.207382,144.65587,12.1,25.5,340
+2026-12-22T12:00:00Z,openmeteo,om3,Parramatta River,-33.77856,151.1194,3.0,11.9,343
+2026-12-22T12:00:00Z,openmeteo,om30,Bay centre-east,-38.207382,144.65587,12.1,25.5,340
+2026-12-22T12:00:00Z,openmeteo,om31,Indented Head,-38.27768,144.4865,11.0,26.2,206
+2026-12-22T12:00:00Z,openmeteo,om32,Barwon Heads,-38.27768,144.36487,10.2,19.8,189
+2026-12-22T12:00:00Z,openmeteo,om33,Derwent entrance,-42.987698,147.23625,3.0,8.4,343
+2026-12-22T12:00:00Z,openmeteo,om34,Storm Bay,-43.057995,147.7232,10.6,22.0,30
+2026-12-22T12:00:00Z,openmeteo,om35,Mid Derwent,-42.9174,147.28487,2.0,17.7,293
+2026-12-22T12:00:00Z,openmeteo,om36,Hobart,-42.8471,147.33334,2.9,11.1,272
+2026-12-22T12:00:00Z,openmeteo,om37,Upper Derwent,-42.8471,147.20001,1.5,11.7,266
+2026-12-22T12:00:00Z,openmeteo,om38,Frederick Henry Bay,-42.8471,147.73334,12.7,25.3,7
+2026-12-22T12:00:00Z,openmeteo,om39,D’Entrecasteaux Channel,-43.198593,147.22389,1.8,9.3,306
+2026-12-22T12:00:00Z,openmeteo,om4,Botany Bay,-33.989456,151.1236,3.7,15.4,2
+2026-12-22T12:00:00Z,openmeteo,om40,Bruny Island north,-43.198593,147.22389,1.8,9.3,306
+2026-12-22T12:00:00Z,openmeteo,om41,Seabreeze – Sydney,-33.848858,151.19551,6.6,20.6,14
+2026-12-22T12:00:00Z,openmeteo,om42,BayWinds – Port Phillip,-38.066784,144.87213,19.0,24.7,3
+2026-12-22T12:00:00Z,openmeteo,om43,Windy.app – Corio Bay,-38.13708,144.33961,6.2,15.6,269
+2026-12-22T12:00:00Z,openmeteo,om44,Seabreeze – Corio / Point Henry,-38.066784,144.38762,7.5,17.1,314
+2026-12-22T12:00:00Z,openmeteo,om45,WillyWeather – Rippleside,-38.13708,144.33961,6.2,15.6,269
+2026-12-22T12:00:00Z,openmeteo,om46,Windguru – Geelong,-38.207382,144.41295,2.9,17.1,233
+2026-12-22T12:00:00Z,openmeteo,om47,WillyWeather – West Channel Pile,-38.207382,144.65587,12.1,25.5,340
+2026-12-22T12:00:00Z,openmeteo,om48,RGYC No. 10 Beacon (Hopetoun #10),-38.066784,144.38762,7.5,17.1,314
+2026-12-22T12:00:00Z,openmeteo,om49,Windfinder – Hobart Airport,-42.8471,147.46667,6.9,13.6,329
+2026-12-22T12:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,20.4,27.8,23
+2026-12-22T12:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,2.9,11.1,272
+2026-12-22T12:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,2.9,11.1,272
+2026-12-22T12:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,2.0,17.7,293
+2026-12-22T12:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,20.6,28.8,21
+2026-12-22T12:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,7.2,17.9,24
+2026-12-22T12:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,7.5,17.1,314
+2026-12-22T12:00:00Z,openmeteo,om9,Port Phillip Heads,-38.207382,144.65587,12.1,25.5,340
+2026-12-22T12:00:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.15,,132
+2026-12-22T12:00:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.20,,121
+2026-12-22T12:00:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.11,,116
+2026-12-22T12:00:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.15,,50
+2026-12-22T12:00:00Z,rems_cur1,rc604,Tasman Bridge South,-42.8673,147.3469,0.14,,23
+2026-12-22T12:00:00Z,rems_cur1,rc619,Risdon,-42.8349,147.3267,0.10,,214
+2026-12-22T12:00:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.11,,107
+2026-12-22T12:00:00Z,rems_cur2,rc604,Tasman Bridge South,-42.8673,147.3469,0.16,,32
+2026-12-22T12:00:00Z,rems_cur2,rc619,Risdon,-42.8349,147.3267,0.10,,88
+2026-12-22T12:00:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.10,,151
+2026-12-22T12:00:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.09,,71
+2026-12-22T12:00:00Z,rems_tide,rt616,Low Head tide gauge,-41.0676,146.7979,3.36,3.14,
+2026-12-22T12:00:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.06,0.93,
+2026-12-22T12:00:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,9,9,159
+2026-12-22T12:00:00Z,rems_wind,rw602,Hobart Port Tower,-42.8831,147.3398,6,6,157
+2026-12-22T12:00:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,10,9,163
+2026-12-22T12:00:00Z,rems_wind,rw608,Low Head,-41.0671,146.798,14,21,59
+2026-12-22T12:00:00Z,rems_wind,rw609,Port Admin (Bell Bay),-41.135,146.8696,12,17,30
+2026-12-22T12:00:00Z,rems_wind,rw610,Long Reach,-41.163,146.9192,6,8,87
+2026-12-22T12:00:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,6,10,64
+2026-12-22T12:00:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,5,5,149
+2026-12-22T12:00:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,4,4,203
