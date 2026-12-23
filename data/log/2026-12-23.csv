@@ -10868,11 +10868,15 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T12:40:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,9,11,194
 2026-12-23T12:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,15,18,242
 2026-12-23T12:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,48,203
+2026-12-23T12:41:00Z,bom,95936,Melbourne (Olympic Park),-37.8255,144.9816,11,27,202.5
+2026-12-23T12:42:00Z,bom,94870,Moorabbin Airport,-37.98,145.0962,17,27,225
 2026-12-23T12:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.5,36.5,198
 2026-12-23T12:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,33.3,42.1,187
 2026-12-23T12:42:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,42.4,49.5,203
 2026-12-23T12:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,9.4,19,210
+2026-12-23T12:42:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,19.2,28.9,230
 2026-12-23T12:44:56Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,27,35,215
+2026-12-23T12:45:00Z,bom,94871,Frankston Beach,-38.148,145.1152,17,24,202.5
 2026-12-23T12:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,40,53,221
 2026-12-23T12:45:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,26.9,31.8,204
 2026-12-23T12:45:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,32.5,41.1,184
@@ -10883,6 +10887,10 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T12:45:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,21,28.9,225
 2026-12-23T12:45:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,26.2,33.7,205
 2026-12-23T12:46:06Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.6,22,214
+2026-12-23T12:48:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,13,29.9,232
+2026-12-23T12:48:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,14.5,20.7,218
+2026-12-23T12:48:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,25.6,31.4,203
+2026-12-23T12:49:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,26,36,225
 2026-12-23T12:49:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,32,40,218
 2026-12-23T12:50:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.24,,31
 2026-12-23T12:50:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.24,,174
@@ -10897,6 +10905,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T12:50:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.17,,235
 2026-12-23T12:50:00Z,rems_tide,rt616,Low Head tide gauge,-41.0676,146.7979,3.24,3.25,
 2026-12-23T12:50:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.01,0.98,
+2026-12-23T12:50:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,9,10,201
 2026-12-23T12:50:00Z,rems_wind,rw602,Hobart Port Tower,-42.8831,147.3398,8,9,250
 2026-12-23T12:50:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,12,16,210
 2026-12-23T12:50:00Z,rems_wind,rw608,Low Head,-41.0671,146.798,22,26,176
@@ -10906,3 +10915,13 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T12:50:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,8,11,204
 2026-12-23T12:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,15,19,234
 2026-12-23T12:50:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,39,51,222
+2026-12-23T12:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,23.3,34.2,203
+2026-12-23T12:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,29.8,39,185
+2026-12-23T12:51:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11.8,24,225
+2026-12-23T12:51:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,40.1,44.9,196
+2026-12-23T12:51:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,10.8,17.9,209
+2026-12-23T12:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,14.5,20.4,216
+2026-12-23T12:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,13.5,19.1,214
+2026-12-23T12:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,24.8,31.2,200
+2026-12-23T12:54:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,36,41,210
+2026-12-23T12:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,39,50,212
