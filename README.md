@@ -106,13 +106,13 @@ Layers, "Wind flow · Port Phillip · Opus 5.6 (beta)", off by default. Same mod
 ## History bar (scroll back 3 days)
 The **History** button (top right) opens a bar at the bottom of the page: slider, ◀ ▶ to step between each recorded time point (5-minute steps with at least 3 stations reporting), a play button and a Live button. The station arrows are redrawn from `data/recent.json` for the chosen time. Current meters and the tide gauge are hidden while looking at the past (they are not in the history). The wind-flow overlays use the same bar (it opens by itself while an overlay is on) so both always show the same time.
 
-### Port Phillip · Sonnet 5.6
-Layers, "Wind flow · Port Phillip · Sonnet 5.6 (beta)", off by default. It reuses `flow-model.js` (the Hobart Sonnet method) with Port Phillip settings from `config/site.json` (`flowPps.options`), mainly a slow-down that grows with the land the wind has crossed in the last 15 km, on the 250 m grid `data/terrain-port-phillip-sonnet.json` (AWS Terrain Tiles). Test, 16 to 23 Dec 2026, 23 input stations, each hidden in turn together with any twin feed within 500 m; settings chosen on the first 4 days:
+### Port Phillip · Sonnet 5.5
+Layers, "Wind flow · Port Phillip · Sonnet 5.5 (beta)", off by default. It reuses `flow-model.js` (the Hobart Sonnet method) with Port Phillip settings from `config/site.json` (`flowPps.options`), mainly a slow-down that grows with the land the wind has crossed in the last 15 km, on the 250 m grid `data/terrain-port-phillip-sonnet.json` (AWS Terrain Tiles). Test, 16 to 23 Dec 2026, 23 input stations, each hidden in turn together with any twin feed within 500 m; settings chosen on the first 4 days:
 
 | | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, held-out 3 days |
 |---|---|---|---|---|---|
 | Inverse distance | 4.28 | 3.27 | -0.41 | 16.6° | 4.31 |
-| Sonnet 5.6 | 3.47 | 2.57 | 0.09 | 17.8° | 3.81 |
+| Sonnet 5.5 | 3.47 | 2.57 | 0.09 | 17.8° | 3.81 |
 
 One week of data; lee effects are untested.
 
