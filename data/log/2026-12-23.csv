@@ -10889,6 +10889,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T12:46:06Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.6,22,214
 2026-12-23T12:48:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,13,29.9,232
 2026-12-23T12:48:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,14.5,20.7,218
+2026-12-23T12:48:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,16.8,23.2,217
 2026-12-23T12:48:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,25.6,31.4,203
 2026-12-23T12:49:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,26,36,225
 2026-12-23T12:49:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,32,40,218
@@ -10923,5 +10924,16 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T12:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,14.5,20.4,216
 2026-12-23T12:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,13.5,19.1,214
 2026-12-23T12:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,24.8,31.2,200
+2026-12-23T12:54:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,13,24,225
+2026-12-23T12:54:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11.9,20.4,215
+2026-12-23T12:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,25.4,32.6,207
 2026-12-23T12:54:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,36,41,210
 2026-12-23T12:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,39,50,212
+2026-12-23T12:57:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,28.9,34.9,197
+2026-12-23T12:57:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,32.1,39.9,188
+2026-12-23T12:57:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,13.2,23.9,226
+2026-12-23T12:57:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,39.9,45.9,203
+2026-12-23T12:57:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,6.5,12.2,194
+2026-12-23T12:57:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,9,15.9,211
+2026-12-23T12:57:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,8.2,12.2,240
+2026-12-23T12:57:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,26.8,34.4,212
