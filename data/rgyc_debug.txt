@@ -1,2 +1,2 @@
-attempt 1 2026-12-23T01:34:59Z dial kn=[] wedge=[] boxes kn=[] dir=[]
-attempt 2 2026-12-23T01:34:59Z dial kn=[16.8] wedge=[212] gust=[20] min=[14]
+attempt 1: image download failed
+attempt 2 2026-12-23T01:51:06Z dial kn=[17.1] wedge=[201] gust=[23] min=[14]
