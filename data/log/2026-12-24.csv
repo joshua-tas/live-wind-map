@@ -3765,6 +3765,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T21:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,19.7,25.3,177
 2026-12-23T21:54:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,26,31,200
 2026-12-23T21:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,32,41,199
+2026-12-23T21:57:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.2,35.2,180
+2026-12-23T21:57:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,26.5,34.2,175
+2026-12-23T21:57:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,9.7,24.7,212
+2026-12-23T21:57:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,31.1,36.2,188
+2026-12-23T21:57:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,15.6,25,187
+2026-12-23T21:57:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,26.3,36.6,189
+2026-12-23T21:57:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,24.3,30.5,204
+2026-12-23T21:57:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,20.6,29,178
 2026-12-23T22:00:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,21,27,185
 2026-12-23T22:00:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.20,,15
 2026-12-23T22:00:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.25,,45
@@ -3791,3 +3799,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T22:00:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,10,11,217
 2026-12-23T22:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,31,37,194
 2026-12-23T22:02:04Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,18.6,22,200
+2026-12-23T22:03:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,18.8,23,201
