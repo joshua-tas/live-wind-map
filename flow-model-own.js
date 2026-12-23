@@ -4,7 +4,8 @@
    2. Open wind is spread by kriging. Stations count as "far" from each other across the valley, across a ridge (Kunanyi, Meehan Range) and up a hill.
    3. The ground of each 150 m cell is put back on: slower behind hills and over land, faster on crests and cliff edges, turned along the valley.
    4. Look-ahead (1 to 3 h): each station is moved on from its own recent readings and its neighbours', with damping learnt from the log.
-   Settings come from config/site.json (flowOwn.options), re-fitted by scripts/own-model-refit.py. */
+   On the page only step 4 is used: overlay "Opus 5.6 + look-ahead" draws the original Opus map (flow-model-opus.js) from the readings, now or expected.
+   Steps 1 to 3 stay as a yardstick in scripts/own-model-refit.py, which re-fits the look-ahead weights in config/site.json (flowOwn.options.ahead). */
 (function (g) {
   "use strict";
   const D = Math.PI / 180, KM = 111.32;
@@ -204,5 +205,8 @@
     return this.clues(now, ago, minute, h).map(({ s, z, u, v, k }) => { const x = z[0] + dot(W.d, u), y = z[1] + dot(W.d, v), sp = Math.max(0, z[2] + dot(W.k, k)); return Object.assign({}, s, { kn: sp, dir: (Math.atan2(-x, -y) / D + 360) % 360 }); });
   };
 
-  g.FlowModelOwn = { Model, DEF };
+  // the look-ahead on its own, for use with another map: predictor(options)(obs now, obs an hour ago, unix minute, hours) -> expected station readings
+  const predictor = (opts) => { const p = Object.create(P); p.o = opts || {}; p.cos = Math.cos(-42.889 * D); return (now, ago, minute, h) => p.ahead(now, ago, minute, h); };
+
+  g.FlowModelOwn = { Model, DEF, predictor };
 })(typeof window !== "undefined" ? window : globalThis);

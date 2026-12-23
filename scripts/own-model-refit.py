@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Re-fit the "Opus 5.6 own model" (flow-model-own.js) from the logged station readings. Run about once a month, from anywhere:
+"""Re-fit the look-ahead (+1, +2, +3 h) of the "Opus 5.6 + look-ahead" overlay from the logged station readings. Run about once a month:
   python3 scripts/own-model-refit.py [--archive "~/Documents/Claude/Live Wind Archive"] [--apply] [--min-days 21]
-Settings, siting corrections and look-ahead weights are chosen on the older days and judged on the newest third (at most 30 days) they never saw.
+Weights are fitted on the older days and judged on the newest third (at most 30 days) they never saw. The map itself is the original Opus model;
+its settings belong to the regular model review, not to this script.
 A change needs ALL of: 0.1 kn lower RMSE on the unseen days, better in 90% of day resamples, direction not 2 degrees worse, 21 or more days, safety check passed.
-(With no look-ahead weights yet, the rival is persistence and fewer days are allowed.) --apply writes accepted settings to config/site.json. Nothing is committed or pushed."""
+(With no look-ahead weights yet, the rival is persistence and fewer days are allowed.) --apply writes accepted weights to config/site.json. Nothing is committed or pushed."""
 import argparse, json, os, subprocess, sys, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc"

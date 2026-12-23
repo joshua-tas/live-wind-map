@@ -1,7 +1,7 @@
 /* Hobart wind-flow overlay (BETA): animated streamlines + colour shading drawn from flow-model.js.
    Off by default. Shown only while its Layers tick is on. Includes a history slider (past 7 days) that is only
    visible while the overlay is on. Created by index.html, once per model:  FlowOverlay({key, name, about, cfg, Model, ...}).
-   Optional: ahead:[1,2,3] adds Now / +1 h / ... buttons for a model that has ahead(obs now, obs an hour ago, unix minute, hours) -> expected station readings.
+   Optional: ahead:[1,2,3] adds Now / +1 h / ... buttons; needs predict(...) here, or a model with ahead(obs now, obs an hour ago, unix minute, hours) -> expected station readings.
    index.html keeps only one of them switched on at a time. */
 (function (g) {
   "use strict";
@@ -96,7 +96,7 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
       const ago = pastObs(t - 60), have = new Set(ago.map((o) => o.name));
       const old = seen.reduce((a, b) => Math.abs(b.t - t + 60) < Math.abs(a.t - t + 60) ? b : a, { t: 0, obs: [] });
       if (Math.abs(old.t - t + 60) <= 20) for (const o of old.obs) if (!have.has(o.name)) ago.push(o);
-      return model.ahead(obs, ago, t, ahead);
+      return C.predict ? C.predict(obs, ago, t, ahead) : model.ahead(obs, ago, t, ahead);
     }
     function ensureModel() {
       if (modelP) return modelP;
