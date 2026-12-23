@@ -1,4 +1,4 @@
-/* Wind-flow model for the Derwent, built by Claude Opus 5.6 (BETA). Separate from flow-model.js (Sonnet 5.5).
+/* Wind-flow model for the Derwent and Port Phillip Bay, built by Claude Opus 5.6 (BETA). Separate from flow-model.js (Sonnet 5.5).
    Diagnostic: it estimates the wind between live stations from the shape of the land. It is not a forecast.
    1. TERRAIN RESPONSE (once, at load). The low-level air is a layer under a lid, H = 150 m + U/N (N = 0.01 /s): light
       wind has a low lid and must go around high ground, strong wind has a high lid and goes over it (a Froude-type
@@ -6,7 +6,8 @@
       valley channelling, flow around hills, and speed-up through gaps and over ridges. Solved for unit east and north
       winds and three lids; every later map is a cheap combination of those answers.
    2. SURFACE EFFECTS for the local wind direction: speed-up over cliff edges and crests and slow-down at their foot
-      (curvature of the ground along the wind, 90 m and 360 m scales), lee shelter and wake, rougher land.
+      (curvature of the ground along the wind, 90 m and 360 m scales), lee shelter and wake, rougher land, and (where
+      switched on) speed lost after a long run over land and regained over open water.
    3. STATIONS: each reading has its own terrain effect removed, the results are blended by optimal interpolation (so
       two stations side by side do not count double), and the terrain effect is put back in every 90 m cell.
    Wind in knots, dir = degrees it blows FROM, u/v = east/north parts of where it blows TO. */
@@ -23,6 +24,9 @@
     landF: 0.95,      // wind over land relative to water
     aEdge: 0.2,       // cliff-edge and crest speed-up
     bShel: 0.5,       // largest speed loss in the lee
+    fetchF: 0,        // speed lost after a long run over land (0 = off; matters around a wide bay, see Port Phillip).
+                      // Fades out from 150 to 350 m height: hilltops stand above the slowed air (judgement, no station there)
+    fetchKm: 3,       // distance over which the wind forgets the surface it crossed
     useTerrain: true
   };
   const ROTOR = 0.27; // upwind ground steeper than about 15 degrees: separated flow is likely
@@ -107,19 +111,33 @@
     }
   }
   const P = Model.prototype;
+  // share of land (0..1) the wind has just crossed, nearest ground counting most, for 16 wind directions
+  P._landUp = function () {
+    const nx = this.nx, ny = this.ny, c = 2 * this.dlat * MLAT, w = halve(this.water, this.mx, this.my), out = [], n = Math.ceil(3 * this.o.fetchKm * 1000 / c);
+    for (let d = 0; d < ND; d++) {
+      const a = d * 360 / ND * D2R, ex = Math.sin(a), ey = Math.cos(a), arr = new Float32Array(nx * ny);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+        let s = 0, t = 0;
+        for (let r = 0; r <= n; r++) { const ii = Math.round(i + r * ex), jj = Math.round(j - r * ey); if (ii < 0 || jj < 0 || ii >= nx || jj >= ny) break; const q = Math.exp(-r * c / (this.o.fetchKm * 1000)); s += q * (1 - w[jj * nx + ii]); t += q; }
+        arr[j * nx + i] = s / t;
+      }
+      out.push(arr);
+    }
+    return out;
+  };
   P.inside = function (lat, lon) { return lat <= this.T.n && lat >= this.T.s && lon >= this.T.w && lon <= this.T.e; };
   P.cellOf = function (lat, lon) { return clamp(Math.floor((this.T.n - lat) / this.dlat), 0, this.my - 1) * this.mx + clamp(Math.floor((lon - this.T.w) / this.dlon), 0, this.mx - 1); };
 
   // upwind slope sheltering cell k for a wind blowing towards (u, v)
   P.upSlope = function (k, u, v) {
     const j = k / this.mx | 0, i = k - j * this.mx, fx = clamp((i - .5) / 2, 0, this.nx - 1.001), fy = clamp((j - .5) / 2, 0, this.ny - 1.001), a = fx | 0, b = fy | 0;
-    return this._sh(b * this.nx + a, fx - a, fy - b, u, v);
+    return this._sh(this.sh, b * this.nx + a, fx - a, fy - b, u, v);
   };
-  P._sh = function (q, tx, ty, u, v) {
+  P._sh = function (S, q, tx, ty, u, v) {
     // bearing the wind comes from, 0..16 (atan by polynomial, good to 0.3 degrees)
     const x = Math.abs(u), y = Math.abs(v), m = x > y ? y / (x + 1e-9) : x / (y + 1e-9);
     let a = m * (0.7854 + 0.273 * (1 - m)); if (x > y) a = Math.PI / 2 - a; if (v > 0) a = Math.PI - a; if (u > 0) a = 2 * Math.PI - a;
-    const d = a * (ND / (2 * Math.PI)), n = d | 0, t = d - n, A = this.sh[n % ND], B = this.sh[(n + 1) % ND], r = q + this.nx;
+    const d = a * (ND / (2 * Math.PI)), n = d | 0, t = d - n, A = S[n % ND], B = S[(n + 1) % ND], r = q + this.nx;
     const w0 = (1 - tx) * (1 - ty), w1 = tx * (1 - ty), w2 = (1 - tx) * ty, w3 = tx * ty;
     return (1 - t) * (w0 * A[q] + w1 * A[q + 1] + w2 * A[r] + w3 * A[r + 1]) + t * (w0 * B[q] + w1 * B[q + 1] + w2 * B[r] + w3 * B[r + 1]);
   };
@@ -142,8 +160,9 @@
     const s = Math.sqrt(u * u + v * v) || 1e-6, ee = u * u / (s * s), nn = v * v / (s * s), en = 2 * u * v / (s * s), c = this.c1, c4 = this.c4;
     const m = Math.min(j >> 2, this.qy - 1) * this.qx + Math.min(i >> 2, this.qx - 1);
     const edge = 1 - o.aEdge * clamp(c[0][k] * ee + c[1][k] * nn + c[2][k] * en + c4[0][m] * ee + c4[1][m] * nn + c4[2][m] * en, -1, 1);
-    const shel = 1 - o.bShel * clamp((this._sh(q, tx, ty, u, v) - 0.05) / (ROTOR - 0.05), 0, 1);
-    const f = clamp(clamp(s / s0, 0.4, 1.6) * edge * shel * (this.water[k] ? 1 : o.landF), 0.2, 1.8) * s0 / s;
+    const shel = 1 - o.bShel * clamp((this._sh(this.sh, q, tx, ty, u, v) - 0.05) / (ROTOR - 0.05), 0, 1);
+    const fet = o.fetchF && this.h[k] < 350 ? 1 - o.fetchF * clamp((350 - this.h[k]) / 200, 0, 1) * this._sh(this.lu || (this.lu = this._landUp()), q, tx, ty, u, v) : 1;
+    const f = clamp(clamp(s / s0, 0.4, 1.6) * edge * shel * fet * (this.water[k] ? 1 : o.landF), 0.2, 1.8) * s0 / s;
     out.u = u * f; out.v = v * f; return out;
   };
   // undisturbed wind that would give this reading at cell k

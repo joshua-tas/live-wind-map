@@ -46,7 +46,8 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
     const map = C.map, cfg = C.cfg, TZ = C.TZ, KEY = C.key;
     if (C.scale) { STOPS = C.scale; LEG = C.css; }
     if (!document.getElementById("flowcss")) { const st = document.createElement("style"); st.id = "flowcss"; st.textContent = CSS; document.head.appendChild(st); }
-    C.addLayer(KEY, `Wind flow · ${C.name} (beta)`, C.note);
+    const TITLE = `Wind flow · ${C.place ? C.place + " · " : ""}${C.name}`;
+    C.addLayer(KEY, `${TITLE} (beta)`, C.note);
     const group = C.layers[KEY].group;
     let model = null, modelP = null, F = null, nObs = 0;
     const TM = C.time;   // shared scroll-back time control (History bar), owned by index.html
@@ -54,7 +55,7 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
 
     // ---------- control bar ----------
     const bar = document.createElement("div"); bar.className = "flowbar"; bar.dataset.k = KEY;
-    bar.innerHTML = `<div class="r1"><span class="fl-beta" style="margin:0">BETA</span><b>Wind flow · ${C.name}</b>
+    bar.innerHTML = `<div class="r1"><span class="fl-beta" style="margin:0">BETA</span><b>${C.place ? C.place + " · " + C.name : TITLE}</b>
       <button id="fbInfo" aria-label="About this model" title="About this model">ⓘ</button><button id="fbHide" aria-label="Hide wind flow overlay" title="Hide">✕</button></div>
       <div class="sub" id="fbSub"></div>
       <div class="fb-leg"><i style="background:${LEG}"></i><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50+ kn</span></div>

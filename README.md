@@ -68,6 +68,19 @@ Layers, "Wind flow · Opus 5.6 (beta)". Same map, colours, history slider and ta
 - Settings were tuned on the first 4 days; the last column is the unseen 3 days. Two settings (steering and cliff speed-up) were then set by judgement, stronger than the tuning chose, after seeing both periods.
 - Limits: most of the gain comes from averaging speeds better, not from terrain (without any terrain: 3.10 on the last 3 days). Direction is no better than plain inverse distance. No station sits on a cliff edge or in a lee eddy, so those effects are untested. One week and 8 stations is a small sample. The Kunanyi summit cannot be predicted from low stations (RMSE 9.2 kn).
 
+## Wind flow model, Port Phillip Bay (beta)
+Layers, "Wind flow · Port Phillip · Opus 5.6 (beta)", off by default. Same model file as the Derwent one (`flow-model-opus.js`) with its own settings (`flowPpb` in `config/site.json`) and a 240 m height grid (`data/terrain-port-phillip-opus.json`, 183 KB, 56 KB gzipped, AWS Terrain Tiles zoom 11).
+- The land here is mostly flat, so what matters is the ground the wind has just crossed: it loses up to 40% after a long run over land and recovers over open water (`fetchF`, `fetchKm`). This is off for the Derwent.
+- Test (16 to 23 Dec 2026, 21 stations, each hidden in turn together with any station within 1 km, because Fawkner Beacon is listed twice):
+
+| | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, last 3 days only |
+|---|---|---|---|---|---|
+| Inverse distance | 4.15 | 3.13 | -0.41 | 17.0° | 4.17 |
+| Opus 5.6 | 3.26 | 2.44 | -0.25 | 16.5° | 3.56 |
+
+- Settings were chosen on the first 4 days, from several near-equal sets; those sets scored 3.56 to 3.85 on the last 3 days, so 3.6 to 3.8 is the fairer expectation. Without the land-crossing term it scores 3.79. Hills make no measurable difference.
+- Limits: reads low at the Heads (Point Lonsdale by 3.6 kn, South Channel Island by 2.8 kn) and high in the city (Olympic Park by 3.6 kn) and at Ballam Park (3.1 kn). No station tests hilltops or Bass Strait outside the Heads. One week is a small sample.
+
 ## History bar (scroll back 3 days)
 The **History** button (top right) opens a bar at the bottom of the page: slider, ◀ ▶ to step between each recorded time point (5-minute steps with at least 3 stations reporting), a play button and a Live button. The station arrows are redrawn from `data/recent.json` for the chosen time. Current meters and the tide gauge are hidden while looking at the past (they are not in the history). The wind-flow overlays use the same bar (it opens by itself while an overlay is on) so both always show the same time.
 
