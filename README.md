@@ -68,6 +68,36 @@ Layers, "Wind flow · Opus 5.6 (beta)". Same map, colours, history slider and ta
 - Settings were tuned on the first 4 days; the last column is the unseen 3 days. Two settings (steering and cliff speed-up) were then set by judgement, stronger than the tuning chose, after seeing both periods.
 - Limits: most of the gain comes from averaging speeds better, not from terrain (without any terrain: 3.10 on the last 3 days). Direction is no better than plain inverse distance. No station sits on a cliff edge or in a lee eddy, so those effects are untested. One week and 8 stations is a small sample. The Kunanyi summit cannot be predicted from low stations (RMSE 9.2 kn).
 
+### Opus 5.6 own model
+Layers, "Wind flow · Opus 5.6 own model (beta)", off by default. Designed separately from the two above. The wind comes only from measured stations (BOM, TasPorts); no forecast or model output is read. It shows the wind now and has **+1 h, +2 h and +3 h** buttons, which also work on past times in the History bar.
+
+- **Now** (`flow-model-own.js`): each reading is turned into the wind it would be on open water (land and hills upwind, height, crests, valley turning), spread by kriging in which stations count as further apart across the valley, across a ridge and up a hill, then the ground of each 150 m cell is put back on. A reading wildly above all its neighbours is nearly ignored.
+- **Look-ahead**: each station is moved on using its own and its neighbours' readings now and an hour ago, what is arriving from upwind, the summit, and the time of day. The weights are learnt from the log for each horizon.
+- `data/terrain-derwent-own.json`: 150 m heights from AWS Terrain Tiles (zoom 12), 127 KB (64 KB compressed), loaded only when the overlay is switched on. Building it read 2.1 MB of tiles.
+
+Test, 21 to 23 Dec 2026; settings and weights chosen on 16 to 20 Dec. Each station is hidden in turn (with any twin within 1 km); 10 stations, Kunanyi apart:
+
+| Now | RMSE kn | MAE kn | bias kn | direction MAE |
+|---|---|---|---|---|
+| Nearest station | 4.53 | 3.19 | +0.26 | 42.1° |
+| Inverse distance (speed averaged apart, no summit) | 3.79 | 2.75 | +0.28 | 39.3° |
+| Own model | 3.29 | 2.43 | 0.00 | 38.0° |
+
+| Look-ahead, RMSE kn | +1 h | +2 h | +3 h |
+|---|---|---|---|
+| At a station: persistence (no change) | 4.37 | 5.88 | 6.99 |
+| At a station: own model | 3.95 | 5.04 | 5.70 |
+| Where no station is: inverse distance, no change | 4.75 | 5.81 | 6.79 |
+| Where no station is: own model | 4.16 | 4.88 | 5.35 |
+
+Limits:
+- Three unseen days is few. Those days were scored more than once during building: a broken-sensor guard and a river-cell fix were added after the first exam, neither chosen by its score.
+- Most of the gain over averaging comes from the slow-down over land. Lee, cliff, crest and valley-turning strengths are judgement: no station can test them.
+- The river off Sandy Bay (John Garrow Light) is modelled about 2 kn low. The Kunanyi summit cannot be predicted from below (RMSE 9.5 kn).
+- The look-ahead cannot see a front before a station feels it, and its time-of-day part was learnt in one December week.
+
+**Monthly re-fit.** `python3 scripts/own-model-refit.py --archive "~/Documents/Claude/Live Wind Archive"` (a few seconds; add `--apply` to write accepted changes to `config/site.json`; it never commits). It re-fits the settings, a siting correction per station and wind direction, and the look-ahead weights on the older days, and judges them on the newest third (at most 30 days). A change needs all of: 0.1 kn lower RMSE on the unseen days, better in 90% of day resamples, direction not 2° worse, at least 21 days, safety check passed. The first look-ahead weights had only to beat persistence, on 8 days. First run, 23 Dec 2026: look-ahead accepted at all three horizons, settings kept, siting corrections left off because they did not help yet. If it changes something, update the numbers here and in the overlay's `about` text.
+
 ## Wind flow model, Port Phillip Bay (beta)
 Layers, "Wind flow · Port Phillip · Opus 5.6 (beta)", off by default. Same model file as the Derwent one (`flow-model-opus.js`) with its own settings (`flowPpb` in `config/site.json`) and a 240 m height grid (`data/terrain-port-phillip-opus.json`, 183 KB, 56 KB gzipped, AWS Terrain Tiles zoom 11).
 - The land here is mostly flat, so what matters is the ground the wind has just crossed: it loses up to 40% after a long run over land and recovers over open water (`fetchF`, `fetchKm`). This is off for the Derwent.

@@ -1,6 +1,7 @@
 /* Hobart wind-flow overlay (BETA): animated streamlines + colour shading drawn from flow-model.js.
    Off by default. Shown only while its Layers tick is on. Includes a history slider (past 7 days) that is only
    visible while the overlay is on. Created by index.html, once per model:  FlowOverlay({key, name, about, cfg, Model, ...}).
+   Optional: ahead:[1,2,3] adds Now / +1 h / ... buttons for a model that has ahead(obs now, obs an hour ago, unix minute, hours) -> expected station readings.
    index.html keeps only one of them switched on at a time. */
 (function (g) {
   "use strict";
@@ -26,6 +27,9 @@ body.sheet-open .flowbar{display:none}
 .flowbar .fb-leg i{grid-column:1/-1;height:8px;border-radius:4px;border:1px solid #8886}
 .flowbar .fb-leg span:last-child{text-align:right}
 .flowbar .sub{font-size:11px;color:#666;margin-top:1px}
+.flowbar .fb-ahead{display:flex;gap:4px;margin-top:4px}
+.flowbar .fb-ahead button{flex:1;font-size:12px;border:1px solid #1e6fe0;color:#1e6fe0;padding:2px 4px;min-width:0;min-height:30px}
+.flowbar .fb-ahead button.on{background:#1e6fe0;color:#fff}
 .flow-cv{position:absolute;left:0;top:0;pointer-events:none}
 body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08)}
 `;
@@ -57,7 +61,7 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
     const bar = document.createElement("div"); bar.className = "flowbar"; bar.dataset.k = KEY;
     bar.innerHTML = `<div class="r1"><span class="fl-beta" style="margin:0">BETA</span><b>${C.place ? C.place + " · " + C.name : TITLE}</b>
       <button id="fbInfo" aria-label="About this model" title="About this model">ⓘ</button><button id="fbHide" aria-label="Hide wind flow overlay" title="Hide">✕</button></div>
-      <div class="sub" id="fbSub"></div>
+      <div class="sub" id="fbSub"></div>${C.ahead ? `<div class="fb-ahead" role="group" aria-label="Look ahead">${[0, ...C.ahead].map((h) => `<button data-h="${h}" aria-pressed="${!h}" class="${h ? "" : "on"}">${h ? "+" + h + " h" : "Now"}</button>`).join("")}</div>` : ""}
       <div class="fb-leg"><i style="background:${LEG}"></i><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50+ kn</span></div>
       <div class="note" id="fbNote" style="display:none">${C.about} Tap the map for the modelled wind at that spot.
       Height data: AWS Terrain Tiles. Use the History bar below to look back through previous maps (up to 3 days).</div>`;
@@ -66,6 +70,11 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
     $b("#fbHide").onclick = () => { const cb = document.querySelector(`#panel input[data-k="${KEY}"]`); if (cb) { cb.checked = false; cb.dispatchEvent(new Event("change", { bubbles: true })); } };
     $b("#fbInfo").onclick = () => { const n = $b("#fbNote"); n.style.display = n.style.display === "none" ? "block" : "none"; };
     const fmtT = (m) => new Date(m * 60000).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+
+    let ahead = 0, shownFor = ""; const seen = [];   // hours looked ahead; live readings kept since the page opened, for the trend
+    bar.querySelectorAll(".fb-ahead button").forEach((b) => b.onclick = () => {
+      ahead = +b.dataset.h; bar.querySelectorAll(".fb-ahead button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); compute();
+    });
 
     // ---------- data ----------
     const elevOf = (n) => { const m = /\((\d+) m\)/.exec(n); return m ? +m[1] : undefined; };
@@ -82,6 +91,13 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
       }
       return out;
     }
+    // expected station readings `ahead` hours after minute t, from the readings then and an hour earlier (no forecast is read)
+    function lookAhead(obs, t) {
+      const ago = pastObs(t - 60), have = new Set(ago.map((o) => o.name));
+      const old = seen.reduce((a, b) => Math.abs(b.t - t + 60) < Math.abs(a.t - t + 60) ? b : a, { t: 0, obs: [] });
+      if (Math.abs(old.t - t + 60) <= 20) for (const o of old.obs) if (!have.has(o.name)) ago.push(o);
+      return model.ahead(obs, ago, t, ahead);
+    }
     function ensureModel() {
       if (modelP) return modelP;
       modelP = fetch(cfg.terrain).then((r) => r.json()).then((T) => { model = new C.Model(T, cfg.options); return model; });
@@ -91,11 +107,14 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
     function compute() {
       if (!model) return;
       const t = TM.t();
-      const obs = t == null ? liveObs() : pastObs(t);
+      let obs = t == null ? liveObs() : pastObs(t);
       nObs = obs.length;
+      const live = t == null, at = live ? Math.floor(Date.now() / 60000) : t;
+      if (C.ahead && live && nObs) { if (!seen.length || at - seen[seen.length - 1].t >= 5) seen.push({ t: at, obs }); while (seen[0].t < at - 90) seen.shift(); }
+      const next = ahead && nObs >= 3 ? lookAhead(obs, at) : null; if (next && next.length) obs = next;
+      shownFor = next && next.length ? `expected ${fmtT(at + ahead * 60)} (+${ahead} h)` : "";
       F = nObs >= 3 ? model.run(obs) : null;
-      const live = t == null;
-      $b("#fbSub").textContent = F ? (live ? `Live · ${nObs} stations${C.updated ? " · " + C.updated() : ""}` : `Past map · ${fmtT(t)} · ${nObs} stations`) : (live ? "Waiting for live readings…" : "Not enough readings at this time");
+      $b("#fbSub").textContent = F ? (shownFor ? `Look-ahead · ${shownFor}, from ${live ? "the latest readings" : "readings at " + fmtT(t)}; arrows still show the readings` : live ? `Live · ${nObs} stations${C.updated ? " · " + C.updated() : ""}` : `Past map · ${fmtT(t)} · ${nObs} stations`) : (live ? "Waiting for live readings…" : "Not enough readings at this time");
       layer._paint();
     }
     TM.on(() => { if (layer._m && model) compute(); });
@@ -206,7 +225,7 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
         const why = model.describe ? model.describe(F, e.latlng.lat, e.latlng.lng) : "";
         const k = model.cellOf(e.latlng.lat, e.latlng.lng), h = Math.max(0, Math.round(model.h[k]));
         this._popup = L.popup({ closeButton: false, className: "flowpop" }).setLatLng(e.latlng)
-          .setContent(`<b>${r.spd.toFixed(1)} kn</b> from ${Math.round(dir)}° ${names[Math.round(dir / 22.5) % 16]}<br><small>${C.name} model (beta) · ground ${model.water[k] ? "sea" : h + " m"}${why ? "<br>" + why : ""}</small>`).openOn(this._m);
+          .setContent(`<b>${r.spd.toFixed(1)} kn</b> from ${Math.round(dir)}° ${names[Math.round(dir / 22.5) % 16]}<br><small>${C.name}${/model$/.test(C.name) ? "" : " model"} (beta) · ground ${model.water[k] ? "sea" : h + " m"}${why ? "<br>" + why : ""}${shownFor ? "<br>" + shownFor : ""}</small>`).openOn(this._m);
       }
     });
     const layer = new FlowLayer(); group.addLayer(layer);
