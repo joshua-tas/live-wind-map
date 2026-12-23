@@ -8312,9 +8312,12 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T06:41:00Z,bom,94970,Hobart (Ellerslie Road),-42.8897,147.3278,15,28,202.5
 2026-12-23T06:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,32.3,37.7,187
 2026-12-23T06:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,31.1,38.5,188
+2026-12-23T06:42:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,13.7,23.5,234
+2026-12-23T06:42:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,37.1,44.1,207
 2026-12-23T06:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,17.7,26.7,192
 2026-12-23T06:42:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,30.4,40.6,201
 2026-12-23T06:42:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,23.3,30.9,212
+2026-12-23T06:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,30.4,42.7,188
 2026-12-23T06:44:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,31,35,225
 2026-12-23T06:45:00Z,bom,95941,Point Cook,-37.9273,144.7566,26,33,202.5
 2026-12-23T06:45:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,21,28,225
@@ -8361,6 +8364,36 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T06:50:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,19,21,152
 2026-12-23T06:50:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,19,21,189
 2026-12-23T06:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,21,25,241
+2026-12-23T06:51:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15,32.4,235
+2026-12-23T06:51:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,39.7,45.5,203
+2026-12-23T06:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,30,38.1,204
+2026-12-23T06:54:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,33.4,38,187
+2026-12-23T06:54:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,34.8,41,186
+2026-12-23T06:54:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11.7,24,227
+2026-12-23T06:54:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,38.2,45.5,204
+2026-12-23T06:54:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,15.8,28.7,198
+2026-12-23T06:54:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,31.4,41.5,205
+2026-12-23T06:54:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,27.9,36,214
+2026-12-23T06:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,28.3,35.9,208
 2026-12-23T06:54:57Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,30,33,224
 2026-12-23T06:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,48,55,221
 2026-12-23T06:55:06Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,19.2,24,204
+2026-12-23T07:00:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,33,44,215
+2026-12-23T07:00:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.24,,1
+2026-12-23T07:00:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.34,,11
+2026-12-23T07:00:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.35,,22
+2026-12-23T07:00:00Z,rems_cur1,rc604,Tasman Bridge South,-42.8673,147.3469,0.84,,22
+2026-12-23T07:00:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.28,,4
+2026-12-23T07:00:00Z,rems_cur2,rc604,Tasman Bridge South,-42.8673,147.3469,0.51,,6
+2026-12-23T07:00:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.28,,340
+2026-12-23T07:00:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.25,,342
+2026-12-23T07:00:00Z,rems_tide,rt616,Low Head tide gauge,-41.0676,146.7979,0.64,0.58,
+2026-12-23T07:00:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,0.70,0.56,
+2026-12-23T07:00:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,17,21,189
+2026-12-23T07:00:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,19,23,195
+2026-12-23T07:00:00Z,rems_wind,rw608,Low Head,-41.0671,146.798,31,36,174
+2026-12-23T07:00:00Z,rems_wind,rw609,Port Admin (Bell Bay),-41.135,146.8696,17,21,157
+2026-12-23T07:00:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,21,24,156
+2026-12-23T07:00:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,19,22,181
+2026-12-23T07:00:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,17,19,237
+2026-12-23T07:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,41,53,215
