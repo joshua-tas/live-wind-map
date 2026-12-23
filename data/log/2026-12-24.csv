@@ -728,6 +728,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:36:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,34.6,40.2,207
 2026-12-23T14:36:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,18.6,35.8,197
 2026-12-23T14:36:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,25,36.1,201
+2026-12-23T14:36:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,25.5,35.9,210
 2026-12-23T14:36:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,24.4,33.2,186
 2026-12-23T14:37:00Z,bom,95872,Fawkner Beacon,-37.9483,144.9269,30,43,202.5
 2026-12-23T14:37:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,17,27,225
@@ -762,9 +763,13 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:40:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,6,7,246
 2026-12-23T14:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,7,8,219
 2026-12-23T14:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,39,50,223
+2026-12-23T14:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,36.8,44.2,175
 2026-12-23T14:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.5,37.9,189
+2026-12-23T14:42:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11.4,27.4,228
 2026-12-23T14:42:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,34.7,42.3,196
+2026-12-23T14:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,19.2,32.2,184
 2026-12-23T14:42:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,31.7,47.6,194
+2026-12-23T14:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,28.8,37.7,195
 2026-12-23T14:44:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,31,34,202
 2026-12-23T14:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,36,43,206
 2026-12-23T14:45:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,33.8,40.9,169
@@ -775,7 +780,13 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:45:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,28.5,43.2,192
 2026-12-23T14:45:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,25.4,35,200
 2026-12-23T14:45:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,30.2,37.8,185
+2026-12-23T14:46:00Z,bom,94847,Point Wilson,-38.0958,144.5359,26,38,202.5
+2026-12-23T14:46:00Z,bom,94870,Moorabbin Airport,-37.98,145.0962,18,26,202.5
 2026-12-23T14:46:06Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,19.8,26,233
+2026-12-23T14:48:00Z,bom,94870,Moorabbin Airport,-37.98,145.0962,19,30,202.5
+2026-12-23T14:48:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,31.2,37.8,191
+2026-12-23T14:48:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,38.1,42.9,199
+2026-12-23T14:48:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,29.8,41.9,194
 2026-12-23T14:49:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,15,23,225
 2026-12-23T14:50:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,26,32,204
 2026-12-23T14:50:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.25,,93
@@ -801,3 +812,13 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:50:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,7,9,201
 2026-12-23T14:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,5,7,236
 2026-12-23T14:50:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,49,217
+2026-12-23T14:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.2,38.7,181
+2026-12-23T14:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,30.7,36.9,188
+2026-12-23T14:51:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,10.5,21.6,221
+2026-12-23T14:51:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,35.6,41.3,205
+2026-12-23T14:51:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,16.5,31.2,185
+2026-12-23T14:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,29.8,41.9,196
+2026-12-23T14:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,24.2,32.9,208
+2026-12-23T14:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,27.1,36.5,185
+2026-12-23T14:54:57Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,30,32,212
+2026-12-23T14:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,42,53,217
