@@ -62,7 +62,7 @@ Layers, "Wind flow · Opus 5.6 (beta)". Same map, colours, history slider and ta
 | | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, last 3 days only |
 |---|---|---|---|---|---|
 | Inverse distance | 3.43 | 2.52 | -1.09 | 31.3° | 3.27 |
-| Sonnet 5.5 | 3.42 | 2.57 | -1.39 | 32.6° | 3.14 |
+| Sonnet 5.5 | 2.96 | 2.17 | -0.21 | 31.9° | 2.82 |
 | Opus 5.6 | 3.03 | 2.24 | -0.17 | 31.9° | 3.03 |
 
 - Settings were tuned on the first 4 days; the last column is the unseen 3 days. Two settings (steering and cliff speed-up) were then set by judgement, stronger than the tuning chose, after seeing both periods.
