@@ -116,6 +116,9 @@ html,body{position:fixed;inset:0;width:100%;height:auto;overflow:hidden}
 <script src="flow-overlay.js"></script>
 <script type="module">
 /* ---------- config: everything location-specific lives in config/site.json ---------- */
+// every request gets a 20 s limit, so one slow or stalled source can never leave the page on "Updating…"
+const _fetch=window.fetch.bind(window);
+window.fetch=(u,o={})=>{if(o.signal)return _fetch(u,o);const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);return _fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
 const CFG=await (await fetch("config/site.json?"+Date.now())).json();
 const TZ=CFG.tz;
 const SIBLINGS=CFG.siblings||[];            // [{name,url}] other sites to link to
@@ -524,7 +527,8 @@ async function loadLogs(){
 /* ---------- orchestration ---------- */
 async function loadAll(){
   $("#status").textContent="Updating…";
-  await Promise.all([loadOM(),loadBOM(),loadPV(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
+  const res=await Promise.allSettled([loadOM(),loadBOM(),loadPV(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
+  res.forEach(r=>{if(r.status==="rejected")console.warn("source failed:",r.reason)});
   lastUpdated="updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
   $("#status").textContent="Updated "+lastUpdated.slice(8);
   if(window.FLOW)window.FLOW.refresh();if(window.FLOWOPUS)window.FLOWOPUS.refresh();
