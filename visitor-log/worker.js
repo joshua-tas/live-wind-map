@@ -52,11 +52,14 @@ export default {
         cursor = page.list_complete ? undefined : page.cursor;
       } while (cursor);
       if (url.searchParams.get("format") === "json") return Response.json(rows, { headers: cors });
-      const by = (f) => { const m = {}; for (const r of rows) if (r.type === "visit") m[f(r)] = (m[f(r)] || 0) + r.count; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
-      const table = (title, e) => `<h2>${title}</h2><table border=1 cellpadding=4>${e.slice(0, 40).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>`;
-      return new Response(`<!doctype html><meta name=viewport content="width=device-width"><title>Visits</title><body style="font:15px system-ui;margin:16px">
-<h1>Wind map visits (private)</h1><p>Counts of sessions by rough location. Cities with many visits and no nearby area are candidates for the next area.</p>
-${table("By city", by(r => `${r.city}, ${r.region}, ${r.country}`))}${table("By region", by(r => `${r.region}, ${r.country}`))}${table("Area opened first", by(r => r.area))}${table("By month", by(r => r.month))}
+      const by = (f, type = "visit") => { const m = {}; for (const r of rows) if (r.type === type) m[f(r)] = (m[f(r)] || 0) + r.count; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+      const names = { all: "All areas (the default view)", sydney: "Sydney Harbour", "port-phillip": "Port Phillip Bay", corio: "Corio Bay (Geelong)", derwent: "Derwent / Hobart", "port-dalrymple": "Port Dalrymple (Tamar)" };
+      const table = (title, note, head, e) => `<h2>${title}</h2><p class=n>${note}</p><table border=1 cellpadding=5 cellspacing=0><tr><th align=left>${head}</th><th>Visits</th></tr>${e.slice(0, 40).map(([k, v]) => `<tr><td>${k}</td><td align=right>${v}</td></tr>`).join("") || "<tr><td colspan=2>No data yet</td></tr>"}</table>`;
+      const place = r => `${r.city}, ${r.region}, ${r.country}`;
+      const nm = r => names[r.area] || r.area;
+      return new Response(`<!doctype html><meta name=viewport content="width=device-width"><title>Visits</title><body style="font:15px system-ui;margin:16px;max-width:680px"><style>.n{color:#666;margin:0 0 6px}h2{margin:22px 0 4px}</style>
+<h1>Live wind map: website visits (private)</h1><p>One visit = one browser session, counted once. Locations are rough (from the visitor's connection), no IP addresses are stored. Your own visits and tests are included.</p>
+${table("Where visitors are from: city", "Cities with many visits and no nearby map area are candidates for the next area.", "City, state/region, country", by(place))}${table("Where visitors are from: state / region", "The same visits grouped by state or region.", "State/region, country", by(r => `${r.region}, ${r.country}`))}${table("Where visitors are from: country", "The same visits grouped by country.", "Country", by(r => r.country))}${table("Map area shown when the visit started", "This is what they looked at, not where they are. The default is All areas, or their saved favourite or last area.", "Map area", by(nm))}${table("Map areas people switched to", "Counted each time someone picks an area from the menu during a visit.", "Map area", by(nm, "area"))}${table("Visits per month", "All visits in each calendar month.", "Month", by(r => r.month))}
 <p><a href="?format=json&token=${encodeURIComponent(tok)}">raw JSON</a></p>`, { headers: { "content-type": "text/html; charset=utf-8" } });
     }
     return new Response("Not found", { status: 404 });
