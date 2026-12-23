@@ -1,0 +1,6 @@
+time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,rain_since_9am_mm,sea_temp_c,tide_m
+2026-12-18T17:25:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,1.35
+2026-12-19T00:25:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.69
+2026-12-19T05:48:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.99
+2026-12-19T11:00:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.72
+2026-12-19T12:00:00Z,sst,ramssa,Storm Bay (BOM RAMSSA),,,,,,,15.16,

@@ -93,11 +93,17 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
       return out;
     }
     // expected station readings `ahead` hours after minute t, from the readings then and an hour earlier (no forecast is read)
+    let wx = null, wxAt = 0;                      // BOM weather for the look-ahead: read only when C.wx names a file, again every 10 minutes
+    function loadWx() {
+      if (!C.wx || Date.now() - wxAt < 600000) return; wxAt = Date.now();
+      fetch(C.wx + "?" + Math.floor(wxAt / 300000)).then((r) => r.json()).then((w) => { wx = w; if (ahead && layer._m && model) compute(); }).catch(() => {});
+    }
     function lookAhead(obs, t) {
+      loadWx();
       const ago = pastObs(t - 60), have = new Set(ago.map((o) => o.name));
       const old = seen.reduce((a, b) => Math.abs(b.t - t + 60) < Math.abs(a.t - t + 60) ? b : a, { t: 0, obs: [] });
       if (Math.abs(old.t - t + 60) <= 20) for (const o of old.obs) if (!have.has(o.name)) ago.push(o);
-      return C.predict ? C.predict(obs, ago, t, ahead) : model.ahead(obs, ago, t, ahead);
+      return C.predict ? C.predict(obs, ago, t, ahead, wx) : model.ahead(obs, ago, t, ahead, wx);
     }
     function ensureModel() {
       if (modelP) return modelP;

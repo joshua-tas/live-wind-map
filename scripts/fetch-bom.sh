@@ -32,3 +32,5 @@ if [ "$(jq length /tmp/bom_stations.json)" -gt 0 ]; then
   jq -c --arg now "$NOW" '{updated:$now,stations:.}' /tmp/bom_stations.json > data/bom.json
   echo "bom.json: $(jq '.stations|length' data/bom.json) stations"
 else echo "BOM: nothing fetched, keeping previous data/bom.json"; fi
+# weather for the Derwent look-ahead (temperature, pressure, humidity, cloud, rain, sea temperature, tide), about every 15 minutes
+python3 scripts/fetch-wx.py --if-older 14 || true

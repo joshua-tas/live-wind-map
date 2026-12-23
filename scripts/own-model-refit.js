@@ -37,7 +37,26 @@ print("\nLOOK-AHEAD (at the stations, unseen days)"); const ahead = Object.assig
 const recent = OLD.filter((x) => old.slice(-60).includes(x.day));        // the daily sea-breeze rhythm moves with the season: learn it from the last 60 older days
 for (const h of [1, 2, 3]) { const W = LAB.fitAhead(LAB.pairs(recent, h), .1), P = LAB.pairs(NEW, h), a = LAB.scoreAhead(P, W), have = cur.ahead && cur.ahead[h], c = have ? LAB.scoreAhead(P, have).model : a.persist;
   row(`+${h} h persistence`, LAB.sum(a.persist)); if (have) row(`+${h} h current`, LAB.sum(c)); row(`+${h} h new fit`, LAB.sum(a.model)); const no = verdict(a.model, c); if (have && !enough) no.unshift(`only ${days.length} days`);
-  if (!no.length) { ahead[h] = W; changed = true; } res.why["ahead" + h] = no.length ? "KEEP: " + no.join("; ") : "CHANGE"; print(`   -> +${h} h ${res.why["ahead" + h]}; skill against persistence ${(100 * (1 - LAB.sum(no.length ? c : a.model).rmse / LAB.sum(a.persist).rmse)).toFixed(0)}%, better in ${wins(no.length ? c : a.model, a.persist).toFixed(0)}% of resamples`); }
+  if (!no.length) { ahead[h] = have && have.wx ? Object.assign({ wx: have.wx }, W) : W; changed = true; } res.why["ahead" + h] = no.length ? "KEEP: " + no.join("; ") : "CHANGE"; print(`   -> +${h} h ${res.why["ahead" + h]}; skill against persistence ${(100 * (1 - LAB.sum(no.length ? c : a.model).rmse / LAB.sum(a.persist).rmse)).toFixed(0)}%, better in ${wins(no.length ? c : a.model, a.persist).toFixed(0)}% of resamples`); }
+
+print("\nWEATHER in the look-ahead (BOM: pressure slope and change, temperature, dew point, cloud, rain, sea temperature, tide)");
+{ const names = ["geo", "press1", "press3", "warm", "temp1", "dew1", "dry", "mix", "cloud", "rain", "tide"], what = { geo: "pressure slope", press1: "pressure change 1 h", press3: "pressure change 3 h", warm: "land warmer than sea", temp1: "temperature change", dew1: "dew point change", dry: "dryness", mix: "mixing with the summit", cloud: "cloud in daylight", rain: "rain", tide: "tide" };
+  const pull = (days) => 10 / days;        // weights are held near zero while there are few days, and let go as days add up
+  let every = Math.max(1, Math.round(S.length / 1000)); while (every > 1 && (every % 2 === 0 || every % 3 === 0)) every++;       // at most about 1000 times, every hour of the day kept
+  for (const h of [1, 2, 3]) { if (!ahead[h]) continue; const P = LAB.wxPairs(S, O.wx, h, ahead[h], every), n = {}; P.forEach((p) => n[p.day] = (n[p.day] || 0) + 1); const ds = Object.keys(n).filter((d) => n[d] >= 100 / every).sort(), nx = Math.min(30, Math.max(1, Math.round(ds.length / 3))), a = ds.slice(0, -nx), b = ds.slice(-nx), A = P.filter((p) => a.includes(p.day)), B = P.filter((p) => b.includes(p.day));
+    if (a.length < 2) { print(`   +${h} h: only ${ds.length} days with weather, nothing to test yet`); continue; }
+    // each clue must help on left-out blocks of the older days; the best one joins first
+    const f = Math.min(6, a.length), cv = (use) => { const o = {}; for (let i = 0; i < f; i++) { const out = a.filter((_, j) => j % f === i); LAB.scoreWx(A.filter((p) => out.includes(p.day)), LAB.fitWx(A.filter((p) => !out.includes(p.day)), use, pull(a.length - out.length)), o); } return LAB.sum(o).rmse; };
+    let use = [], best = LAB.sum(LAB.scoreWx(A, null)).rmse; const none = best, solo = names.map((x) => [x, none - cv([x])]).sort((x, y) => y[1] - x[1]);
+    for (;;) { let g = best - .01, w = null; for (const x of names) if (!use.includes(x)) { const r = cv(use.concat(x)); if (r < g) { g = r; w = x; } } if (!w || use.length > 5) break; use.push(w); best = g; }
+    const base = LAB.scoreWx(B, null), W = LAB.fitWx(A, use, pull(a.length)), t = LAB.scoreWx(B, W), sb = LAB.sum(base, b), st = LAB.sum(t, b), no = [], have = ahead[h].wx; let win = 0; for (let i = 0; i < 1000; i++) { const p = b.map(() => b[Math.floor(rnd() * b.length)]); if (LAB.sum(t, p).rmse < LAB.sum(base, p).rmse) win++; }
+    print(`   +${h} h, ${ds.length} days with weather. Worth alone on the older days (kn): ` + solo.map(([x, v]) => `${what[x]} ${v >= 0 ? "+" : ""}${v.toFixed(2)}`).join(", "));
+    row(`  +${h} h without weather, unseen`, sb); row(`  +${h} h with ${use.length} clues, unseen`, st);
+    if (!use.length) no.push("no clue helps on the older days"); if (ds.length < MIN) no.push(`only ${ds.length} days with weather, needs ${MIN}`); if (use.length && sb.rmse - st.rmse < .1) no.push(`gain ${(sb.rmse - st.rmse).toFixed(2)} kn, needs 0.10`); if (use.length && win < 900) no.push(`better in ${(win / 10).toFixed(0)}% of resamples, needs 90%`); if (st.dir > sb.dir + 2) no.push("direction worse");
+    if (!no.length) { ahead[h] = Object.assign({}, ahead[h], { wx: W }); changed = true; print(`   -> USE: ${use.map((x) => what[x]).join(", ")}`); }
+    else if (have && ds.length >= MIN) { const q = LAB.sum(LAB.scoreWx(B, have), b); if (q.rmse > sb.rmse) { ahead[h] = Object.assign({}, ahead[h]); delete ahead[h].wx; changed = true; print("   -> SWITCH OFF: the weather part no longer helps"); } else print("   -> KEEP the weather part as it is"); }
+    else print("   -> NOT USED: " + no.join("; ")); } }
+
 const fin = Object.assign({}, take, { ahead });
 
 print("\nLOOK-AHEAD MAP (hidden station: its place is predicted h hours ahead from the other stations only)");

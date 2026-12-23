@@ -1,0 +1,2 @@
+time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,rain_since_9am_mm,sea_temp_c,tide_m
+2026-12-14T12:00:00Z,sst,ramssa,Storm Bay (BOM RAMSSA),,,,,,,14.88,

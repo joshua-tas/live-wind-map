@@ -74,6 +74,13 @@ Both Opus overlays on the Derwent have **Now, +1 h, +2 h and +3 h** buttons, whi
 
 It lives in `flow-model-own.js` and uses each station's own and its neighbours' readings now and an hour ago, what is arriving from upwind, the summit, and the time of day. The weights (`flowOwn.options.ahead` in `config/site.json`) are learnt from the log for each horizon. At the stations, on 21 to 23 Dec 2026 (weights chosen on 16 to 20 Dec), RMSE is 3.95, 5.04 and 5.70 kn against 4.37, 5.88 and 6.99 for "no change".
 
+**BOM weather: collected and tested, not used yet.** `scripts/fetch-wx.py` (run by `fetch-bom.sh`, about every 15 minutes) stores, for the 11 BOM stations around the Derwent: air temperature, dew point, humidity, pressure, cloud and rain; plus sea temperature in Storm Bay and the Hobart tide table. `data/wx.json` holds the last 3 days and `data/log-wx/YYYY-MM-DD.csv` keeps everything for good.
+
+- From these the look-ahead can use: pressure slope across the stations (the wind it should drive), pressure change over 1 and 3 h, land warmer than sea, temperature and dew point change, dryness, mixing between river and summit, cloud in daylight, rain, and the tide.
+- BOM keeps only 72 hours of station weather, so there were about 3 days to learn from on 23 Dec 2026. Leaving out one day at a time, no clue helped by more than 0.05 kn, and all of them together made it worse (+3 h: 5.66 kn without, 5.74 to 6.68 with). So their weight is zero, and the page does not load the file.
+- The monthly re-fit tests them again and switches a clue on only when it helps on the older days and the result passes the usual rule (0.1 kn better on unseen days, 90% of resamples, 21 days with weather, so from about 10 Jan 2027). It also switches them off if they stop helping. Check on made-up data: a planted pressure effect was found (2.57 to 1.64 kn), and with no effect nothing was switched on.
+- Sources: BOM station pages; BOM tide tables; BOM's RAMSSA daily sea-surface analysis via the IMOS server, which is made from satellites, ships and buoys (it uses a BOM model's wind only to sort daytime satellite readings) and runs 1 to 2 days behind. Cloud comes from Hobart Airport (and Dover, rarely); a missing cloud report counts as "unknown".
+
 ### Opus 5.6: Ridgeline
 Layers, "Wind flow · Opus 5.6: Ridgeline (beta)", off by default. A separate design from the models above, made only from measured stations.
 

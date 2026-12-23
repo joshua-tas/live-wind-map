@@ -31,4 +31,14 @@ for n, r in R.items():                                         # drop a sensor f
             run = []
         if k is not None: run.append(k)
     out["r"][n] = [[k] + r[k] for k in ks if k not in bad]
+import csv
+wx = {"st": {}, "sst": [], "tide": []}; f_ = lambda v: float(v) if v else None; m_ = lambda s: int(dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp() // 60)
+pos = {s["name"]: s for s in json.load(open(os.path.join(ROOT, "config/site.json")))["bom"]["stations"]}
+for f in sorted(glob.glob(os.path.join(ROOT, "data/log-wx/2*.csv"))):
+    for r in csv.DictReader(open(f, encoding="utf-8")):
+        if r["kind"] == "sst": wx["sst"].append([m_(r["time_utc"]), f_(r["sea_temp_c"])])
+        elif r["kind"] == "tide": wx["tide"].append([m_(r["time_utc"]), f_(r["tide_m"])])
+        elif r["name"] in pos: wx["st"].setdefault(r["name"], {"lat": pos[r["name"]]["lat"], "lon": pos[r["name"]]["lon"], "h": []})["h"].append([m_(r["time_utc"])] + [f_(r[k]) for k in ("temp_c", "dewpoint_c", "humidity_pct", "pressure_hpa", "cloud_oktas", "rain_since_9am_mm")])
+for s in wx["st"].values(): s["h"].sort()
+wx["sst"].sort(); wx["tide"].sort(); out["wx"] = wx
 json.dump(out, open(o.out, "w"), separators=(",", ":")); print("%d stations, %d readings" % (len(st), sum(map(len, out["r"].values()))))

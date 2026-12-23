@@ -59,4 +59,14 @@ const LAB = {};
     for (const { c, s, high } of pairs) { if (high) continue; X.push(zero(c.u, off.d), zero(c.v, off.d)); y.push(-s.kn * Math.sin(s.dir * D) - c.z[0], -s.kn * Math.cos(s.dir * D) - c.z[1]); K.push(zero(c.k, off.k)); z.push(s.kn - c.z[2]); }
     return { d: ridge(X, y, lam), k: ridge(K, z, lam) }; };
   LAB.scoreAhead = (pairs, W) => { const dot = (a, b) => a.reduce((t, x, i) => t + x * b[i], 0), m = {}, p = {}; for (const { day, c, s, high } of pairs) { if (high) continue; LAB.add(p, day, { u: c.z[0], v: c.z[1], spd: c.z[2] }, s); if (W) LAB.add(m, day, { u: c.z[0] + dot(W.d, c.u), v: c.z[1] + dot(W.d, c.v), spd: Math.max(0, c.z[2] + dot(W.k, c.k)) }, s); } return { model: m, persist: p }; };
+
+  // ---------- weather on top of the look-ahead: what it adds to the part the wind readings leave unexplained ----------
+  LAB.wxPairs = (snaps, wx, h, W, every) => { const M = new FlowModelOwn.Model(T, {}), G = new Map(snaps.map((x) => [x.t, x])), ago = LAB.agoOf(snaps), out = [], dot = (a, b) => a.reduce((t, x, i) => t + x * b[i], 0), seen = {};
+    for (const n in wx.st) seen[n] = new Map(wx.st[n].h.map((r) => [r[0], r])); const ix = { st: {}, sst: wx.sst, tide: wx.tide };
+    for (let i = 0; i < snaps.length; i += every || 1) { const x = snaps[i], y = G.get(x.t + h * 60); if (!y) continue; for (const n in seen) { const a = []; for (let t = x.t - 240; t <= x.t; t += 30) if (seen[n].has(t)) a.push(seen[n].get(t)); ix.st[n] = { lat: wx.st[n].lat, lon: wx.st[n].lon, h: a }; } if (!Object.values(ix.st).filter((s) => s.h.length > 5).length) continue;
+      const r = M.wxNow(x.obs, ix, x.t, h); if (!r) continue; const to = new Map(y.obs.map((s) => [s.name, s]));
+      for (const c of M.clues(x.obs, ago(x), x.t, h)) { const s = to.get(c.s.name); if (s && !(c.s.elev > 500)) out.push({ day: x.day, s, r, b: [c.z[0] + dot(W.d, c.u), c.z[1] + dot(W.d, c.v), Math.max(0, c.z[2] + dot(W.k, c.k))] }); } } return out; };
+  LAB.fitWx = (P, use, lam) => { if (!P.length || !use.length) return null; const { tag, ktag } = P[0].r, z = (r, t) => r.map((v, i) => use.includes(t[i]) ? v : 0), X = [], y = [], K = [], q = [];
+    for (const { s, r, b } of P) { X.push(z(r.u, tag), z(r.v, tag)); y.push(-s.kn * Math.sin(s.dir * D) - b[0], -s.kn * Math.cos(s.dir * D) - b[1]); K.push(z(r.k, ktag)); q.push(s.kn - b[2]); } return { d: ridge(X, y, lam), k: ridge(K, q, lam) }; };
+  LAB.scoreWx = (P, w, box) => { const dot = (a, b) => a.reduce((t, x, i) => t + x * b[i], 0), o = box || {}, c = (v) => Math.max(-12, Math.min(12, v)); for (const { day, s, r, b } of P) LAB.add(o, day, w ? { u: b[0] + c(dot(w.d, r.u)), v: b[1] + c(dot(w.d, r.v)), spd: Math.max(0, b[2] + c(dot(w.k, r.k))) } : { u: b[0], v: b[1], spd: b[2] }, s); return o; };
 })();
