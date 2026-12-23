@@ -19,7 +19,6 @@ On an iPhone: open the link in Safari → Share → **Add to Home Screen** for a
 | Ports Victoria wind (8) | [Ports Victoria](https://ports.vic.gov.au/boating-and-events/tides-waves-winds-weather/) via OMC PortWeather | fetched by the Action | ~10 min |
 | TasPorts wind (9), current meters (3), tide gauges (2) | TasPorts REMS API: [Hobart](https://metocean.tasports.com.au/hobart-standby), [Bell Bay](https://metocean.tasports.com.au/bellbay-standby) | live in the browser | ~1 min |
 | CWOP citizen stations (Lovely Banks EW2958, Sydney city DW5330) | [Citizen Weather Observer Program](https://www.wxqa.com/), read-only over the public CWOP APRS-IS servers | fetched by the Action | ~15 min |
-| Forecast model arrows (off by default) | [Open-Meteo](https://open-meteo.com/) | live in the browser | hourly (model) |
 | Link-only sites (off by default) | Seabreeze, WillyWeather, Windfinder, Holfuy, RGYC beacon, BayWinds … | link only | – |
 
 Not included: Port Authority NSW harbour wind sensors (sold commercially, no open feed); the Holfuy Mary Ann Bay station (needs an
@@ -135,7 +134,7 @@ Every reading is stored in [`data/log/`](data/log/) as one CSV per local day (`Y
 
 Direction is where the wind blows **from**, in degrees (for currents: where the water flows **towards**). Sources: `bom`, `pv`, `cwop`,
 `rems_wind`, `rems_cur*` (current meters, depth bands), `rems_tide` (the `kn` column holds the measured height in metres and `gust_kn` the predicted height),
-`rgyc` (history only), `openmeteo` (model). Rows are de-duplicated, so gaps fill in when a source catches up.
+`rgyc` (history only). Older logs also hold `openmeteo` model rows from before that source was removed; nothing reads them. Rows are de-duplicated, so gaps fill in when a source catches up.
 History from 14 Dec 2026 was merged from the five earlier single-area sites (Corio Bay, Derwent, Port Dalrymple, Port Phillip, Sydney Harbour).
 
 ## Run locally

@@ -2,7 +2,7 @@
 # Appends every reading we have to one CSV per local day: data/log/YYYY-MM-DD.csv   (local day = config tz)
 #   time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 # sources: bom | rems_wind | rems_cur (kn=speed, dir=flows TOWARDS) | rems_cur1-3 (depth bands) |
-#          rems_tide (kn column = measured metres, gust_kn column = predicted metres) | pv | openmeteo (model, hourly)
+#          rems_tide (kn column = measured metres, gust_kn column = predicted metres) | pv | lw
 # Rows are de-duplicated on (time_utc, source, id), so re-running is safe and gaps backfill. Also writes data/log/index.json.
 set -u
 cd "$(dirname "$0")/.."
@@ -24,21 +24,6 @@ if [ -s data/rems.json ]; then
           ([$p[0],"rems_cur1",$s.id,$s.name,$s.lat,$s.lon,$p[3],null,$p[4]]), ([$p[0],"rems_cur2",$s.id,$s.name,$s.lat,$s.lon,$p[5],null,$p[6]]),
           ([$p[0],"rems_cur3",$s.id,$s.name,$s.lat,$s.lon,$p[7],null,$p[8]])] | '"$TO_ROWS" data/rems.json >> /tmp/rows.txt
   jq -r '[(.tide // [])[] | . as $s | $s.h[] | [.[0],"rems_tide",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],null]] | '"$TO_ROWS" data/rems.json >> /tmp/rows.txt
-fi
-# Open-Meteo model (hourly, last ~24 h) at the model grid + web-site points from config
-POINTS=$(jq -r '[(.om.grid // [])[], ((.web // [])[] | [.[0],.[1],.[2]])] | .[] | "\(.[0])|\(.[1])|\(.[2])"' $CFG)
-if [ -n "$POINTS" ]; then
-  LATS=$(echo "$POINTS" | cut -d'|' -f2 | paste -sd, -); LONS=$(echo "$POINTS" | cut -d'|' -f3 | paste -sd, -)
-  if om=$(curl -sf -m 30 "https://api.open-meteo.com/v1/forecast?latitude=$LATS&longitude=$LONS&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m&past_days=1&forecast_days=1&wind_speed_unit=kn&timezone=UTC"); then
-    names=$(echo "$POINTS" | cut -d'|' -f1 | jq -R . | jq -s -c .)
-    echo "$om" | jq -r --argjson names "$names" --arg now "$NOW" '
-      (if type=="array" then . else [.] end) as $all
-      | [range(0; $all|length) as $i | $all[$i] as $o
-         | range(0; $o.hourly.time|length) as $j
-         | [($o.hourly.time[$j] + ":00Z"), "openmeteo", ("om" + ($i|tostring)), $names[$i], $o.latitude, $o.longitude,
-            $o.hourly.wind_speed_10m[$j], $o.hourly.wind_gusts_10m[$j], $o.hourly.wind_direction_10m[$j]]
-         | select(.[0] <= $now)] | '"$TO_ROWS" >> /tmp/rows.txt
-  else echo "Open-Meteo fetch failed: model rows skipped" >&2; fi
 fi
 HEADER="time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg"
 for day in $(cut -d'|' -f1 /tmp/rows.txt | sort -u); do

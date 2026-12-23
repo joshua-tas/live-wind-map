@@ -138,8 +138,6 @@ window.fetch=(u,o={})=>{if(o.signal)return _fetch(u,o);const c=new AbortControll
 const CFG=await (await fetch("config/site.json?"+Date.now())).json();
 const TZ=CFG.tz;
 const SIBLINGS=CFG.siblings||[];            // [{name,url}] other sites to link to
-const OM_GRID=(CFG.om&&CFG.om.grid)||[];     // Open-Meteo model grid (modelled, not measured): [name,lat,lon]
-const WEB_SITES=CFG.web||[];                 // sites with no readable feed: [name,lat,lon,url,desc] (model estimate + link)
 const STALE_MIN=75, STALE_TP=20;
 const RS=[].concat(CFG.rems||[]);              // port-authority REMS regions (open CORS, ~1 min data)
 const rctx=R=>({R,REMS:R.api,RPAGE:R.page,
@@ -322,8 +320,6 @@ if(CFG.cwop&&CFG.cwop.stations.length)addLayer("cwop","CWOP citizen stations","M
 if(CFG.beacon)addLayer("beacon","RGYC No. 10 Beacon","Measured · club display, read by our Action");
 if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
 if(HAS_TIDE)addLayer("tide","Tide gauges (TasPorts)","Measured · live");
-if(OM_GRID.length)addLayer("om","Forecast model arrows (Open-Meteo)","Modelled, not measured · off by default");
-if(WEB_SITES.length)addLayer("web","Other wind sites (links)","Model estimate at each site + link · off by default");
 const HOBS={};   // every measured wind station drawn on the map (for the scroll-back history)
 const FLOWOBS={};   // latest measured wind readings, used by the (beta) wind-flow overlay
 let lastUpdated="";
@@ -380,7 +376,7 @@ if(CFG.flowPps&&window.FlowOverlay&&window.FlowModel)window.FLOWPPS=FlowOverlay(
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const panel=$("#panel");
 FLOW_KEYS.filter(k=>saved[k]).slice(0,-1).forEach(k=>saved[k]=false);   // never start with two
-for(const k in layers){const on=saved[k]===undefined?!["om","web",...FLOW_KEYS].includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
+for(const k in layers){const on=saved[k]===undefined?!FLOW_KEYS.includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
   panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b style="font-size:13px">Daily logs</b><br><select id="logDay" style="font-size:14px;margin-top:4px"><option>loading…</option></select> <a id="logLink" href="#" target="_blank" rel="noopener" style="font-size:13px;color:#1e6fe0;font-weight:600">CSV ↗</a></div>`);
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:11px;color:#666;max-width:250px">Cookies only remember your area and favourite. Visits are counted by rough location (country, region, city), never by IP address.</div>`);
@@ -433,30 +429,6 @@ function addLoc(k,loc,stale,ring){
   L.marker([loc.lat,loc.lon],{icon:markerIcon(loc,stale),zIndexOffset:ring?900:0}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(layers[k].group)}
 function lift(ll){const p=map.latLngToContainerPoint(ll),h=map.getSize().y,target=h*0.2;if(p.y>h*0.3||p.y<60)map.panBy([0,p.y-target],{animate:true})}
 const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
-
-/* ---------- Open-Meteo: model grid + site estimates (live, CORS ok) ---------- */
-async function loadOM(){
-  if(!layers.om&&!layers.web)return;
-  const pts=[...OM_GRID.map(p=>({k:"om",name:p[0],lat:p[1],lon:p[2]})),
-             ...WEB_SITES.map(p=>({k:"web",name:p[0],lat:p[1],lon:p[2],url:p[3],desc:p[4]}))];
-  try{
-    const u="https://api.open-meteo.com/v1/forecast?latitude="+pts.map(p=>p.lat).join(",")+"&longitude="+pts.map(p=>p.lon).join(",")
-     +"&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m"
-     +"&minutely_15=wind_speed_10m,wind_direction_10m,wind_gusts_10m&past_days=1&forecast_days=1&past_minutely_15=8&forecast_minutely_15=1"
-     +"&wind_speed_unit=kn&timezone=UTC";
-    const r=await fetch(u);if(!r.ok)throw new Error(r.status);let d=await r.json();if(!Array.isArray(d))d=[d];
-    layers.om&&layers.om.group.clearLayers();layers.web&&layers.web.group.clearLayers();let t;
-    d.forEach((o,i)=>{const p=pts[i],c=o.current;t=c.time+"Z";
-      const mk=(blk)=>blk.time.map((tm,j)=>({t:new Date(tm+"Z"),kn:blk.wind_speed_10m[j],gust:blk.wind_gusts_10m[j],dir:blk.wind_direction_10m[j]})).filter(x=>x.kn!=null);
-      const series=mk(o.hourly), series1=mk(o.minutely_15).filter(x=>+x.t>Date.now()-70*60e3);
-      const loc={name:p.name,lat:p.lat,lon:p.lon,kn:c.wind_speed_10m,dir:c.wind_direction_10m,gust:c.wind_gusts_10m,time:t,series,series1,
-        kind:p.k==="om"?"Open-Meteo model (estimate, not measured)":`${p.desc} · model estimate for this spot`,
-        res24:"Model data, hourly averages.",res1:"Model data, interpolated between hourly values.",
-        extra:p.url?`${link(p.url,"Open "+p.name.split(" – ")[0])}<div class="note" style="margin-top:6px">This site has no data feed we can read, so the arrow is the model value for its position.</div>`:""};
-      addLoc(p.k,loc,p.k==="om");});
-    if(layers.om)setInfo("om",`Modelled · ${OM_GRID.length} points · ${ago(t)}`);if(layers.web)setInfo("web",`${WEB_SITES.length} spots · model estimate + site link`);return true;
-  }catch(e){if(layers.om)setInfo("om","Failed to load ("+e.message+")");if(layers.web)setInfo("web","Failed to load");return false}
-}
 
 /* ---------- BOM via data/bom.json (history included) ---------- */
 async function loadBOM(){
@@ -604,7 +576,7 @@ async function loadLogs(){
 /* ---------- orchestration ---------- */
 async function loadAll(){
   $("#status").textContent="Updating…";
-  const res=await Promise.allSettled([loadOM(),loadBOM(),loadPV(),loadLW(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
+  const res=await Promise.allSettled([loadBOM(),loadPV(),loadLW(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
   res.forEach(r=>{if(r.status==="rejected")console.warn("source failed:",r.reason)});
   lastUpdated="updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
   $("#status").textContent="Updated "+lastUpdated.slice(8);
