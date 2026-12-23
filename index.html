@@ -101,7 +101,8 @@ html,body{position:fixed;inset:0;width:100%;height:auto;overflow:hidden}
 .areamenu .foot{font-size:11px;color:#666;padding:6px 12px 4px;max-width:260px}
 #dock{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 54px);width:calc(100vw - 20px);
   display:flex;flex-direction:column;gap:6px;pointer-events:none}
-body.hist-open #dock{bottom:calc(env(safe-area-inset-bottom) + 12px)}
+body.hist-open #dock{bottom:calc(env(safe-area-inset-bottom) + 6px)}
+body.hist-open .leaflet-bottom{bottom:0}
 #dock>*{pointer-events:auto}
 body.hist-past .wm:not(.hs),body.hist-past .tide{display:none}
 .histbar .r2 .step{font-size:17px;padding:2px 9px}
