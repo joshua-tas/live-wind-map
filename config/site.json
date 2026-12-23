@@ -939,9 +939,9 @@
   ]
  },
  "lw": {"stations": [
-    {"id": "lw_2007", "wmoid": "2007", "state": "vic", "name": "Sandringham YC", "lat": -37.945, "lon": 144.995, "area": "port-phillip", "approx": true,
+    {"id": "lw_2007", "wmoid": "2007", "state": "vic", "name": "Sandringham YC", "lat": -37.945, "lon": 144.995, "area": "port-phillip",
      "url": "https://live-wind.com.au/location.php?wmoid=2007&state=VIC&city=Sandringham+YC&lat=-37.945&lon=144.995&stateName="},
-    {"id": "lw_2011", "wmoid": "2011", "state": "vic", "name": "Black Rock YC (BRYC)", "lat": -37.969, "lon": 145.01, "area": "port-phillip", "approx": true,
+    {"id": "lw_2011", "wmoid": "2011", "state": "vic", "name": "Black Rock YC (BRYC)", "lat": -37.969, "lon": 145.01, "area": "port-phillip",
      "url": "https://live-wind.com.au/location.php?wmoid=2011&state=VIC&city=BRYC&lat=-37.969&lon=145.01&stateName="}]},
  "flow": {"area": "derwent", "terrain": "data/terrain-hobart.json"},
  "flowOpus": {"area": "derwent", "terrain": "data/terrain-derwent-fine.json"},

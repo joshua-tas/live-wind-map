@@ -588,7 +588,7 @@ async function loadLW(){
       const series=(s.h||[]).map(a=>({t:new Date(a[0]),kn:a[1],gust:a[2],dir:a[3]})).filter(x=>x.kn!=null);
       addLoc("lw",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,kind:"Measured · yacht club wind station (via live-wind.com.au)",
         res24:"Club readings via Live Wind, about 10-minute points.",res1:"Club readings via Live Wind.",
-        extra:(m.url?link(m.url,"Live Wind – this station"):"")+`<div class="note">The club station position is approximate (taken from Live Wind). The data comes from Live Wind's own public feed, which is not an official API and may change.</div>`},stale);}
+        extra:(m.url?link(m.url,"Live Wind – this station"):"")+`<div class="note">The station position is the one Live Wind publishes. The data comes from Live Wind's own public feed, which is not an official API and may change.</div>`},stale);}
     setInfo("lw",n?`Measured · ${n} station${n===1?"":"s"} · ${ago(d.updated)}`:"No stations returned");return true;
   }catch(e){setInfo("lw","Not available right now");return false}
 }

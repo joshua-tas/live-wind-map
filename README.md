@@ -95,7 +95,7 @@ Layers, "Wind flow · Port Phillip · Sonnet 5.6 (beta)", off by default. It reu
 One week of data; lee effects are untested.
 
 ## Yacht-club stations via live-wind.com.au
-Sandringham YC and Black Rock YC (Port Phillip) publish only through the Live Wind site's own public JSON (`/hc/query_graph.php`, the feed its web page loads; not an official API, so it may change or stop). `scripts/fetch-livewind.sh` reads them each pass (config: `lw.stations` in `config/site.json`) into `data/lw.json`; logged as source `lw`. Layer: "Yacht clubs (via live-wind.com.au)". Positions are Live Wind's own; Sandringham YC matches OpenStreetMap to about 150 m, Black Rock YC could not be checked and is approximate.
+Sandringham YC and Black Rock YC (Port Phillip) publish only through the Live Wind site's own public JSON (`/hc/query_graph.php`, the feed its web page loads; not an official API, so it may change or stop). `scripts/fetch-livewind.sh` reads them each pass (config: `lw.stations` in `config/site.json`) into `data/lw.json`; logged as source `lw`. Layer: "Yacht clubs (via live-wind.com.au)". Positions are Live Wind's own; Sandringham YC matches OpenStreetMap to about 150 m and the site owner accepted the Black Rock YC position. Both stations feed every wind model (live overlays, history bar, `data/recent.json`, and the monthly tuning and Sonnet-v-Opus tools).
 
 ## Historical data
 
