@@ -2659,4 +2659,13 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T19:14:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,33,36,211
 2026-12-23T19:15:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,1.7,6.1,254
 2026-12-23T19:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,33,42,205
+2026-12-23T19:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.4,38.5,182
+2026-12-23T19:15:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.6,35.2,184
+2026-12-23T19:15:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,12.6,21.9,229
+2026-12-23T19:15:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,34.6,40,197
+2026-12-23T19:15:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,20.8,33.9,190
+2026-12-23T19:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,30.8,45,189
+2026-12-23T19:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,27.7,35.8,203
+2026-12-23T19:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,21.9,32.1,178
 2026-12-23T19:18:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,13.5,17,196
+2026-12-23T19:19:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,31,34,211

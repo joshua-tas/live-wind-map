@@ -1,1 +1,3 @@
-attempt 1 2026-12-23T19:18:57Z dial kn=[13.5] wedge=[196] gust=[17] min=[11]
+attempt 1: image download failed
+attempt 2: image download failed
+attempt 3: image download failed
