@@ -2210,6 +2210,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:06:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,23.9,32.6,205
 2026-12-23T18:06:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,23.3,30.7,176
 2026-12-23T18:09:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,32.9,38.8,182
+2026-12-23T18:09:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,29.4,36.4,184
 2026-12-23T18:09:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11.2,24.5,221
 2026-12-23T18:09:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,36.6,42.9,199
 2026-12-23T18:09:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.6,24.5,190
@@ -2240,9 +2241,16 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:10:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,11,13,219
 2026-12-23T18:10:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,10,11,271
 2026-12-23T18:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,32,42,189
+2026-12-23T18:11:00Z,bom,94898,Cerberus,-38.3646,145.1785,14,21,202.5
+2026-12-23T18:11:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,20,28,247.5
 2026-12-23T18:11:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,20.5,30,193
+2026-12-23T18:12:00Z,bom,94870,Moorabbin Airport,-37.98,145.0962,16,23,202.5
+2026-12-23T18:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,32.4,38.8,186
 2026-12-23T18:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.7,37.4,181
+2026-12-23T18:12:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11.4,24.1,224
 2026-12-23T18:12:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,34.2,41.8,198
+2026-12-23T18:12:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,14.7,30.2,188
+2026-12-23T18:12:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,25.2,36.6,198
 2026-12-23T18:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,35,41,195
 2026-12-23T18:15:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,31,32,215
 2026-12-23T18:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.9,38.6,181
@@ -2253,6 +2261,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,22.5,35.4,195
 2026-12-23T18:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,26.4,33.4,205
 2026-12-23T18:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,23.3,30.9,180
+2026-12-23T18:16:00Z,bom,94853,South Channel Island,-38.3065,144.8016,30,40,202.5
+2026-12-23T18:18:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.6,38,182
+2026-12-23T18:18:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,35.9,42.4,204
 2026-12-23T18:19:57Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,22,26,190
 2026-12-23T18:20:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.51,,38
 2026-12-23T18:20:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.31,,14
@@ -2277,3 +2288,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:20:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,8,13,238
 2026-12-23T18:20:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,7,8,261
 2026-12-23T18:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,36,200
+2026-12-23T18:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.6,37.8,180
+2026-12-23T18:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.3,38.2,178
+2026-12-23T18:21:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11.9,27.9,223
+2026-12-23T18:21:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,36.3,43.2,203
+2026-12-23T18:21:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,16.8,29.3,188
+2026-12-23T18:21:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,20.4,31.5,196
+2026-12-23T18:21:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,24.9,31.1,209
+2026-12-23T18:21:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,27.1,36.5,180
+2026-12-23T18:24:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,35,42,219
+2026-12-23T18:25:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,45,198
+2026-12-23T18:28:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,16.6,21,187
