@@ -111,6 +111,8 @@ html,body{position:fixed;inset:0;width:100%;height:auto;overflow:hidden}
 <div class="sheet" id="sheet"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="flow-model.js"></script>
+<script src="flow-overlay.js"></script>
 <script type="module">
 /* ---------- config: everything location-specific lives in config/site.json ---------- */
 const CFG=await (await fetch("config/site.json?"+Date.now())).json();
@@ -296,9 +298,12 @@ if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
 if(HAS_TIDE)addLayer("tide","Tide gauges (TasPorts)","Measured · live");
 if(OM_GRID.length)addLayer("om","Forecast model arrows (Open-Meteo)","Modelled, not measured · off by default");
 if(WEB_SITES.length)addLayer("web","Other wind sites (links)","Model estimate at each site + link · off by default");
+const FLOWOBS={};   // latest measured wind readings, used by the (beta) wind-flow overlay
+let lastUpdated="";
+if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=window.FlowOverlay({map,CFG,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated});
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const panel=$("#panel");
-for(const k in layers){const on=saved[k]===undefined?!["om","web"].includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
+for(const k in layers){const on=saved[k]===undefined?!["om","web","flow"].includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
   panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b style="font-size:13px">Daily logs</b><br><select id="logDay" style="font-size:14px;margin-top:4px"><option>loading…</option></select> <a id="logLink" href="#" target="_blank" rel="noopener" style="font-size:13px;color:#1e6fe0;font-weight:600">CSV ↗</a></div>`);
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:11px;color:#666;max-width:250px">Cookies only remember your area and favourite. Visits are counted by rough location (country, region, city), never by IP address.</div>`);
@@ -344,6 +349,7 @@ function visit(type){try{const u=CFG.visitLog;if(!u||navigator.doNotTrack==="1"|
 
 const setInfo=(k,t)=>{$("#i-"+k).textContent=t};
 function addLoc(k,loc,stale,ring){
+  if(["bom","pv","tpw","cwop","beacon"].includes(k)&&!loc.cur&&loc.kn!=null&&loc.dir!=null)FLOWOBS[loc.name]={name:loc.name,lat:loc.lat,lon:loc.lon,kn:loc.kn,dir:loc.dir,time:loc.time,stale:!!stale};
   L.marker([loc.lat,loc.lon],{icon:markerIcon(loc,stale),zIndexOffset:ring?900:0}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(layers[k].group)}
 function lift(ll){const p=map.latLngToContainerPoint(ll),h=map.getSize().y,target=h*0.2;if(p.y>h*0.3||p.y<60)map.panBy([0,p.y-target],{animate:true})}
 const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
@@ -505,7 +511,9 @@ async function loadLogs(){
 async function loadAll(){
   $("#status").textContent="Updating…";
   await Promise.all([loadOM(),loadBOM(),loadPV(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
-  $("#status").textContent="Updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
+  lastUpdated="updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
+  $("#status").textContent="Updated "+lastUpdated.slice(8);
+  if(window.FLOW)window.FLOW.refresh();
 }
 loadAll();setInterval(loadAll,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll()});

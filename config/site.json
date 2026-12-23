@@ -938,6 +938,7 @@
    }
   ]
  },
+ "flow": {"area": "derwent", "terrain": "data/terrain-hobart.json"},
  "visitLog": "https://wind-visits.joshua-ragg.workers.dev",
  "beacon": {
   "name": "RGYC No. 10 Beacon (Hopetoun #10)",

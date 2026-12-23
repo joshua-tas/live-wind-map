@@ -34,6 +34,13 @@ Readings are the property of the organisations above; this project only displays
 - `scripts/build-rose.py` turns the logs into small summary files (`data/recent.json`, `data/rose/YYYY-MM.json`) that the wind roses read.
 - `visitor-log/` is an optional private visit counter (Cloudflare Worker, counts by rough location only). See its README.
 
+## Wind flow model (beta, Hobart only)
+An optional overlay (Layers, "Wind flow model · Hobart", off by default) that shows animated streamlines and colour shading for the wind between the live stations. It is **modelled, not measured**, and not a forecast.
+- `flow-model.js` is the model: each live reading is stripped of its local terrain effect, blended across a 500 m grid (nearer stations and stations at a similar height count more), steered around hills and along valleys by a mass-conservation step, then the terrain effect (sea vs land roughness, ridges, lee shelter) is put back.
+- `data/terrain-hobart.json` is a 250 m height grid built by `scripts/build-terrain.py` from the open AWS Terrain Tiles (Terrarium, zoom 11). It is built by hand once, not by the Action.
+- `flow-overlay.js` draws it, adds the BETA badge, the hide button, tap-for-modelled-wind and a history slider (previous maps for up to 7 days, built from `data/recent.json`). The slider only exists while the overlay is on.
+- Tested by hiding each station in turn over 7 days of logged readings (excluding the Kunanyi summit station): typical error about 2.5 kn and 35 degrees. The terrain terms improved speed error only slightly (RMSE 3.45 to 3.40 kn); the main gain is the shape of the flow. Weak spots: light winds, sea breezes, gusts and the lee of Kunanyi.
+
 ## Historical data
 
 Every reading is stored in [`data/log/`](data/log/) as one CSV per local day (`YYYY-MM-DD.csv`, time zone Australia/Sydney for the day boundary):
