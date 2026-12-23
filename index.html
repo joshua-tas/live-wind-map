@@ -363,7 +363,7 @@ hb("#hbPlay").onclick=()=>{if(TIME.play){TIME.stop();return}if(!TIME.steps.lengt
   hb("#hbPlay").textContent="❚❚";TIME.play=setInterval(()=>{if(TIME.idx>=TIME.steps.length-1){TIME.stop();return}TIME.set(TIME.idx+3)},300)};
 $("#histBtn").onclick=e=>{e.stopPropagation();TIME.manual=!TIME.manual;TIME.show()};
 $("#hbScale").style.background=SCALE_CSS;
-const FLOW_KEYS=["flow","flowopus","flowppb"];   // models named after the AI model that built them (two for Hobart, one for Port Phillip); one shows at a time
+const FLOW_KEYS=["flow","flowopus","flowppb","flowpps"];   // models named after the AI model that built them (two for Hobart, two for Port Phillip); one shows at a time
 const flowCommon={time:TIME,dock:$("#dock"),hbar,map,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated};
 if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=FlowOverlay({...flowCommon,key:"flow",cfg:CFG.flow,Model:FlowModel.Model,name:"Sonnet 5.5",note:"Hobart · modelled from live stations and terrain · off by default",
   about:"Estimated from the live station readings and the shape of the land (Hobart and the Derwent only). It is a beta model, not a forecast and not a measurement. Tested on the last 7 days of readings by hiding each station in turn: typical error about 2.2 kn and 35°. Light winds, sea breezes, gusts and the lee of Kunanyi are the weakest; the summit cannot be predicted from the low stations."});
@@ -371,6 +371,8 @@ if(CFG.flowOpus&&window.FlowOverlay&&window.FlowModelOpus)window.FLOWOPUS=FlowOv
   about:"Estimated from the live station readings and a 90 m height grid of the Derwent: wind is steered around hills and along the valley (more so when it is light), sped up over cliff edges and crests, and slowed in the lee. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.2 kn and 32°. The cliff and lee effects follow general rules and have not been measured here. Light winds, sea breezes and gusts are the weakest."});
 if(CFG.flowPpb&&window.FlowOverlay&&window.FlowModelOpus)window.FLOWPPB=FlowOverlay({...flowCommon,key:"flowppb",cfg:CFG.flowPpb,Model:FlowModelOpus.Model,name:"Opus 5.6",place:"Port Phillip",note:"Port Phillip Bay · modelled from live stations and terrain · off by default",
   about:"Estimated from the live station readings around Port Phillip Bay and a 240 m height grid: wind loses speed after crossing land and city and picks up again over open water, with small effects from hills. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.5 kn and 17°. It reads low at the Heads (Point Lonsdale, about 3.5 kn) and high in the city and Frankston. Bass Strait outside the Heads, hilltops, gusts and sudden wind changes are the least certain."});
+if(CFG.flowPps&&window.FlowOverlay&&window.FlowModel)window.FLOWPPS=FlowOverlay({...flowCommon,key:"flowpps",cfg:CFG.flowPps,Model:FlowModel.Model,name:"Sonnet 5.6",place:"Port Phillip",note:"Port Phillip Bay · modelled from live stations and land upwind · off by default",
+  about:"Estimated from the live station readings and the shape of the land around Port Phillip and Corio Bay. Wind that has crossed land is slowed, more the further it has come over land. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.6 kn and 18°. Effects in the lee of hills have not been measured here. Light winds, sea breezes and gusts are the weakest."});
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const panel=$("#panel");
 FLOW_KEYS.filter(k=>saved[k]).slice(0,-1).forEach(k=>saved[k]=false);   // never start with two
@@ -588,7 +590,7 @@ async function loadAll(){
   res.forEach(r=>{if(r.status==="rejected")console.warn("source failed:",r.reason)});
   lastUpdated="updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
   $("#status").textContent="Updated "+lastUpdated.slice(8);
-  if(window.FLOW)window.FLOW.refresh();if(window.FLOWOPUS)window.FLOWOPUS.refresh();if(window.FLOWPPB)window.FLOWPPB.refresh();
+  if(window.FLOW)window.FLOW.refresh();if(window.FLOWOPUS)window.FLOWOPUS.refresh();if(window.FLOWPPB)window.FLOWPPB.refresh();if(window.FLOWPPS)window.FLOWPPS.refresh();
 }
 loadAll();setInterval(loadAll,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll()});

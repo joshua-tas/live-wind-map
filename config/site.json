@@ -942,6 +942,8 @@
  "flowOpus": {"area": "derwent", "terrain": "data/terrain-derwent-fine.json"},
  "flowPpb": {"area": "port-phillip", "terrain": "data/terrain-port-phillip-opus.json",
   "options": {"corr": 50, "nug": 0.3, "fetchF": 0.4, "fetchKm": 12, "landF": 1, "steer": 0.5}},
+ "flowPps": {"area": "port-phillip", "terrain": "data/terrain-port-phillip-sonnet.json",
+  "options": {"fetchF": 0.4, "fetchN": 30, "surf": 1, "d0km": 2, "pw": 0.55, "bShel": 0.3, "aTpi": 0.3}},
  "visitLog": "https://wind-visits.joshua-ragg.workers.dev",
  "beacon": {
   "name": "RGYC No. 10 Beacon (Hopetoun #10)",
