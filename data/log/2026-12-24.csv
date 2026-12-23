@@ -1106,8 +1106,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:30:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,25,37,225
 2026-12-23T15:30:00Z,bom,95988,Maria Island,-42.6621,148.0179,29,35,202.5
 2026-12-23T15:30:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.6,35.6,178
+2026-12-23T15:30:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,27.1,34,182
 2026-12-23T15:30:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,13.5,27,234
+2026-12-23T15:30:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,38.1,45.6,205
 2026-12-23T15:30:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,15.5,31.3,188
+2026-12-23T15:30:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,23.1,31.3,191
 2026-12-23T15:30:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,23.7,30.6,205
 2026-12-23T15:30:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,25.9,32.7,196
 2026-12-23T15:30:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.26,,63
@@ -1133,6 +1136,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:30:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,7,9,201
 2026-12-23T15:30:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,8,9,278
 2026-12-23T15:30:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,32,39,200
+2026-12-23T15:32:00Z,bom,95756,Kurnell,-34.0039,151.2111,23,29,292.5
 2026-12-23T15:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.2,36.3,176
 2026-12-23T15:33:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.9,36.2,184
 2026-12-23T15:33:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,12.6,22.9,229
@@ -1141,12 +1145,15 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:33:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,23.7,31.3,196
 2026-12-23T15:33:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,22.3,30.1,211
 2026-12-23T15:33:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,23.5,29,195
+2026-12-23T15:35:00Z,bom,94847,Point Wilson,-38.0958,144.5359,24,31,202.5
 2026-12-23T15:35:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,33,39,196
 2026-12-23T15:35:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,25,31,200
 2026-12-23T15:36:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.5,36.3,178
 2026-12-23T15:36:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,12.2,22.6,231
 2026-12-23T15:36:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,15.6,25.5,190
+2026-12-23T15:36:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,20.5,27.4,213
 2026-12-23T15:36:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,24.3,33.8,190
+2026-12-23T15:39:00Z,bom,94854,Avalon,-38.0288,144.4783,13,17,247.5
 2026-12-23T15:39:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.5,34.9,179
 2026-12-23T15:39:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.7,36.6,179
 2026-12-23T15:39:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,12.6,26.3,235
@@ -1180,3 +1187,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:40:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,10,13,192
 2026-12-23T15:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,7,9,256
 2026-12-23T15:40:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,35,44,200
+2026-12-23T15:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.5,37.5,182
+2026-12-23T15:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,27.9,34.1,183
+2026-12-23T15:42:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11.5,22.4,234
+2026-12-23T15:42:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,40.8,47.1,204
+2026-12-23T15:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,15.9,28.5,193
+2026-12-23T15:42:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,29.3,37.6,199
+2026-12-23T15:42:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,20.6,29.6,206
+2026-12-23T15:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,24.6,30.6,193
+2026-12-23T15:44:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,24,29,200
+2026-12-23T15:45:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,4.3,8.7,266
+2026-12-23T15:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,31,40,200
