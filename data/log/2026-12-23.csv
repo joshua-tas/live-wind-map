@@ -7805,8 +7805,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T05:38:00Z,bom,95964,Low Head (BOM),-41.0547,146.7874,11,27,112.5
 2026-12-23T05:38:00Z,bom,95972,Campania,-42.6867,147.4258,17,27,157.5
 2026-12-23T05:39:00Z,bom,94759,Terrey Hills,-33.6908,151.2253,5,8,315
+2026-12-23T05:39:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.9,30.8,237
+2026-12-23T05:39:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,43.9,49.1,213
 2026-12-23T05:39:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,18.3,38.8,193
 2026-12-23T05:39:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,28.8,37.5,207
+2026-12-23T05:39:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,30.3,38.6,185
 2026-12-23T05:39:49Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,36,38,218
 2026-12-23T05:40:00Z,bom,94857,Geelong Racecourse,-38.1737,144.3766,18,30,202.5
 2026-12-23T05:40:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.24,,40
@@ -7843,3 +7846,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T05:44:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,32,33,213
 2026-12-23T05:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,35,48,211
 2026-12-23T05:47:06Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,25.6,35,205
+2026-12-23T05:49:07Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,26.4,35,204
