@@ -1,6 +1,7 @@
 /* Hobart wind-flow overlay (BETA): animated streamlines + colour shading drawn from flow-model.js.
    Off by default. Shown only while its Layers tick is on. Includes a history slider (past 7 days) that is only
-   visible while the overlay is on. Created by index.html:  window.FLOW = FlowOverlay({...}) */
+   visible while the overlay is on. Created by index.html, once per model:  FlowOverlay({key, name, about, cfg, Model, ...}).
+   index.html keeps only one of them switched on at a time. */
 (function (g) {
   "use strict";
   const CSS = `
@@ -42,28 +43,27 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
   };
 
   g.FlowOverlay = function (C) {
-    const map = C.map, cfg = C.CFG.flow, TZ = C.TZ;
+    const map = C.map, cfg = C.cfg, TZ = C.TZ, KEY = C.key;
     if (C.scale) { STOPS = C.scale; LEG = C.css; }
-    const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
-    C.addLayer("flow", 'Wind flow model · Hobart <span class="fl-beta">BETA</span>', "Animated flow estimated from live stations and terrain · off by default");
-    const group = C.layers.flow.group;
+    if (!document.getElementById("flowcss")) { const st = document.createElement("style"); st.id = "flowcss"; st.textContent = CSS; document.head.appendChild(st); }
+    C.addLayer(KEY, `Wind flow · ${C.name} (beta)`, C.note);
+    const group = C.layers[KEY].group;
     let model = null, modelP = null, F = null, hist = null, histP = null, atMin = null, steps = [], idx = 0, nObs = 0, played = null;
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // ---------- control bar ----------
-    const bar = document.createElement("div"); bar.className = "flowbar"; bar.id = "flowbar";
-    bar.innerHTML = `<div class="r1"><span class="fl-beta" style="margin:0">BETA</span><b>Modelled wind flow · Hobart</b>
+    const bar = document.createElement("div"); bar.className = "flowbar"; bar.dataset.k = KEY;
+    bar.innerHTML = `<div class="r1"><span class="fl-beta" style="margin:0">BETA</span><b>Wind flow · ${C.name}</b>
       <button id="fbInfo" aria-label="About this model" title="About this model">ⓘ</button><button id="fbHide" aria-label="Hide wind flow overlay" title="Hide">✕</button></div>
       <div class="r2"><button id="fbPlay" aria-label="Play history" title="Play">▶</button><input id="fbRange" type="range" min="0" max="0" step="1" value="0" aria-label="Scroll back through previous maps">
       <span class="when" id="fbWhen">Live</span><button class="live on" id="fbLive">Live</button></div>
       <div class="sub" id="fbSub"></div>
       <div class="fb-leg"><i style="background:${LEG}"></i><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50+ kn</span></div>
-      <div class="note" id="fbNote" style="display:none">Estimated from the live station readings and the shape of the land (Hobart and the Derwent only). It is a beta model, not a forecast and not a measurement.
-      Tested on the last 7 days of readings by hiding each station in turn: typical error about 2.5 kn and 35°. Light winds, sea breezes, gusts and the lee of Kunanyi are the weakest. Tap the map for the modelled wind at that spot.
+      <div class="note" id="fbNote" style="display:none">${C.about} Tap the map for the modelled wind at that spot.
       Height data: AWS Terrain Tiles. Drag the slider to look back through previous maps (up to 7 days).</div>`;
     document.body.appendChild(bar);
     const $b = (s) => bar.querySelector(s);
-    $b("#fbHide").onclick = () => { const cb = document.querySelector('#panel input[data-k="flow"]'); if (cb) { cb.checked = false; cb.dispatchEvent(new Event("change", { bubbles: true })); } };
+    $b("#fbHide").onclick = () => { const cb = document.querySelector(`#panel input[data-k="${KEY}"]`); if (cb) { cb.checked = false; cb.dispatchEvent(new Event("change", { bubbles: true })); } };
     $b("#fbInfo").onclick = () => { const n = $b("#fbNote"); n.style.display = n.style.display === "none" ? "block" : "none"; };
     $b("#fbRange").oninput = (e) => { stop(); setIdx(+e.target.value); };
     $b("#fbLive").onclick = () => { stop(); setIdx(steps.length - 1 > 0 ? steps.length - 1 : 0); };
@@ -94,7 +94,7 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
     }
     function ensureModel() {
       if (modelP) return modelP;
-      modelP = fetch(cfg.terrain).then((r) => r.json()).then((T) => { model = new FlowModel.Model(T, cfg.options); return model; });
+      modelP = fetch(cfg.terrain).then((r) => r.json()).then((T) => { model = new C.Model(T, cfg.options); return model; });
       return modelP;
     }
     function ensureHist() {
@@ -166,14 +166,17 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
         this._pc.getContext("2d").clearRect(0, 0, this._pc.width, this._pc.height);
         if (!F || !model) { return; }
         // colour image (one pixel per model cell, soft edge)
-        const mx = F.mx, my = F.my, im = this._img; im.width = mx; im.height = my;
-        const ic = im.getContext("2d"), id = ic.createImageData(mx, my), E = 5;
+        const mx = F.mx, my = F.my, im = this._img;
+        if (this._imF !== F) {          // recolour only when the field changes, not on every pan
+        this._imF = F; im.width = mx; im.height = my;
+        const ic = im.getContext("2d"), id = ic.createImageData(mx, my), E = Math.max(5, Math.round(1200 / (model.dlat * 111320)));
         for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++) {
           const k = j * mx + i, v = F.spd[k], c = rampRGB(v), e = Math.min(1, Math.min(i, mx - 1 - i, j, my - 1 - j) / E);
           const a = 0.55 * e * (v < 0.5 ? v / 0.5 : 1);
           id.data[k * 4] = c[0]; id.data[k * 4 + 1] = c[1]; id.data[k * 4 + 2] = c[2]; id.data[k * 4 + 3] = Math.round(a * 255);
         }
         ic.putImageData(id, 0, 0);
+        }
         const a = this._xy(model.T.n, model.T.w), b = this._xy(model.T.n - my * model.dlat, model.T.w + mx * model.dlon);
         ctx.imageSmoothingEnabled = true; ctx.drawImage(im, a[0], a[1], b[0] - a[0], b[1] - a[1]);
         this._seed();
@@ -228,9 +231,10 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
         if (!F || !model || !model.inside(e.latlng.lat, e.latlng.lng)) return;
         const r = model.sample(F, e.latlng.lat, e.latlng.lng); if (!r) return;
         const dir = (Math.atan2(-r.u, -r.v) / D2R + 360) % 360, names = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+        const why = model.describe ? model.describe(F, e.latlng.lat, e.latlng.lng) : "";
         const k = model.cellOf(e.latlng.lat, e.latlng.lng), h = Math.max(0, Math.round(model.h[k]));
         this._popup = L.popup({ closeButton: false, className: "flowpop" }).setLatLng(e.latlng)
-          .setContent(`<b>${r.spd.toFixed(1)} kn</b> from ${Math.round(dir)}° ${names[Math.round(dir / 22.5) % 16]}<br><small>Modelled (beta) · ground ${model.water[k] ? "sea" : h + " m"}</small>`).openOn(this._m);
+          .setContent(`<b>${r.spd.toFixed(1)} kn</b> from ${Math.round(dir)}° ${names[Math.round(dir / 22.5) % 16]}<br><small>${C.name} model (beta) · ground ${model.water[k] ? "sea" : h + " m"}${why ? "<br>" + why : ""}</small>`).openOn(this._m);
       }
     });
     const layer = new FlowLayer(); group.addLayer(layer);

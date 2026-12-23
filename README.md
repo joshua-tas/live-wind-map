@@ -34,12 +34,30 @@ Readings are the property of the organisations above; this project only displays
 - `scripts/build-rose.py` turns the logs into small summary files (`data/recent.json`, `data/rose/YYYY-MM.json`) that the wind roses read.
 - `visitor-log/` is an optional private visit counter (Cloudflare Worker, counts by rough location only). See its README.
 
-## Wind flow model (beta, Hobart only)
-An optional overlay (Layers, "Wind flow model · Hobart", off by default) that shows animated streamlines and colour shading for the wind between the live stations. It is **modelled, not measured**, and not a forecast.
+## Wind flow models (beta, Hobart only)
+Two separately built models, each named after the AI model that built it: **Sonnet 5.5** and **Opus 5.6**. Both are off by default and only one shows at a time.
+
+### Sonnet 5.5
+An optional overlay (Layers, "Wind flow · Sonnet 5.5 (beta)", off by default) that shows animated streamlines and colour shading for the wind between the live stations. It is **modelled, not measured**, and not a forecast.
 - `flow-model.js` is the model: each live reading is stripped of its local terrain effect, blended across a 500 m grid (nearer stations and stations at a similar height count more), steered around hills and along valleys by a mass-conservation step, then the terrain effect (sea vs land roughness, ridges, lee shelter) is put back.
 - `data/terrain-hobart.json` is a 250 m height grid built by `scripts/build-terrain.py` from the open AWS Terrain Tiles (Terrarium, zoom 11). It is built by hand once, not by the Action.
 - `flow-overlay.js` draws it, adds the BETA badge, the hide button, tap-for-modelled-wind and a history slider (previous maps for up to 7 days, built from `data/recent.json`). The slider only exists while the overlay is on.
 - Tested by hiding each station in turn over 7 days of logged readings (excluding the Kunanyi summit station): typical error about 2.5 kn and 35 degrees. The terrain terms improved speed error only slightly (RMSE 3.45 to 3.40 kn); the main gain is the shape of the flow. Weak spots: light winds, sea breezes, gusts and the lee of Kunanyi.
+
+### Opus 5.6
+Layers, "Wind flow · Opus 5.6 (beta)". Same map, colours, history slider and tap popup (`flow-overlay.js` draws both), different model and terrain.
+- `flow-model-opus.js`: air is treated as a layer under a lid that is low in light wind and high in strong wind. Conserving mass in that layer steers wind around hills when it is light and over them when it is strong, turns it along the Derwent valley, and speeds it up over ridges and through gaps. Cliff edges and crests (ground curvature along the wind) add speed; steep upwind ground removes it, and the popup says where to expect gusts and eddies. Stations are blended by optimal interpolation.
+- `data/terrain-derwent-fine.json`: 90 m heights, Bridgewater to Iron Pot and Kunanyi to the airport (226 KB, 95 KB gzipped), built once by `scripts/build-terrain-fine.py` from AWS Terrain Tiles (zoom 12).
+- Test (`scripts/validate-flow.js`, 16 to 23 Dec 2026, each station hidden in turn, 8 stations inside the corridor, Kunanyi excluded):
+
+| | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, last 3 days only |
+|---|---|---|---|---|---|
+| Inverse distance | 3.43 | 2.52 | -1.09 | 31.3° | 3.27 |
+| Sonnet 5.5 | 3.42 | 2.57 | -1.39 | 32.6° | 3.14 |
+| Opus 5.6 | 3.03 | 2.24 | -0.17 | 31.9° | 3.03 |
+
+- Settings were tuned on the first 4 days; the last column is the unseen 3 days. Two settings (steering and cliff speed-up) were then set by judgement, stronger than the tuning chose, after seeing both periods.
+- Limits: most of the gain comes from averaging speeds better, not from terrain (without any terrain: 3.10 on the last 3 days). Direction is no better than plain inverse distance. No station sits on a cliff edge or in a lee eddy, so those effects are untested. One week and 8 stations is a small sample. The Kunanyi summit cannot be predicted from low stations (RMSE 9.2 kn).
 
 ## Historical data
 

@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;font:14px -apple-system,system-ui,sans-serif;back
 .btn{pointer-events:auto;border:0;border-radius:8px;background:#ffffffee;padding:7px 10px;font:600 13px inherit;color:#12355b}
 .panel{position:absolute;z-index:1000;right:10px;top:calc(env(safe-area-inset-top) + 48px);background:#fffffff2;border-radius:10px;
   padding:8px 10px;box-shadow:0 2px 8px #0005;max-width:270px;display:none}
-.panel.open{display:block}
+.panel.open{display:block;z-index:1001;max-height:calc(100dvh - 76px);overflow-y:auto}
 .panel label{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
 .panel small{display:block;color:#666;font-size:11px;margin-left:26px;margin-top:-3px}
 .panel input{width:18px;height:18px}
@@ -112,6 +112,7 @@ html,body{position:fixed;inset:0;width:100%;height:auto;overflow:hidden}
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="flow-model.js"></script>
+<script src="flow-model-opus.js"></script>
 <script src="flow-overlay.js"></script>
 <script type="module">
 /* ---------- config: everything location-specific lives in config/site.json ---------- */
@@ -305,15 +306,23 @@ if(OM_GRID.length)addLayer("om","Forecast model arrows (Open-Meteo)","Modelled, 
 if(WEB_SITES.length)addLayer("web","Other wind sites (links)","Model estimate at each site + link · off by default");
 const FLOWOBS={};   // latest measured wind readings, used by the (beta) wind-flow overlay
 let lastUpdated="";
-if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=window.FlowOverlay({map,CFG,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated});
+const FLOW_KEYS=["flow","flowopus"];   // two separately built models, each named after the AI model that built it; one shows at a time
+const flowCommon={map,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated};
+if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=FlowOverlay({...flowCommon,key:"flow",cfg:CFG.flow,Model:FlowModel.Model,name:"Sonnet 5.5",note:"Hobart · modelled from live stations and terrain · off by default",
+  about:"Estimated from the live station readings and the shape of the land (Hobart and the Derwent only). It is a beta model, not a forecast and not a measurement. Tested on the last 7 days of readings by hiding each station in turn: typical error about 2.5 kn and 35°. Light winds, sea breezes, gusts and the lee of Kunanyi are the weakest."});
+if(CFG.flowOpus&&window.FlowOverlay&&window.FlowModelOpus)window.FLOWOPUS=FlowOverlay({...flowCommon,key:"flowopus",cfg:CFG.flowOpus,Model:FlowModelOpus.Model,name:"Opus 5.6",note:"Derwent · finer 90 m terrain, cliffs and hills · off by default",
+  about:"Estimated from the live station readings and a 90 m height grid of the Derwent: wind is steered around hills and along the valley (more so when it is light), sped up over cliff edges and crests, and slowed in the lee. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.2 kn and 32°. The cliff and lee effects follow general rules and have not been measured here. Light winds, sea breezes and gusts are the weakest."});
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const panel=$("#panel");
-for(const k in layers){const on=saved[k]===undefined?!["om","web","flow"].includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
+if(saved.flow&&saved.flowopus)saved.flow=false;
+for(const k in layers){const on=saved[k]===undefined?!["om","web",...FLOW_KEYS].includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
   panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b style="font-size:13px">Daily logs</b><br><select id="logDay" style="font-size:14px;margin-top:4px"><option>loading…</option></select> <a id="logLink" href="#" target="_blank" rel="noopener" style="font-size:13px;color:#1e6fe0;font-weight:600">CSV ↗</a></div>`);
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:11px;color:#666;max-width:250px">Cookies only remember your area and favourite. Visits are counted by rough location (country, region, city), never by IP address.</div>`);
 if(SIBLINGS.length)panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:13px">${SIBLINGS.map(x=>`<div><a href="${x.url}" style="color:#1e6fe0;font-weight:600">${x.name} ↗</a></div>`).join("")}</div>`);
-panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").href="data/log/"+e.target.value+".csv";return}const k=e.target.dataset.k;if(!k)return;layers[k].on=e.target.checked;
+panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").href="data/log/"+e.target.value+".csv";return}const k=e.target.dataset.k;if(!k)return;
+  if(e.target.checked&&FLOW_KEYS.includes(k))for(const o of FLOW_KEYS)if(o!==k&&layers[o]&&layers[o].on){layers[o].on=false;map.removeLayer(layers[o].group);panel.querySelector(`input[data-k="${o}"]`).checked=false}
+  layers[k].on=e.target.checked;
   e.target.checked?layers[k].group.addTo(map):map.removeLayer(layers[k].group);
   localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))))});
 $("#layersBtn").onclick=e=>{e.stopPropagation();panel.classList.toggle("open")};
@@ -518,7 +527,7 @@ async function loadAll(){
   await Promise.all([loadOM(),loadBOM(),loadPV(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
   lastUpdated="updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
   $("#status").textContent="Updated "+lastUpdated.slice(8);
-  if(window.FLOW)window.FLOW.refresh();
+  if(window.FLOW)window.FLOW.refresh();if(window.FLOWOPUS)window.FLOWOPUS.refresh();
 }
 loadAll();setInterval(loadAll,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll()});
