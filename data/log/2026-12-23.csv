@@ -6357,10 +6357,12 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T03:00:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,3,3,243
 2026-12-23T03:00:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,17,20,179
 2026-12-23T03:00:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,24,26,246
+2026-12-23T03:01:00Z,bom,94767,Sydney Airport,-33.9465,151.1731,25,30,45
 2026-12-23T03:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,28.1,34.3,177
 2026-12-23T03:03:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11.1,23.1,226
 2026-12-23T03:03:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,33.3,40,203
 2026-12-23T03:03:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,23.4,31,185
+2026-12-23T03:04:00Z,bom,95766,Sydney Harbour (Wedding Cake West),-33.8405,151.2643,24,34,22.5
 2026-12-23T03:05:00Z,bom,94970,Hobart (Ellerslie Road),-42.8897,147.3278,17,25,180
 2026-12-23T03:05:00Z,bom,95972,Campania,-42.6867,147.4258,17,27,157.5
 2026-12-23T03:06:00Z,bom,94865,Laverton,-37.8565,144.7565,15,25,202.5
@@ -6407,3 +6409,18 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T03:10:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,19,22,175
 2026-12-23T03:10:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,23,25,239
 2026-12-23T03:13:07Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,18.4,24,211
+2026-12-23T03:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.3,34,178
+2026-12-23T03:15:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,25.7,30.3,182
+2026-12-23T03:15:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,12.6,26.8,222
+2026-12-23T03:15:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,36.5,41,204
+2026-12-23T03:15:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,11.9,21.5,189
+2026-12-23T03:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,21.9,30.6,190
+2026-12-23T03:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,23.1,29.3,208
+2026-12-23T03:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,28.5,36.9,188
+2026-12-23T03:20:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.56,,135
+2026-12-23T03:20:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.64,,138
+2026-12-23T03:20:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.67,,17
+2026-12-23T03:20:00Z,rems_cur1,rc619,Risdon,-42.8349,147.3267,0.72,,131
+2026-12-23T03:20:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.43,,128
+2026-12-23T03:20:00Z,rems_cur2,rc619,Risdon,-42.8349,147.3267,0.55,,149
+2026-12-23T03:20:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.58,,164
