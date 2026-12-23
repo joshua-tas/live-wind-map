@@ -10,6 +10,7 @@
 .flowbar{background:#ffffffe8;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-radius:14px;box-shadow:0 2px 10px #0004;
   padding:7px 10px 8px;font:13px -apple-system,system-ui,sans-serif;color:#12355b;display:none}
 .flowbar.show{display:block}
+.flowbar.far{display:none!important}
 .flowbar.locked #hbX{display:none}
 .flowbar button:disabled{opacity:.3;cursor:default}
 body.sheet-open .flowbar{display:none}
@@ -140,7 +141,7 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
         m.off("move zoom viewreset resize", this._reset, this); m.off("click", this._probe, this);
         document.removeEventListener("visibilitychange", this._vis);
         L.DomUtil.remove(this._cv); L.DomUtil.remove(this._pc);
-        bar.classList.remove("show"); document.body.classList.remove("flow-on");
+        bar.classList.remove("show"); bar.classList.remove("far"); if (!document.querySelector(".flowbar.show[data-k]")) document.body.classList.remove("flow-on");
         if (this._popup) m.closePopup(this._popup);
       },
       _reset() {

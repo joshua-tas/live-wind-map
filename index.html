@@ -361,7 +361,9 @@ hb("#hbPlay").onclick=()=>{if(TIME.play){TIME.stop();return}if(!TIME.steps.lengt
   hb("#hbPlay").textContent="❚❚";TIME.play=setInterval(()=>{if(TIME.idx>=TIME.steps.length-1){TIME.stop();return}TIME.set(TIME.idx+3)},300)};
 $("#histBtn").onclick=e=>{e.stopPropagation();TIME.manual=!TIME.manual;TIME.show()};
 $("#hbScale").style.background=SCALE_CSS;
-const FLOW_KEYS=["flow","flowopus","flowown","flowppb","flowpps"];   // models named after the AI model that built them (three for Hobart, two for Port Phillip); one shows at a time
+const FLOW_GROUPS=[["flow","flowpps"],["flowopus","flowppb"],["flowown"]];   // one model = one tick = every area it runs in (Landfall, Valley, Ridgeline)
+const FLOW_CFG={flow:"flow",flowopus:"flowOpus",flowown:"flowOwn",flowppb:"flowPpb",flowpps:"flowPps"};
+const FLOW_KEYS=FLOW_GROUPS.flat();   // models named after the AI model that built them (three for Hobart, two for Port Phillip); one shows at a time
 const flowCommon={time:TIME,dock:$("#dock"),hbar,map,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated};
 if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=FlowOverlay({...flowCommon,key:"flow",cfg:CFG.flow,Model:FlowModel.Model,name:"Sonnet 5.5: Landfall",note:"Hobart · modelled from live stations and terrain · off by default",
   about:"Estimated from the live station readings and the shape of the land (Hobart and the Derwent only). It is a beta model, not a forecast and not a measurement. Tested on the last 7 days of readings by hiding each station in turn: typical error about 2.2 kn and 35°. Light winds, sea breezes, gusts and the lee of Kunanyi are the weakest; the summit cannot be predicted from the low stations."});
@@ -375,16 +377,33 @@ if(CFG.flowPps&&window.FlowOverlay&&window.FlowModel)window.FLOWPPS=FlowOverlay(
   about:"Estimated from the live station readings and the shape of the land around Port Phillip and Corio Bay. Wind that has crossed land is slowed, more the further it has come over land. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.6 kn and 18°. Effects in the lee of hills have not been measured here. Light winds, sea breezes and gusts are the weakest."});
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const panel=$("#panel");
-FLOW_KEYS.filter(k=>saved[k]).slice(0,-1).forEach(k=>saved[k]=false);   // never start with two
+{const on=FLOW_GROUPS.filter(g=>g.some(k=>saved[k])),last=on[on.length-1];   // a model starts in all its areas together; never two models at once
+  FLOW_GROUPS.forEach(g=>g.forEach(k=>saved[k]=g===last))}
 for(const k in layers){const on=saved[k]===undefined?!FLOW_KEYS.includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
   panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
+for(const g of FLOW_GROUPS){const ks=g.filter(k=>layers[k]);if(ks.length<2)continue;   // one row per model: the first member's row stands for all of them
+  const first=panel.querySelector(`input[data-k="${ks[0]}"]`).closest("label");
+  const areas=ks.map(k=>{const a=AREAS_BY_ID(CFG[FLOW_CFG[k]].area);return a?a.name:""}).filter(Boolean);
+  first.lastChild.textContent=" "+layers[ks[0]].label.replace(/ \(beta\)$/," (beta)")+" · "+areas.join(" + ");
+  panel.querySelector("#i-"+ks[0]).textContent=areas.join(" and ")+" together · modelled from live stations and terrain · off by default";
+  for(const k of ks.slice(1)){const l=panel.querySelector(`input[data-k="${k}"]`).closest("label");l.style.display="none";panel.querySelector("#i-"+k).style.display="none"}}
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b style="font-size:13px">Daily logs</b><br><select id="logDay" style="font-size:14px;margin-top:4px"><option>loading…</option></select> <a id="logLink" href="#" target="_blank" rel="noopener" style="font-size:13px;color:#1e6fe0;font-weight:600">CSV ↗</a></div>`);
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:11px;color:#666;max-width:250px">Cookies only remember your area and favourite. Visits are counted by rough location (country, region, city), never by IP address.</div>`);
 if(SIBLINGS.length)panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:13px">${SIBLINGS.map(x=>`<div><a href="${x.url}" style="color:#1e6fe0;font-weight:600">${x.name} ↗</a></div>`).join("")}</div>`);
+function AREAS_BY_ID(id){return (CFG.areas||[]).find(a=>a.id===id)}
+function flowBars(){   // when a model runs in two areas, show the control bar of the area nearest the middle of the screen
+  const c=map.getCenter();
+  for(const g of FLOW_GROUPS){const on=g.filter(k=>layers[k]&&layers[k].on);if(on.length<2)continue;
+    let best=null,bd=1e9;for(const k of on){const a=AREAS_BY_ID(CFG[FLOW_CFG[k]].area);if(!a)continue;const d=(a.center[0]-c.lat)**2+((a.center[1]-c.lng)*.8)**2;if(d<bd){bd=d;best=k}}
+    for(const k of on){const b=document.querySelector(`.flowbar[data-k="${k}"]`);if(b)b.classList.toggle("far",k!==best)}}}
+map.on("moveend",flowBars);
+flowBars();
 panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").href="data/log/"+e.target.value+".csv";return}const k=e.target.dataset.k;if(!k)return;
-  if(e.target.checked&&FLOW_KEYS.includes(k))for(const o of FLOW_KEYS)if(o!==k&&layers[o]&&layers[o].on){layers[o].on=false;map.removeLayer(layers[o].group);panel.querySelector(`input[data-k="${o}"]`).checked=false}
-  layers[k].on=e.target.checked;
-  e.target.checked?layers[k].group.addTo(map):map.removeLayer(layers[k].group);
+  const setOn=(x,v)=>{if(!layers[x])return;layers[x].on=v;panel.querySelector(`input[data-k="${x}"]`).checked=v;v?layers[x].group.addTo(map):map.removeLayer(layers[x].group)};
+  const grp=FLOW_GROUPS.find(g=>g.includes(k));
+  if(grp){if(e.target.checked)for(const o of FLOW_KEYS)if(!grp.includes(o))setOn(o,false);grp.forEach(x=>setOn(x,e.target.checked));flowBars()}
+  else{layers[k].on=e.target.checked;
+  e.target.checked?layers[k].group.addTo(map):map.removeLayer(layers[k].group)}
   localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast()});
 $("#layersBtn").onclick=e=>{e.stopPropagation();panel.classList.toggle("open")};
 $("#refresh").onclick=()=>loadAll();

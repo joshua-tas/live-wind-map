@@ -34,6 +34,8 @@ Readings are the property of the organisations above; this project only displays
 - `visitor-log/` is an optional private visit counter (Cloudflare Worker, counts by rough location only). See its README.
 
 ## Wind flow models (beta, Hobart only)
+**One tick per model.** In Layers, Landfall and Valley each have a single row that switches the model on in both of its areas (Derwent and Port Phillip) at once, so both show on the map together; Ridgeline is Derwent only. Only one model is on at a time. When a model is on in two areas, the control bar shown is the one for the area nearest the middle of the screen.
+
 Two separately built models, each named after the AI model that built it, then a name for its method: **Sonnet 5.5: Landfall** and **Opus 5.6: Valley**. Both are off by default and only one shows at a time.
 
 ### Sonnet 5.5: Landfall
