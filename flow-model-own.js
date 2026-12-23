@@ -186,17 +186,21 @@
   /* ---------- look-ahead: made only from the stations' own readings now and one hour ago ----------
      Each station's change over the next h hours = learnt weights x (how far it is from the others now, the network's wind, the network's trend,
      its own trend, what is arriving from upwind, the summit against the lowland, time of day). A missing hour-ago reading counts as "no trend". */
+  // angle of the year (0 = 1 January) and height of the sun over Hobart (sine; 0 when it is down): midsummer noon 0.93, midwinter noon 0.40
+  const season = (minute) => 2 * Math.PI * (((minute / 1440 - 20454) / 365.2422) % 1);
+  const sunUp = (minute) => { const dec = -23.44 * D * Math.cos(season(minute) + 2 * Math.PI * 10 / 365.24), la = -42.9 * D; return Math.max(0, Math.sin(la) * Math.sin(dec) - Math.cos(la) * Math.cos(dec) * Math.cos(2 * Math.PI * (minute / 1440 + 147.3 / 360))); };
   P.clues = function (now, ago, minute, h) {
     const lowS = (s) => !(s.elev > 500), V = (s) => [-s.kn * Math.sin(s.dir * D), -s.kn * Math.cos(s.dir * D), s.kn], was = {};
     now = now.filter((s) => s.kn != null && s.dir != null); (ago || []).forEach((s) => { if (s.kn != null && s.dir != null) was[s.name] = V(s); });
     const low = now.filter(lowS), mean = (a) => { const m = [0, 0, 0]; a.forEach((v) => v.forEach((x, i) => m[i] += x / a.length)); return m; }; if (low.length < 3) return [];
     const A = mean(low.map(V)), both = low.filter((s) => was[s.name]), A1 = both.length >= 3 ? mean(both.map((s) => V(s).map((x, i) => x - was[s.name][i]))) : [0, 0, 0];
-    const top = now.find((s) => !lowS(s)), Z = top ? V(top) : null, w = 2 * Math.PI * (minute / 1440 + 147.3 / 360), c = Math.cos(w), sn = Math.sin(w), sp = Math.hypot(A[0], A[1]) || 1, ax = A[0] / sp, ay = A[1] / sp, go = sp * 1.852 * h;
+    const top = now.find((s) => !lowS(s)), Z = top ? V(top) : null, w = 2 * Math.PI * (minute / 1440 + 147.3 / 360), c = Math.cos(w), sn = Math.sin(w), q1 = season(minute), Y = [Math.cos(q1), Math.sin(q1)], sp = Math.hypot(A[0], A[1]) || 1, ax = A[0] / sp, ay = A[1] / sp, go = sp * 1.852 * h;
     return now.map((s) => {
       const z = V(s), p = was[s.name], U = [0, 0, 0]; let W = 0.5;
       for (const q of low) { if (q === s) continue; const dx = (s.lon - q.lon) * KM * this.cos, dy = (s.lat - q.lat) * KM, al = dx * ax + dy * ay, cr = dx * ay - dy * ax; if (al < 4) continue; const g2 = Math.exp(-(((al - go) / 25) ** 2) - (cr / 25) ** 2); W += g2; V(q).forEach((x, i) => U[i] += g2 * (x - A[i])); }
       const own = (i) => z[i] - A[i], tr = (i) => p ? z[i] - p[i] - A1[i] : 0, f = (i) => [own(i), A[i], A1[i], tr(i), U[i] / W, Z ? Z[i] - A[i] : 0];
-      return { s, z, u: f(0).concat([1, c, sn, 0, 0, 0]), v: f(1).concat([0, 0, 0, 1, c, sn]), k: f(2).concat([1, c, sn]) };
+      const yr = Y.flatMap((y) => [y, y * c, y * sn]), no = [0, 0, 0, 0, 0, 0], m = (i) => [Y[0] * own(i), Y[0] * A[i], Y[0] * A1[i]];      // the daily rhythm, and how long a wind lasts, both drift through the year
+      return { s, z, u: f(0).concat([1, c, sn, 0, 0, 0], yr, no, m(0)), v: f(1).concat([0, 0, 0, 1, c, sn], no, yr, m(1)), k: f(2).concat([1, c, sn], yr, m(2)) };
     });
   };
   /* ---------- weather clues (BOM: scripts/fetch-wx.py -> data/wx.json), whole river at once ----------
@@ -204,21 +208,22 @@
   P.weather = function (wx, t, h) {
     if (!wx || !wx.st) return null;
     const at = (a, m) => { let b = null; for (const r of a) if (r[0] <= m && r[0] > m - 50) b = r; return b; }, L = [], avg = (f) => { let s = 0, n = 0; for (const q of L) { const v = f(q); if (v != null && isFinite(v)) { s += v; n++; } } return n ? s / n : null; };
+    let nw = 0; for (const n in wx.st) for (const r of wx.st[n].h) if (r[0] <= t && r[0] > nw) nw = r[0]; if (t - nw > 100) return null; const real = t; t = nw;      // the newest reports before now: they come out half an hour or so late
     let top = null; for (const name in wx.st) { const s = wx.st[name], q = { lat: s.lat, lon: s.lon, n: at(s.h, t), a: at(s.h, t - 60), b: at(s.h, t - 180) }; if (!q.n) continue; if (/\(\d{3,} m\)/.test(name)) top = q; else L.push(q); }
-    if (L.length < 3) return null;
+    if (L.length < 3) return null; const tW = t;
     const ch = (k, w) => avg((q) => q[w] && q.n[k] != null && q[w][k] != null ? q.n[k] - q[w][k] : null) || 0, T = avg((q) => q.n[1]), P4 = L.filter((q) => q.n[4] != null), g = [0, 0];
     if (P4.length >= 4) {      // pressure slope across the stations -> the wind that slope drives (southern hemisphere), knots
       const m = (f) => P4.reduce((s, q) => s + f(q), 0) / P4.length, X = (q) => q.lon * KM * this.cos / 100, Y = (q) => q.lat * KM / 100, mx = m(X), my = m(Y), mp = m((q) => q.n[4]); let xx = .02, yy = .02, xy = 0, xp = 0, yp = 0;
       for (const q of P4) { const x = X(q) - mx, y = Y(q) - my, p = q.n[4] - mp; xx += x * x; yy += y * y; xy += x * y; xp += x * p; yp += y * p; }
       const det = xx * yy - xy * xy; g[0] = 16.3 * (xx * yp - xy * xp) / det; g[1] = -16.3 * (yy * xp - xy * yp) / det; const s = Math.hypot(g[0], g[1]); if (s > 60) { g[0] *= 60 / s; g[1] *= 60 / s; }
     }
-    const last = (a) => { let b = null; for (const r of a || []) if (r[0] <= t) b = r; return b; }, sea = last(wx.sst), tide = (m) => { const a = wx.tide || []; for (let i = 1; i < a.length; i++) if (a[i - 1][0] <= m && m <= a[i][0]) { const f = (m - a[i - 1][0]) / (a[i][0] - a[i - 1][0]); return a[i - 1][1] + (a[i][1] - a[i - 1][1]) * (1 - Math.cos(Math.PI * f)) / 2; } return null; };
-    const t0 = tide(t), t1 = tide(t + h * 60), ok = avg((q) => q.n[5]), ang = 2 * Math.PI * (t / 1440 + 147.3 / 360), sun = Math.max(0, -Math.cos(ang));
-    return { geo: g, press1: ch(4, "a"), press3: ch(4, "b") / 3, warm: sea && T != null && t - sea[0] < 7200 ? (T - sea[1]) / 5 : 0, temp1: ch(1, "a"), dew1: ch(2, "a"), dry: (avg((q) => q.n[1] != null && q.n[2] != null ? q.n[1] - q.n[2] : null) || 0) / 5 - 1,
-      mix: top && top.n[1] != null && T != null ? (T - top.n[1] - 9) / 5 : 0, cloud: ok == null ? 0 : (ok - 4) / 4 * sun, rain: Math.min(5, avg((q) => q.a && q.n[6] != null && q.a[6] != null ? Math.max(0, q.n[6] - q.a[6]) : null) || 0), tide: t0 != null && t1 != null ? (t1 - t0) / h : 0 };
+    t = real; const last = (a) => { let b = null; for (const r of a || []) if (r[0] <= t) b = r; return b; }, sea = last(wx.sst), tide = (m) => { const a = wx.tide || []; for (let i = 1; i < a.length; i++) if (a[i - 1][0] <= m && m <= a[i][0]) { const f = (m - a[i - 1][0]) / (a[i][0] - a[i - 1][0]); return a[i - 1][1] + (a[i][1] - a[i - 1][1]) * (1 - Math.cos(Math.PI * f)) / 2; } return null; };
+    const t0 = tide(t), t1 = tide(t + h * 60), ok = avg((q) => q.n[5]), sun = sunUp(t + h * 60), warm = sea && T != null && t - sea[0] < 7200 ? (T - sea[1]) / 5 : 0, ap = wx.st["Hobart Airport"], r0 = ap && at(ap.h, tW), r1 = ap && at(ap.h, tW - 60);
+    return { geo: g, press1: ch(4, "a"), press3: ch(4, "b") / 3, warm, breeze: warm * sun, sun, temp1: ch(1, "a"), dew1: ch(2, "a"), dry: (avg((q) => q.n[1] != null && q.n[2] != null ? q.n[1] - q.n[2] : null) || 0) / 5 - 1,
+      mix: top && top.n[1] != null && T != null ? (T - top.n[1] - 9) / 5 : 0, cloud: ok == null ? 0 : (ok - 4) / 4 * sun, rain: r0 && r1 && r0[6] != null && r1[6] != null && (r0[6] > r1[6] || (r0[6] < r1[6] && r0[6] > 0)) ? 1 : 0, tide: t0 != null && t1 != null ? (t1 - t0) / h : 0 };
   };
   // the same clues as columns: x = [names, per-direction rows, speed row]; A = mean wind of the low stations, Z = summit
-  const WX = ["geo", "press1", "press3", "warm", "temp1", "dew1", "dry", "mix", "cloud", "rain", "tide"];
+  const WX = ["geo", "press1", "press3", "warm", "breeze", "sun", "temp1", "dew1", "dry", "mix", "cloud", "rain", "tide"];
   P.wxRows = function (w, A, Z) {
     const u = [], v = [], k = [], tag = [], ktag = [], gs = Math.hypot(w.geo[0], w.geo[1]);
     u.push(w.geo[0] - A[0], -w.geo[1]); v.push(w.geo[1] - A[1], w.geo[0]); tag.push("geo", "geo"); k.push(gs - A[2]); ktag.push("geo");
@@ -226,11 +231,23 @@
     for (const n of WX.slice(1)) { if (n !== "mix") { u.push(w[n], 0); v.push(0, w[n]); tag.push(n, n); } k.push(w[n]); ktag.push(n); }
     return { u, v, k, tag, ktag };
   };
-  P.ahead = function (now, ago, minute, h, wx) {        // the station readings expected h hours from now; wx = data/wx.json, used only where weights for it exist
-    const W = this.o.ahead && this.o.ahead[h]; if (!W) return null;
-    const dot = (a, b) => a.reduce((t, x, i) => t + x * b[i], 0), C = this.clues(now, ago, minute, h), e = [0, 0, 0];
-    if (W.wx && C.length) { const r = this.wxNow(now, wx, minute, h); if (r) { e[0] = dot(W.wx.d, r.u); e[1] = dot(W.wx.d, r.v); e[2] = dot(W.wx.k, r.k); for (let i = 0; i < 3; i++) e[i] = clamp(e[i], -12, 12); } }   // no weather data: carry on without it
-    return C.map(({ s, z, u, v, k }) => { const x = z[0] + dot(W.d, u) + e[0], y = z[1] + dot(W.d, v) + e[1], sp = Math.max(0, z[2] + dot(W.k, k) + e[2]); return Object.assign({}, s, { kn: sp, dir: (Math.atan2(-x, -y) / D + 360) % 360 }); });
+  // expected station readings h hours from now. wx = data/wx.json, W = weights {d, k, wx?, t?} (default: options.ahead[h]), ago3 = readings three hours ago; whatever is missing is left out
+  P.ahead = function (now, ago, minute, h, wx, W, ago3) {
+    W = W || this.o.ahead && this.o.ahead[h]; if (!W) return null;
+    const dot = (a, b) => a.reduce((t, x, i) => t + x * (b[i] || 0), 0), C = this.clues(now, ago, minute, h), e = [0, 0, 0];
+    if (W.wx && C.length) { const r = this.wxNow(now, wx, minute, h); if (r) { e[0] = dot(W.wx.d, r.u); e[1] = dot(W.wx.d, r.v); e[2] = dot(W.wx.k, r.k); for (let i = 0; i < 3; i++) e[i] = clamp(e[i], -12, 12); } }
+    const w = W.t && C.length ? this.weather(wx, minute, h) : null, was = {}; if (W.t) (ago3 || []).forEach((s) => { if (s.kn != null && s.dir != null) was[s.name] = s; });
+    return C.map((c) => { const { s, z, u, v, k } = c, b = [z[0] + dot(W.d, u) + e[0], z[1] + dot(W.d, v) + e[1], Math.max(0, z[2] + dot(W.k, k) + e[2])];
+      if (W.t && !(s.elev > 500)) { const r = this.treeRow(c, b, w, was[s.name]); for (let i = 0; i < 3; i++) b[i] += treeSum(W.t[i], r); }
+      return Object.assign({}, s, { kn: Math.max(0, b[2]), dir: (Math.atan2(-b[0], -b[1]) / D + 360) % 360 }); });
+  };
+  // decision trees on top of the straight-line part: they learn which clues matter together. A tree is [clue, limit, below, above], a leaf is a number (knots)
+  const treeSum = (T, r) => { let t = 0; for (let q of T) { while (typeof q !== "number") q = r[q[0]] < q[1] ? q[2] : q[3]; t += q; } return t; };
+  const NOWX = new Array(WX.length + 1).fill(0);
+  P.treeRow = function ({ s, z, u, v, k }, b, w, old) {
+    const r = [z[0], z[1], z[2], b[0], b[1], b[2]]; for (let i = 0; i < 6; i++) r.push(u[i], v[i], k[i]); r.push(k[7], k[8], k[9], k[12], s.lat, s.lon);
+    if (old) r.push(z[2] - old.kn, z[0] + old.kn * Math.sin(old.dir * D), z[1] + old.kn * Math.cos(old.dir * D)); else r.push(0, 0, 0);
+    return r.concat(w ? [w.geo[0], w.geo[1]].concat(WX.slice(1).map((n) => w[n])) : NOWX);
   };
   P.wxNow = function (now, wx, minute, h) {
     const w = this.weather(wx, minute, h); if (!w) return null;
@@ -238,8 +255,8 @@
     low.forEach((s) => V(s).forEach((x, i) => A[i] += x / low.length)); return this.wxRows(w, A, top ? V(top) : null);
   };
 
-  // the look-ahead on its own, for use with another map: predictor(options)(obs now, obs an hour ago, unix minute, hours, weather) -> expected station readings
-  const predictor = (opts) => { const p = Object.create(P); p.o = opts || {}; p.cos = Math.cos(-42.889 * D); return (now, ago, minute, h, wx) => p.ahead(now, ago, minute, h, wx); };
+  // the look-ahead on its own, for use with another map: predictor(options)(obs now, obs an hour ago, unix minute, hours, {wx: weather, model: trained weights per hour}, obs three hours ago) -> expected station readings. Without the trained file it uses the options
+  const predictor = (opts) => { const p = Object.create(P); p.o = opts || {}; p.cos = Math.cos(-42.889 * D); return (now, ago, minute, h, x, ago3) => p.ahead(now, ago, minute, h, x && x.wx, x && x.model && x.model[h], ago3); };
 
   g.FlowModelOwn = { Model, DEF, predictor };
 })(typeof window !== "undefined" ? window : globalThis);

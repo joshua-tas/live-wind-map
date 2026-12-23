@@ -72,14 +72,22 @@ Layers, "Wind flow · Opus 5.6: Valley (beta)". Same map, colours, history slide
 ### Look-ahead, +1 to +3 h (Opus 5.6: Valley and Opus 5.6: Ridgeline)
 Both Opus overlays on the Derwent have **Now, +1 h, +2 h and +3 h** buttons, which also work on past times in the History bar. A look-ahead first works out what each station should read by then, and each overlay draws its own map from those readings. No forecast or model output is read.
 
-It lives in `flow-model-own.js` and uses each station's own and its neighbours' readings now and an hour ago, what is arriving from upwind, the summit, and the time of day. The weights (`flowOwn.options.ahead` in `config/site.json`) are learnt from the log for each horizon. At the stations, on 21 to 23 Dec 2026 (weights chosen on 16 to 20 Dec), RMSE is 3.95, 5.04 and 5.70 kn against 4.37, 5.88 and 6.99 for "no change".
+**One predictor, two maps.** It lives in `flow-model-own.js`; both overlays use the same expected readings and differ only in how they fill the map between stations. Inputs: every station's reading now, one and three hours ago, its neighbours, what is arriving from upwind, the summit, time of day, time of year and height of the sun, and BOM weather: pressure slope and change over 1 and 3 h, temperature and dew point change, dryness, land against sea temperature, sea breeze, mixing with the summit, cloud, rain, and the tide.
 
-**BOM weather: collected and tested, not used yet.** `scripts/fetch-wx.py` (run by `fetch-bom.sh`, about every 15 minutes) stores, for the 11 BOM stations around the Derwent: air temperature, dew point, humidity, pressure, cloud and rain; plus sea temperature in Storm Bay and the Hobart tide table. `data/wx.json` holds the last 3 days and `data/log-wx/YYYY-MM-DD.csv` keeps everything for good.
+**Trained on a year (21 Dec 2025 to 20 Dec 2026, 16 stations, hourly), all four seasons.** The weights are in `data/ahead-derwent.json` (290 KB, 80 KB compressed, loaded on first use): a straight-line part whose daily rhythm shifts through the year, plus 160 small decision trees per hour ahead and wind component. It learnt from days 1 to 20 and 30 to 31 of each month and was judged on days 22 to 28 of each month. RMSE at the stations, kn:
 
-- From these the look-ahead can use: pressure slope across the stations (the wind it should drive), pressure change over 1 and 3 h, land warmer than sea, temperature and dew point change, dryness, mixing between river and summit, cloud in daylight, rain, and the tide.
-- BOM keeps only 72 hours of station weather, so there were about 3 days to learn from on 23 Dec 2026. Leaving out one day at a time, no clue helped by more than 0.05 kn, and all of them together made it worse (+3 h: 5.66 kn without, 5.74 to 6.68 with). So their weight is zero, and the page does not load the file.
-- The monthly re-fit tests them again and switches a clue on only when it helps on the older days and the result passes the usual rule (0.1 kn better on unseen days, 90% of resamples, 21 days with weather, so from about 10 Jan 2027). It also switches them off if they stop helping. Check on made-up data: a planted pressure effect was found (2.57 to 1.64 kn), and with no effect nothing was switched on.
-- Sources: BOM station pages; BOM tide tables; BOM's RAMSSA daily sea-surface analysis via the IMOS server, which is made from satellites, ships and buoys (it uses a BOM model's wind only to sort daytime satellite readings) and runs 1 to 2 days behind. Cloud comes from Hobart Airport (and Dover, rarely); a missing cloud report counts as "unknown".
+| Unseen weeks, whole year | +1 h | +2 h | +3 h | +3 h summer / autumn / winter / spring | +3 h direction |
+|---|---|---|---|---|---|
+| No change | 3.56 | 4.28 | 4.80 | 5.18 / 4.43 / 4.53 / 5.02 | 39° |
+| First version (days of data) | 3.27 | 3.89 | 4.34 | 4.33 / 4.24 / 4.36 / 4.43 | 38° |
+| Trained, without BOM weather | 3.11 | 3.58 | 3.87 | 3.95 / 3.78 / 3.76 / 3.99 | 34° |
+| **Trained, with BOM weather (on the page)** | **3.10** | **3.56** | **3.85** | **3.94 / 3.74 / 3.74 / 3.97** | **33°** |
+
+On 21 to 23 Dec 2026, after the training year: 3.80, 4.67 and 5.13 kn against 3.95, 5.02 and 5.68 for the first version. The weather adds little speed skill (about 0.02 kn over the year), and more in direction (1° over the year, 5° at +3 h on those three days). Most of the gain is from the year of data and the trees. If the weather file or the trained file is missing, it carries on without it.
+
+- **Live weather:** `scripts/fetch-wx.py` (run by `fetch-bom.sh`, about every 15 minutes) writes `data/wx.json` (last 3 days) and `data/log-wx/YYYY-MM-DD.csv` (kept for good). Sea temperature is BOM's RAMSSA daily analysis via the IMOS server, made from satellites, ships and buoys (it uses a BOM model's wind only to sort daytime satellite readings), 1 to 2 days behind.
+- **Where the year came from:** BOM sells its archive, so the hourly station reports (as sent out by BOM) come from Ogimet's public archive; Hobart Airport from its aviation reports (Iowa Environmental Mesonet); TasPorts from its own server; tides and sea temperature from BOM. Rain is only "rained in the last hour at Hobart Airport"; cloud is Hobart Airport only; Dover reports about once a day.
+- **Train again** (about once a year, or when stations change): `scripts/own-model-year.py` for each source (about an hour, slow on purpose), `own-model-year-pack.py`, then `own-model-train.py YEAR.json --apply`, which writes only if it beats the live weights. The monthly `own-model-refit.py` checks the trained look-ahead but never changes it.
 
 ### Opus 5.6: Ridgeline
 Layers, "Wind flow · Opus 5.6: Ridgeline (beta)", off by default. A separate design from the models above, made only from measured stations.
@@ -94,6 +102,10 @@ Test, 21 to 23 Dec 2026, settings chosen on 16 to 20 Dec; each station hidden in
 | Inverse distance, no change | 3.40 | 4.68 | 5.94 | 7.06 |
 | Opus 5.6: Valley | 3.34 | 4.38 | 5.19 | 5.71 |
 | Opus 5.6: Ridgeline | 3.12 | 4.21 | 5.06 | 5.63 |
+
+Ridgeline's Now map on the whole year (hourly, each station hidden in turn): RMSE 3.46 kn on Dec 2025 to 20 Nov 2026 and 3.69 on the 30 days after, against 3.95 and 4.22 for inverse distance. Re-tuning it on the year gained only 0.05 kn, so its settings stay.
+
+With the look-ahead trained on a year, 21 to 23 Dec: Valley 4.34, 4.90, 5.15; Ridgeline 4.18, 4.81, 5.11 at +1, +2, +3 h.
 
 Limits: three unseen days is few, and they were scored more than once during building, so small gaps between the two are not settled. Lee, cliff, crest and valley-turning strengths are judgement: no station can test them. Ridgeline reads about 2 kn low at John Garrow Light, and the Kunanyi summit cannot be predicted from below. The look-ahead cannot see a front before a station feels it, and its time-of-day part was learnt in one December week. In light wind the Opus 5.6 map can show about twice the station speed on hilltops.
 
