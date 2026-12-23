@@ -15,6 +15,7 @@ TO_ROWS='.[] | select(.[0] != null and .[6] != null)
   | ((.[0]|fromdateiso8601|strflocaltime("%Y-%m-%d")) + "|" + (map(if . == null then "" else tostring end) | join(",")))'
 [ -s data/bom.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"bom",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/bom.json >> /tmp/rows.txt
 [ -s data/pv.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"pv",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/pv.json >> /tmp/rows.txt
+[ -s data/lw.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"lw",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/lw.json >> /tmp/rows.txt
 [ -s data/cwop.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"cwop",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/cwop.json >> /tmp/rows.txt
 [ -s data/rgyc_hist.json ] && jq -r '[.[] | [.t,"rgyc","beacon10","RGYC No.10 Beacon",-38.12328,144.40202,.kn,.gust,.dir]] | '"$TO_ROWS" data/rgyc_hist.json >> /tmp/rows.txt
 if [ -s data/rems.json ]; then

@@ -9,7 +9,7 @@ Wind sources only (not model rows, currents or tide). Direction is where the win
 import csv, glob, json, os, sys, time, datetime
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LOG = os.path.join(ROOT, "data", "log"); OUT = os.path.join(ROOT, "data", "rose")
-WIND = {"bom", "pv", "cwop", "rems_wind", "rgyc", "holfuy"}
+WIND = {"bom", "pv", "lw", "cwop", "rems_wind", "rgyc", "holfuy"}
 BANDS = [(0, 7), (7, 14), (14, 21), (21, 28), (28, 999)]
 os.makedirs(OUT, exist_ok=True)
 

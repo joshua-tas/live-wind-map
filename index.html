@@ -316,6 +316,7 @@ const addLayer=(k,label,note)=>{layers[k]={label,note,group:L.layerGroup()}};
 if(HAS_WIND)addLayer("tpw","Port-authority wind (TasPorts)","Measured · live, ~1 min");
 if(CFG.bom&&CFG.bom.stations.length)addLayer("bom","BOM stations","Measured · updated via GitHub Action");
 if(CFG.pv&&CFG.pv.stations.length)addLayer("pv","Ports Victoria","Measured · via GitHub Action");
+if(CFG.lw&&CFG.lw.stations.length)addLayer("lw","Yacht clubs (via live-wind.com.au)","Measured · Sandringham YC, Black Rock YC · via GitHub Action");
 if(CFG.cwop&&CFG.cwop.stations.length)addLayer("cwop","CWOP citizen stations","Measured · citizen weather, ~15 min");
 if(CFG.beacon)addLayer("beacon","RGYC No. 10 Beacon","Measured · club display, read by our Action");
 if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
@@ -424,8 +425,8 @@ function visit(type){try{const u=CFG.visitLog;if(!u||navigator.doNotTrack==="1"|
 
 const setInfo=(k,t)=>{$("#i-"+k).textContent=t};
 function addLoc(k,loc,stale,ring){
-  if(["bom","pv","tpw","cwop","beacon"].includes(k)&&!loc.cur)HOBS[k+"|"+loc.name]={k,loc};
-  if(["bom","pv","tpw","cwop","beacon"].includes(k)&&!loc.cur&&loc.kn!=null&&loc.dir!=null)FLOWOBS[loc.name]={name:loc.name,lat:loc.lat,lon:loc.lon,kn:loc.kn,dir:loc.dir,time:loc.time,stale:!!stale};
+  if(["bom","pv","lw","tpw","cwop","beacon"].includes(k)&&!loc.cur)HOBS[k+"|"+loc.name]={k,loc};
+  if(["bom","pv","lw","tpw","cwop","beacon"].includes(k)&&!loc.cur&&loc.kn!=null&&loc.dir!=null)FLOWOBS[loc.name]={name:loc.name,lat:loc.lat,lon:loc.lon,kn:loc.kn,dir:loc.dir,time:loc.time,stale:!!stale};
   L.marker([loc.lat,loc.lon],{icon:markerIcon(loc,stale),zIndexOffset:ring?900:0}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(layers[k].group)}
 function lift(ll){const p=map.latLngToContainerPoint(ll),h=map.getSize().y,target=h*0.2;if(p.y>h*0.3||p.y<60)map.panBy([0,p.y-target],{animate:true})}
 const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
@@ -577,6 +578,20 @@ async function loadPV(){
     setInfo("pv",n?`Measured · ${n} station${n===1?"":"s"} · ${ago(d.updated)}`:"No stations returned");return true;
   }catch(e){setInfo("pv","Not available right now");return false}
 }
+async function loadLW(){
+  if(!layers.lw)return;const g=layers.lw.group;
+  try{
+    const r=await fetch("data/lw.json?"+Date.now());if(!r.ok)throw new Error(r.status);const d=await r.json();
+    const meta=Object.fromEntries((CFG.lw.stations||[]).map(x=>[x.id,x]));
+    g.clearLayers();let n=0;
+    for(const s of d.stations||[]){if(s.kn==null)continue;n++;const stale=ageMin(s.time)>STALE_MIN,m=meta[s.id]||{};
+      const series=(s.h||[]).map(a=>({t:new Date(a[0]),kn:a[1],gust:a[2],dir:a[3]})).filter(x=>x.kn!=null);
+      addLoc("lw",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,kind:"Measured · yacht club wind station (via live-wind.com.au)",
+        res24:"Club readings via Live Wind, about 10-minute points.",res1:"Club readings via Live Wind.",
+        extra:(m.url?link(m.url,"Live Wind – this station"):"")+`<div class="note">The club station position is approximate (taken from Live Wind). The data comes from Live Wind's own public feed, which is not an official API and may change.</div>`},stale);}
+    setInfo("lw",n?`Measured · ${n} station${n===1?"":"s"} · ${ago(d.updated)}`:"No stations returned");return true;
+  }catch(e){setInfo("lw","Not available right now");return false}
+}
 /* ---------- daily log list ---------- */
 async function loadLogs(){
   try{const r=await fetch("data/log/index.json?"+Date.now());const days=(await r.json()).reverse();
@@ -586,7 +601,7 @@ async function loadLogs(){
 /* ---------- orchestration ---------- */
 async function loadAll(){
   $("#status").textContent="Updating…";
-  const res=await Promise.allSettled([loadOM(),loadBOM(),loadPV(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
+  const res=await Promise.allSettled([loadOM(),loadBOM(),loadPV(),loadLW(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
   res.forEach(r=>{if(r.status==="rejected")console.warn("source failed:",r.reason)});
   lastUpdated="updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
   $("#status").textContent="Updated "+lastUpdated.slice(8);
