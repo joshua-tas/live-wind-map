@@ -79,9 +79,9 @@ html,body{position:fixed;inset:0;width:100%;height:auto;overflow:hidden}
 .leaflet-top.leaflet-left{top:calc(env(safe-area-inset-top) + 52px)}
 .panel{top:calc(env(safe-area-inset-top) + 52px)}
 .panel .hint{font-size:12px;color:#555;margin:0 0 6px;max-width:240px}
-.legend{left:50%;right:auto;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;align-items:center;gap:10px;
+.legend{left:10px;right:10px;transform:none;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;align-items:center;gap:10px;
   padding:6px 14px;border-radius:20px;white-space:nowrap;background:#ffffffd9;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
-.legend .ramp{width:160px;margin:0 0 2px}.legend .tk{width:160px}
+.legend .ramp,.legend .tk{width:100%}
 .sheet{height:88vh;height:88dvh;max-height:none;overflow:hidden;padding-top:8px}
 .sheet.open{transform:translateY(calc(88vh - 46vh));transform:translateY(calc(88dvh - 46dvh))}
 .sheet.open.large{transform:none;overflow-y:auto;overscroll-behavior:contain}
@@ -99,12 +99,16 @@ html,body{position:fixed;inset:0;width:100%;height:auto;overflow:hidden}
 .areamenu .a{flex:1;padding:11px 12px;font-size:15px;color:#12355b}
 .areamenu .star{border:0;background:none;font-size:22px;line-height:1;padding:8px 12px;cursor:pointer;color:#e0a100}
 .areamenu .foot{font-size:11px;color:#666;padding:6px 12px 4px;max-width:260px}
-#dock{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 54px);width:min(440px,calc(100vw - 20px));
+#dock{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 54px);width:calc(100vw - 20px);
   display:flex;flex-direction:column;gap:6px;pointer-events:none}
+body.hist-open #dock{bottom:calc(env(safe-area-inset-bottom) + 12px)}
 #dock>*{pointer-events:auto}
 body.hist-past .wm:not(.hs),body.hist-past .tide{display:none}
 .histbar .r2 .step{font-size:17px;padding:2px 9px}
 .histbar .x{margin-left:2px}
+.legend>div{flex:1;min-width:0}
+body.hist-open #legend{display:none}
+.histbar.locked .fb-leg{display:none}
 </style>
 </head>
 <body>
@@ -114,7 +118,8 @@ body.hist-past .wm:not(.hs),body.hist-past .tide{display:none}
 <div class="areamenu" id="areaMenu"></div>
 <div id="dock"><div class="flowbar histbar" id="histbar"><div class="r1"><b>History · last 3 days</b><span class="when" id="hbWhen">Now</span><button class="live on" id="hbLive">Live</button><button id="hbX" class="x" aria-label="Close history" title="Close">✕</button></div>
   <div class="r2"><button id="hbPlay" aria-label="Play" title="Play">▶</button><button class="step" id="hbPrev" aria-label="Previous recorded time" title="Previous reading">◀</button><input id="hbRange" type="range" min="0" max="0" step="1" value="0" aria-label="Scroll back through the last 3 days"><button class="step" id="hbNext" aria-label="Next recorded time" title="Next reading">▶</button></div>
-  <div class="sub" id="hbSub">Loading…</div></div></div>
+  <div class="sub" id="hbSub">Loading…</div>
+  <div class="fb-leg"><i id="hbScale"></i><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50+ kn</span></div></div></div>
 <div class="panel" id="panel"><div class="hint">Wind arrows point downwind · tap one for graphs<span id="curTxt" style="display:none"> · thin black arrows = current, pointing the way the water flows</span></div></div>
 <div class="legend" id="legend"><b>kn</b><div><div class="ramp"></div><div class="tk"><span>0</span><span>14</span><span>28+</span></div></div></div>
 <div class="sheet" id="sheet"></div>
@@ -338,7 +343,7 @@ const TIME={hist:null,p:null,steps:[],idx:0,cbs:[],users:new Set(),manual:false,
     hb("#hbSub").textContent=live?"Live readings · use ◀ ▶ to step back through each recorded time":"Past readings · tap an arrow for its graphs (they show current values)";
     this.cbs.forEach(f=>f())},
   stop(){if(this.play){clearInterval(this.play);this.play=null}hb("#hbPlay").textContent="▶"},
-  show(){const on=this.manual||this.users.size>0;hbar.classList.toggle("show",on);hbar.classList.toggle("locked",this.users.size>0);
+  show(){const on=this.manual||this.users.size>0;hbar.classList.toggle("show",on);document.body.classList.toggle("hist-open",on);hbar.classList.toggle("locked",this.users.size>0);
     if(on)this.load();else{this.stop();if(this.steps.length)this.set(this.steps.length-1)}},
   use(k,on){if(on){this.users.add(k);this.show()}else{this.users.delete(k);queueMicrotask(()=>this.show())}}};
 const fmtWhen=m=>new Date(m*60000).toLocaleString("en-AU",{timeZone:TZ,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
@@ -356,6 +361,7 @@ hb("#hbPlay").onclick=()=>{if(TIME.play){TIME.stop();return}if(!TIME.steps.lengt
   if(TIME.idx>=TIME.steps.length-1)TIME.idx=Math.max(0,TIME.steps.length-1-288);   // from 24 h ago
   hb("#hbPlay").textContent="❚❚";TIME.play=setInterval(()=>{if(TIME.idx>=TIME.steps.length-1){TIME.stop();return}TIME.set(TIME.idx+3)},300)};
 $("#histBtn").onclick=e=>{e.stopPropagation();TIME.manual=!TIME.manual;TIME.show()};
+$("#hbScale").style.background=SCALE_CSS;
 const FLOW_KEYS=["flow","flowopus"];   // two separately built models, each named after the AI model that built it; one shows at a time
 const flowCommon={time:TIME,dock:$("#dock"),hbar,map,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated};
 if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=FlowOverlay({...flowCommon,key:"flow",cfg:CFG.flow,Model:FlowModel.Model,name:"Sonnet 5.5",note:"Hobart · modelled from live stations and terrain · off by default",
