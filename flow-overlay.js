@@ -6,10 +6,11 @@
   "use strict";
   const CSS = `
 .fl-beta{display:inline-block;background:#f5a800;color:#3a2a00;font:800 10px -apple-system,system-ui,sans-serif;letter-spacing:.06em;border-radius:5px;padding:1px 5px;margin-left:4px;vertical-align:1px}
-.flowbar{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 54px);width:min(440px,calc(100vw - 20px));
-  background:#ffffffe8;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-radius:14px;box-shadow:0 2px 10px #0004;
+.flowbar{background:#ffffffe8;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-radius:14px;box-shadow:0 2px 10px #0004;
   padding:7px 10px 8px;font:13px -apple-system,system-ui,sans-serif;color:#12355b;display:none}
 .flowbar.show{display:block}
+.flowbar.locked #hbX{display:none}
+.flowbar button:disabled{opacity:.3;cursor:default}
 body.sheet-open .flowbar{display:none}
 .flowbar .r1{display:flex;align-items:center;gap:6px}
 .flowbar .r1 b{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -26,9 +27,8 @@ body.sheet-open .flowbar{display:none}
 .flowbar .fb-leg span:last-child{text-align:right}
 .flowbar .sub{font-size:11px;color:#666;margin-top:1px}
 .flow-cv{position:absolute;left:0;top:0;pointer-events:none}
-body.flow-past .wm{opacity:.4}
 body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08)}
-@media(max-width:430px){.flowbar{bottom:calc(env(safe-area-inset-bottom) + 52px)}}`;
+`;
 
   const D2R = Math.PI / 180;
   // wind colour scale shared with the station arrows (supplied by index.html)
@@ -48,33 +48,22 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
     if (!document.getElementById("flowcss")) { const st = document.createElement("style"); st.id = "flowcss"; st.textContent = CSS; document.head.appendChild(st); }
     C.addLayer(KEY, `Wind flow · ${C.name} (beta)`, C.note);
     const group = C.layers[KEY].group;
-    let model = null, modelP = null, F = null, hist = null, histP = null, atMin = null, steps = [], idx = 0, nObs = 0, played = null;
+    let model = null, modelP = null, F = null, nObs = 0;
+    const TM = C.time;   // shared scroll-back time control (History bar), owned by index.html
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // ---------- control bar ----------
     const bar = document.createElement("div"); bar.className = "flowbar"; bar.dataset.k = KEY;
     bar.innerHTML = `<div class="r1"><span class="fl-beta" style="margin:0">BETA</span><b>Wind flow · ${C.name}</b>
       <button id="fbInfo" aria-label="About this model" title="About this model">ⓘ</button><button id="fbHide" aria-label="Hide wind flow overlay" title="Hide">✕</button></div>
-      <div class="r2"><button id="fbPlay" aria-label="Play history" title="Play">▶</button><input id="fbRange" type="range" min="0" max="0" step="1" value="0" aria-label="Scroll back through previous maps">
-      <span class="when" id="fbWhen">Live</span><button class="live on" id="fbLive">Live</button></div>
       <div class="sub" id="fbSub"></div>
       <div class="fb-leg"><i style="background:${LEG}"></i><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50+ kn</span></div>
       <div class="note" id="fbNote" style="display:none">${C.about} Tap the map for the modelled wind at that spot.
-      Height data: AWS Terrain Tiles. Drag the slider to look back through previous maps (up to 7 days).</div>`;
-    document.body.appendChild(bar);
+      Height data: AWS Terrain Tiles. Use the History bar below to look back through previous maps (up to 3 days).</div>`;
+    C.dock.insertBefore(bar, C.hbar);
     const $b = (s) => bar.querySelector(s);
     $b("#fbHide").onclick = () => { const cb = document.querySelector(`#panel input[data-k="${KEY}"]`); if (cb) { cb.checked = false; cb.dispatchEvent(new Event("change", { bubbles: true })); } };
     $b("#fbInfo").onclick = () => { const n = $b("#fbNote"); n.style.display = n.style.display === "none" ? "block" : "none"; };
-    $b("#fbRange").oninput = (e) => { stop(); setIdx(+e.target.value); };
-    $b("#fbLive").onclick = () => { stop(); setIdx(steps.length - 1 > 0 ? steps.length - 1 : 0); };
-    $b("#fbPlay").onclick = () => {
-      if (played) { stop(); return; }
-      if (!steps.length) return;
-      if (idx >= steps.length - 1) idx = Math.max(0, steps.length - 49);   // replay the last day
-      $b("#fbPlay").textContent = "❚❚";
-      played = setInterval(() => { if (idx >= steps.length - 1) { stop(); return; } setIdx(idx + 1); }, 350);
-    };
-    function stop() { if (played) { clearInterval(played); played = null; } $b("#fbPlay").textContent = "▶"; }
     const fmtT = (m) => new Date(m * 60000).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
 
     // ---------- data ----------
@@ -84,7 +73,7 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
       return Object.values(C.FLOWOBS).filter((o) => !o.stale && o.kn != null && o.dir != null && inRange(o)).map((o) => ({ name: o.name, lat: o.lat, lon: o.lon, kn: o.kn, dir: o.dir, elev: elevOf(o.name) }));
     }
     function pastObs(t) {
-      const out = [];
+      const out = [], hist = TM.hist;
       for (const o of Object.values(C.FLOWOBS)) {
         const a = hist && hist.s[o.name]; if (!a || !inRange(o)) continue;
         let best = null, bd = 1e9; for (const r of a) { const d = Math.abs(r[0] - t); if (d < bd) { bd = d; best = r; } }
@@ -97,36 +86,18 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
       modelP = fetch(cfg.terrain).then((r) => r.json()).then((T) => { model = new C.Model(T, cfg.options); return model; });
       return modelP;
     }
-    function ensureHist() {
-      if (histP) return histP;
-      histP = fetch("data/recent.json?" + Math.floor(Date.now() / 600000)).then((r) => r.json()).then((h) => { hist = h; buildSteps(); return h; }).catch(() => null);
-      return histP;
-    }
-    function buildSteps() {
-      const now = Math.floor(Date.now() / 60000);
-      let tmin = now; for (const a of Object.values(hist.s)) if (a.length && a[0][0] < tmin) tmin = a[0][0];
-      tmin = Math.max(tmin, now - 7 * 1440);
-      steps = []; for (let t = Math.ceil(tmin / 30) * 30; t <= now; t += 30) steps.push(t);
-      steps.push(null);                                             // last step = live
-      const r = $b("#fbRange"); r.max = steps.length - 1; if (idx === 0 || idx >= steps.length) idx = steps.length - 1; r.value = idx;
-    }
-
     // ---------- compute + draw ----------
     function compute() {
       if (!model) return;
-      const t = steps.length ? steps[idx] : null;
+      const t = TM.t();
       const obs = t == null ? liveObs() : pastObs(t);
       nObs = obs.length;
       F = nObs >= 3 ? model.run(obs) : null;
       const live = t == null;
-      $b("#fbLive").classList.toggle("on", live);
-      $b("#fbWhen").textContent = live ? "Now" : fmtT(t);
-      $b("#fbRange").value = idx;
-      document.body.classList.toggle("flow-past", !live);
-      $b("#fbSub").textContent = F ? (live ? `Live · ${nObs} stations${C.updated ? " · " + C.updated() : ""}` : `Past map · ${nObs} stations · station arrows still show now`) : (live ? "Waiting for live readings…" : "Not enough readings at this time");
+      $b("#fbSub").textContent = F ? (live ? `Live · ${nObs} stations${C.updated ? " · " + C.updated() : ""}` : `Past map · ${fmtT(t)} · ${nObs} stations`) : (live ? "Waiting for live readings…" : "Not enough readings at this time");
       layer._paint();
     }
-    function setIdx(i) { idx = Math.max(0, Math.min(steps.length - 1, i)); compute(); }
+    TM.on(() => { if (layer._m && model) compute(); });
 
     // ---------- canvas layer ----------
     const FlowLayer = L.Layer.extend({
@@ -140,16 +111,16 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
         m.on("move zoom viewreset resize", this._reset, this);
         m.on("click", this._probe, this);
         document.addEventListener("visibilitychange", this._vis = () => { if (!document.hidden) this._loop(); });
-        bar.classList.add("show"); document.body.classList.add("flow-on");
-        ensureModel().then(() => { if (!this._m) return; return ensureHist(); }).then(() => { if (this._m) { if (!steps.length) buildSteps(); compute(); } });
+        bar.classList.add("show"); document.body.classList.add("flow-on"); TM.use(KEY, true);
+        ensureModel().then(() => { if (!this._m) return; return TM.load(); }).then(() => { if (this._m) compute(); });
         this._reset();
       },
       onRemove(m) {
-        this._run = false; this._m = null; stop();
+        this._run = false; this._m = null; TM.use(KEY, false);
         m.off("move zoom viewreset resize", this._reset, this); m.off("click", this._probe, this);
         document.removeEventListener("visibilitychange", this._vis);
         L.DomUtil.remove(this._cv); L.DomUtil.remove(this._pc);
-        bar.classList.remove("show"); document.body.classList.remove("flow-past", "flow-on");
+        bar.classList.remove("show"); document.body.classList.remove("flow-on");
         if (this._popup) m.closePopup(this._popup);
       },
       _reset() {

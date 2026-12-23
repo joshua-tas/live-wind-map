@@ -68,6 +68,9 @@ Layers, "Wind flow · Opus 5.6 (beta)". Same map, colours, history slider and ta
 - Settings were tuned on the first 4 days; the last column is the unseen 3 days. Two settings (steering and cliff speed-up) were then set by judgement, stronger than the tuning chose, after seeing both periods.
 - Limits: most of the gain comes from averaging speeds better, not from terrain (without any terrain: 3.10 on the last 3 days). Direction is no better than plain inverse distance. No station sits on a cliff edge or in a lee eddy, so those effects are untested. One week and 8 stations is a small sample. The Kunanyi summit cannot be predicted from low stations (RMSE 9.2 kn).
 
+## History bar (scroll back 3 days)
+The **History** button (top right) opens a bar at the bottom of the page: slider, ◀ ▶ to step between each recorded time point (5-minute steps with at least 3 stations reporting), a play button and a Live button. The station arrows are redrawn from `data/recent.json` for the chosen time. Current meters and the tide gauge are hidden while looking at the past (they are not in the history). The wind-flow overlays use the same bar (it opens by itself while an overlay is on) so both always show the same time.
+
 ## Historical data
 
 Every reading is stored in [`data/log/`](data/log/) as one CSV per local day (`YYYY-MM-DD.csv`, time zone Australia/Sydney for the day boundary):

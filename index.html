@@ -99,13 +99,22 @@ html,body{position:fixed;inset:0;width:100%;height:auto;overflow:hidden}
 .areamenu .a{flex:1;padding:11px 12px;font-size:15px;color:#12355b}
 .areamenu .star{border:0;background:none;font-size:22px;line-height:1;padding:8px 12px;cursor:pointer;color:#e0a100}
 .areamenu .foot{font-size:11px;color:#666;padding:6px 12px 4px;max-width:260px}
+#dock{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 54px);width:min(440px,calc(100vw - 20px));
+  display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#dock>*{pointer-events:auto}
+body.hist-past .wm:not(.hs),body.hist-past .tide{display:none}
+.histbar .r2 .step{font-size:17px;padding:2px 9px}
+.histbar .x{margin-left:2px}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div class="bar"><div class="ttl"><button id="areaBtn" aria-haspopup="true"><b id="areaName">Live wind map</b><i>▾</i></button><span id="status">Loading…</span></div>
-  <button class="btn" id="refresh">↻</button><button class="btn" id="layersBtn">Layers</button></div>
+  <button class="btn" id="refresh">↻</button><button class="btn" id="histBtn" aria-label="Scroll back through the last 3 days">History</button><button class="btn" id="layersBtn">Layers</button></div>
 <div class="areamenu" id="areaMenu"></div>
+<div id="dock"><div class="flowbar histbar" id="histbar"><div class="r1"><b>History · last 3 days</b><span class="when" id="hbWhen">Now</span><button class="live on" id="hbLive">Live</button><button id="hbX" class="x" aria-label="Close history" title="Close">✕</button></div>
+  <div class="r2"><button id="hbPlay" aria-label="Play" title="Play">▶</button><button class="step" id="hbPrev" aria-label="Previous recorded time" title="Previous reading">◀</button><input id="hbRange" type="range" min="0" max="0" step="1" value="0" aria-label="Scroll back through the last 3 days"><button class="step" id="hbNext" aria-label="Next recorded time" title="Next reading">▶</button></div>
+  <div class="sub" id="hbSub">Loading…</div></div></div>
 <div class="panel" id="panel"><div class="hint">Wind arrows point downwind · tap one for graphs<span id="curTxt" style="display:none"> · thin black arrows = current, pointing the way the water flows</span></div></div>
 <div class="legend" id="legend"><b>kn</b><div><div class="ramp"></div><div class="tk"><span>0</span><span>14</span><span>28+</span></div></div></div>
 <div class="sheet" id="sheet"></div>
@@ -156,10 +165,10 @@ const arrowSvg=(kn,dir,size=40)=>{const has=dir!=null;
    :`<circle cx="20" cy="20" r="9" fill="${colour(kn*SC)}" stroke="#111" stroke-width="1.6"/>`}</svg>`};
 const curArrow=(dir,size=40)=>`<svg width="${size}" height="${size}" viewBox="0 0 40 40">${dir==null?'<circle cx="20" cy="20" r="3" fill="#000"/>':`<g transform="rotate(${(dir+180)%360} 20 20)" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35 V5"/><path d="M14 12 L20 4 L26 12"/></g>`}</svg>`;
 const fmtKn=(kn,cur)=>cur?kn.toFixed(2):(kn%1?kn.toFixed(1):String(Math.round(kn)));
-function markerIcon(loc,stale){
+function markerIcon(loc,stale,xc){
   SC=loc.cur?CUR_SCALE:1;
   const lab=loc.cur?kn1(loc.kn):Math.round(loc.kn);
-  const h=`<div class="wm${stale?" stale":""}${loc.cur?" cur":""}" title="${loc.name}"><div class="k">${lab}</div>${loc.cur?curArrow(loc.dir,40):arrowSvg(loc.kn,loc.dir,40)}</div>`;SC=1;
+  const h=`<div class="wm${stale?" stale":""}${loc.cur?" cur":""}${xc?" "+xc:""}" title="${loc.name}"><div class="k">${lab}</div>${loc.cur?curArrow(loc.dir,40):arrowSvg(loc.kn,loc.dir,40)}</div>`;SC=1;
   return L.divIcon({className:"",iconSize:[0,0],html:h})}
 const kn1=v=>v.toFixed(1);
 const ageMin=t=>t?(Date.now()-new Date(t).getTime())/60000:Infinity;
@@ -307,10 +316,48 @@ if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
 if(HAS_TIDE)addLayer("tide","Tide gauges (TasPorts)","Measured · live");
 if(OM_GRID.length)addLayer("om","Forecast model arrows (Open-Meteo)","Modelled, not measured · off by default");
 if(WEB_SITES.length)addLayer("web","Other wind sites (links)","Model estimate at each site + link · off by default");
+const HOBS={};   // every measured wind station drawn on the map (for the scroll-back history)
 const FLOWOBS={};   // latest measured wind readings, used by the (beta) wind-flow overlay
 let lastUpdated="";
+/* ---------- shared scroll-back time control (last 3 days): used by the History bar and by the flow overlays ---------- */
+const HIST_DAYS=3, TSTEP=5;
+const hbar=$("#histbar"),hb=s=>hbar.querySelector(s);
+const TIME={hist:null,p:null,steps:[],idx:0,cbs:[],users:new Set(),manual:false,play:null,
+  t(){return this.steps.length?this.steps[this.idx]:null},
+  on(f){this.cbs.push(f)},
+  load(){return this.p||(this.p=fetch("data/recent.json?"+Math.floor(Date.now()/600000)).then(r=>r.json()).then(h=>{this.hist=h;this.build();return h}).catch(()=>{hb("#hbSub").textContent="History data is not available right now.";return null}))},
+  build(){const now=Math.floor(Date.now()/60000),lo=now-HIST_DAYS*1440,bins=new Map();
+    for(const a of Object.values(this.hist.s))for(const r of a){if(r[0]<lo)continue;const b=Math.floor(r[0]/TSTEP);bins.set(b,(bins.get(b)||0)+1)}
+    this.steps=[...bins].filter(x=>x[1]>=3).map(x=>x[0]*TSTEP+Math.floor(TSTEP/2)).sort((a,b)=>a-b);this.steps.push(null);   // each step = a recorded time point; last = live
+    this.idx=this.steps.length-1;hb("#hbRange").max=this.idx;hb("#hbRange").value=this.idx;this.fire()},
+  set(i){this.idx=Math.max(0,Math.min(this.steps.length-1,i));this.fire()},
+  fire(){const t=this.t(),live=t==null;
+    hb("#hbRange").value=this.idx;hb("#hbLive").classList.toggle("on",live);hb("#hbWhen").textContent=live?"Now":fmtWhen(t);
+    hb("#hbPrev").disabled=this.idx<=0;hb("#hbNext").disabled=this.idx>=this.steps.length-1;
+    document.body.classList.toggle("hist-past",!live);drawPast();
+    hb("#hbSub").textContent=live?"Live readings · use ◀ ▶ to step back through each recorded time":"Past readings · tap an arrow for its graphs (they show current values)";
+    this.cbs.forEach(f=>f())},
+  stop(){if(this.play){clearInterval(this.play);this.play=null}hb("#hbPlay").textContent="▶"},
+  show(){const on=this.manual||this.users.size>0;hbar.classList.toggle("show",on);hbar.classList.toggle("locked",this.users.size>0);
+    if(on)this.load();else{this.stop();if(this.steps.length)this.set(this.steps.length-1)}},
+  use(k,on){if(on){this.users.add(k);this.show()}else{this.users.delete(k);queueMicrotask(()=>this.show())}}};
+const fmtWhen=m=>new Date(m*60000).toLocaleString("en-AU",{timeZone:TZ,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+const HG=L.layerGroup().addTo(map);
+function drawPast(){HG.clearLayers();const t=TIME.t();if(t==null||!TIME.hist)return;
+  for(const {k,loc} of Object.values(HOBS)){if(!layers[k]||!layers[k].on)continue;
+    const a=TIME.hist.s[loc.name];if(!a)continue;let best=null,bd=1e9;for(const r of a){const d=Math.abs(r[0]-t);if(d<bd){bd=d;best=r}}
+    if(!best||bd>20||best[1]==null)continue;
+    L.marker([loc.lat,loc.lon],{icon:markerIcon({...loc,kn:best[1],dir:best[2]},false,"hs")}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(HG)}}
+hb("#hbRange").oninput=e=>{TIME.stop();TIME.set(+e.target.value)};
+hb("#hbPrev").onclick=()=>{TIME.stop();TIME.set(TIME.idx-1)};hb("#hbNext").onclick=()=>{TIME.stop();TIME.set(TIME.idx+1)};
+hb("#hbLive").onclick=()=>{TIME.stop();TIME.set(TIME.steps.length-1)};
+hb("#hbX").onclick=()=>{TIME.manual=false;TIME.show()};
+hb("#hbPlay").onclick=()=>{if(TIME.play){TIME.stop();return}if(!TIME.steps.length)return;
+  if(TIME.idx>=TIME.steps.length-1)TIME.idx=Math.max(0,TIME.steps.length-1-288);   // from 24 h ago
+  hb("#hbPlay").textContent="❚❚";TIME.play=setInterval(()=>{if(TIME.idx>=TIME.steps.length-1){TIME.stop();return}TIME.set(TIME.idx+3)},300)};
+$("#histBtn").onclick=e=>{e.stopPropagation();TIME.manual=!TIME.manual;TIME.show()};
 const FLOW_KEYS=["flow","flowopus"];   // two separately built models, each named after the AI model that built it; one shows at a time
-const flowCommon={map,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated};
+const flowCommon={time:TIME,dock:$("#dock"),hbar,map,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated};
 if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=FlowOverlay({...flowCommon,key:"flow",cfg:CFG.flow,Model:FlowModel.Model,name:"Sonnet 5.5",note:"Hobart · modelled from live stations and terrain · off by default",
   about:"Estimated from the live station readings and the shape of the land (Hobart and the Derwent only). It is a beta model, not a forecast and not a measurement. Tested on the last 7 days of readings by hiding each station in turn: typical error about 2.2 kn and 35°. Light winds, sea breezes, gusts and the lee of Kunanyi are the weakest; the summit cannot be predicted from the low stations."});
 if(CFG.flowOpus&&window.FlowOverlay&&window.FlowModelOpus)window.FLOWOPUS=FlowOverlay({...flowCommon,key:"flowopus",cfg:CFG.flowOpus,Model:FlowModelOpus.Model,name:"Opus 5.6",note:"Derwent · finer 90 m terrain, cliffs and hills · off by default",
@@ -327,7 +374,7 @@ panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").hre
   if(e.target.checked&&FLOW_KEYS.includes(k))for(const o of FLOW_KEYS)if(o!==k&&layers[o]&&layers[o].on){layers[o].on=false;map.removeLayer(layers[o].group);panel.querySelector(`input[data-k="${o}"]`).checked=false}
   layers[k].on=e.target.checked;
   e.target.checked?layers[k].group.addTo(map):map.removeLayer(layers[k].group);
-  localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))))});
+  localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast()});
 $("#layersBtn").onclick=e=>{e.stopPropagation();panel.classList.toggle("open")};
 $("#refresh").onclick=()=>loadAll();
 window.lwm={map,CFG,layers};   // for the marker-accuracy check in the add-area skill
@@ -366,6 +413,7 @@ function visit(type){try{const u=CFG.visitLog;if(!u||navigator.doNotTrack==="1"|
 
 const setInfo=(k,t)=>{$("#i-"+k).textContent=t};
 function addLoc(k,loc,stale,ring){
+  if(["bom","pv","tpw","cwop","beacon"].includes(k)&&!loc.cur)HOBS[k+"|"+loc.name]={k,loc};
   if(["bom","pv","tpw","cwop","beacon"].includes(k)&&!loc.cur&&loc.kn!=null&&loc.dir!=null)FLOWOBS[loc.name]={name:loc.name,lat:loc.lat,lon:loc.lon,kn:loc.kn,dir:loc.dir,time:loc.time,stale:!!stale};
   L.marker([loc.lat,loc.lon],{icon:markerIcon(loc,stale),zIndexOffset:ring?900:0}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(layers[k].group)}
 function lift(ll){const p=map.latLngToContainerPoint(ll),h=map.getSize().y,target=h*0.2;if(p.y>h*0.3||p.y<60)map.panBy([0,p.y-target],{animate:true})}
