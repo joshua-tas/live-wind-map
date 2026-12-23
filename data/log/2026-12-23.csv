@@ -5981,3 +5981,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T02:20:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,24,31,175
 2026-12-23T02:20:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,30,34,235
 2026-12-23T02:23:07Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,20.4,25,204
+2026-12-23T02:24:06Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,20.3,25,203
