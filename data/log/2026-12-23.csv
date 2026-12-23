@@ -9614,8 +9614,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T09:45:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,23.9,34.8,218
 2026-12-23T09:45:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,26.9,34.7,227
 2026-12-23T09:45:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,23.1,30.1,217
+2026-12-23T09:48:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.6,33.6,231
+2026-12-23T09:48:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,35.1,40.6,210
 2026-12-23T09:48:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,14.4,29.3,206
 2026-12-23T09:48:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,28.9,37.9,217
+2026-12-23T09:48:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,21.1,26.2,224
 2026-12-23T09:49:00Z,bom,95966,Launceston Airport,-41.5476,147.2156,21,32,135
 2026-12-23T09:49:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,37,40,218
 2026-12-23T09:50:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,21,27,225
