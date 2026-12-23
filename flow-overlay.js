@@ -20,17 +20,26 @@ body.sheet-open .flowbar{display:none}
 .flowbar .live{font-size:12px;border:1px solid #1e6fe0;color:#1e6fe0;padding:2px 8px;min-height:0;min-width:0}
 .flowbar .live.on{background:#1e6fe0;color:#fff}
 .flowbar .note{font-size:11.5px;color:#444;margin-top:4px;line-height:1.35}
+.flowbar .fb-leg{display:grid;grid-template-columns:1fr 1fr 1fr auto;font-size:10.5px;color:#555;margin-top:3px;align-items:end;row-gap:1px}
+.flowbar .fb-leg i{grid-column:1/-1;height:8px;border-radius:4px;border:1px solid #8886}
+.flowbar .fb-leg span:last-child{text-align:right}
 .flowbar .sub{font-size:11px;color:#666;margin-top:1px}
 .flow-cv{position:absolute;left:0;top:0;pointer-events:none}
 body.flow-past .wm{opacity:.4}
 @media(max-width:430px){.flowbar{bottom:calc(env(safe-area-inset-bottom) + 52px)}}`;
 
   const D2R = Math.PI / 180;
+  // warm scale (yellow > orange > red > purple): stands out from blue water, unlike the blue station-arrow scale
+  const STOPS = [[0, [255, 250, 200]], [4, [255, 234, 140]], [8, [254, 196, 79]], [12, [253, 141, 60]], [17, [240, 59, 32]], [23, [189, 0, 38]], [30, [110, 0, 120]]];
   const rampRGB = (kn) => {
-    const W = [255, 255, 255], B = [30, 111, 224], R = [224, 32, 27];
-    const l = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-    return kn <= 14 ? l(W, B, Math.max(0, kn - 1) / 13) : l(B, R, Math.min(1, (kn - 14) / 14));
+    if (kn <= STOPS[0][0]) return STOPS[0][1];
+    for (let i = 1; i < STOPS.length; i++) if (kn <= STOPS[i][0]) {
+      const a = STOPS[i - 1], b = STOPS[i], t = (kn - a[0]) / (b[0] - a[0]);
+      return a[1].map((v, k) => Math.round(v + (b[1][k] - v) * t));
+    }
+    return STOPS[STOPS.length - 1][1];
   };
+  const LEG = "linear-gradient(90deg," + STOPS.map((x) => `rgb(${x[1]}) ${Math.round(x[0] / 30 * 100)}%`).join(",") + ")";
 
   g.FlowOverlay = function (C) {
     const map = C.map, cfg = C.CFG.flow, TZ = C.TZ;
@@ -47,6 +56,7 @@ body.flow-past .wm{opacity:.4}
       <div class="r2"><button id="fbPlay" aria-label="Play history" title="Play">▶</button><input id="fbRange" type="range" min="0" max="0" step="1" value="0" aria-label="Scroll back through previous maps">
       <span class="when" id="fbWhen">Live</span><button class="live on" id="fbLive">Live</button></div>
       <div class="sub" id="fbSub"></div>
+      <div class="fb-leg"><i style="background:${LEG}"></i><span>0</span><span>10</span><span>20</span><span>30+ kn flow</span></div>
       <div class="note" id="fbNote" style="display:none">Estimated from the live station readings and the shape of the land (Hobart and the Derwent only). It is a beta model, not a forecast and not a measurement.
       Tested on the last 7 days of readings by hiding each station in turn: typical error about 2.5 kn and 35°. Light winds, sea breezes, gusts and the lee of Kunanyi are the weakest. Tap the map for the modelled wind at that spot.
       Height data: AWS Terrain Tiles. Drag the slider to look back through previous maps (up to 7 days).</div>`;
@@ -159,7 +169,7 @@ body.flow-past .wm{opacity:.4}
         const ic = im.getContext("2d"), id = ic.createImageData(mx, my), E = 5;
         for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++) {
           const k = j * mx + i, v = F.spd[k], c = rampRGB(v), e = Math.min(1, Math.min(i, mx - 1 - i, j, my - 1 - j) / E);
-          const a = (0.06 + 0.26 * Math.min(1, v / 14)) * e * (v < 0.5 ? v / 0.5 : 1);
+          const a = (0.30 + 0.28 * Math.min(1, v / 12)) * e * (v < 0.5 ? v / 0.5 : 1);
           id.data[k * 4] = c[0]; id.data[k * 4 + 1] = c[1]; id.data[k * 4 + 2] = c[2]; id.data[k * 4 + 3] = Math.round(a * 255);
         }
         ic.putImageData(id, 0, 0);
@@ -191,7 +201,7 @@ body.flow-past .wm{opacity:.4}
         if (!F) return;
         const ctx = this._pc.getContext("2d"), m = this._m, tmp = {};
         ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,0.08)"; ctx.fillRect(0, 0, this._pc.width, this._pc.height);
-        ctx.globalCompositeOperation = "source-over"; ctx.lineWidth = 1.3; ctx.strokeStyle = "rgba(14,32,66,0.62)"; ctx.beginPath();
+        ctx.globalCompositeOperation = "source-over"; ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(10,24,52,0.78)"; ctx.beginPath();
         for (const p of this._parts) {
           const r = model.sample(F, p.lat, p.lon, tmp);
           if (!r || r.spd < 0.4 || ++p.age > p.life) { this._spawn(p); continue; }
@@ -203,7 +213,7 @@ body.flow-past .wm{opacity:.4}
         ctx.stroke();
       },
       _static() {            // reduced motion: draw fixed streamlines once
-        const ctx = this._pc.getContext("2d"), m = this._m, tmp = {}; ctx.strokeStyle = "rgba(14,32,66,0.55)"; ctx.lineWidth = 1.2;
+        const ctx = this._pc.getContext("2d"), m = this._m, tmp = {}; ctx.strokeStyle = "rgba(10,24,52,0.7)"; ctx.lineWidth = 1.4;
         for (const p of this._parts.slice(0, 700)) {
           this._spawn(p); ctx.beginPath(); let a = m.latLngToLayerPoint([p.lat, p.lon]); ctx.moveTo(a.x - this._o.x, a.y - this._o.y);
           for (let s = 0; s < 22; s++) {
