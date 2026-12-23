@@ -30,8 +30,8 @@ html,body{margin:0;height:100%;font:14px -apple-system,system-ui,sans-serif;back
 .panel input{width:18px;height:18px}
 .legend{position:absolute;z-index:1000;left:10px;bottom:calc(env(safe-area-inset-bottom) + 22px);background:#fffffff2;border-radius:10px;padding:7px 10px;font-size:12px;box-shadow:0 2px 8px #0005}
 body.sheet-open .legend{display:none}
-.legend .ramp{height:10px;width:170px;border-radius:5px;border:1px solid #888;background:linear-gradient(90deg,#fff 0%,#1e6fe0 50%,#e0201b 100%);margin:3px 0 2px}
-.legend .tk{display:flex;justify-content:space-between;width:170px;color:#444}
+.legend .ramp{height:10px;width:200px;border-radius:5px;border:1px solid #888;background:linear-gradient(90deg,#fff 0%,#1e6fe0 50%,#e0201b 100%);margin:3px 0 2px}
+.legend .tk{display:flex;justify-content:space-between;width:200px;color:#444}
 .wm{text-align:center;width:50px;margin:-34px 0 0 -25px;pointer-events:auto}
 .wm .k{font:800 14px -apple-system,system-ui,sans-serif;color:#111;line-height:14px;
   text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 4px #fff}
@@ -81,7 +81,7 @@ html,body{position:fixed;inset:0;width:100%;height:auto;overflow:hidden}
 .panel .hint{font-size:12px;color:#555;margin:0 0 6px;max-width:240px}
 .legend{left:50%;right:auto;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;align-items:center;gap:10px;
   padding:6px 14px;border-radius:20px;white-space:nowrap;background:#ffffffd9;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
-.legend .ramp{width:130px;margin:0 0 2px}.legend .tk{width:130px}
+.legend .ramp{width:160px;margin:0 0 2px}.legend .tk{width:160px}
 .sheet{height:88vh;height:88dvh;max-height:none;overflow:hidden;padding-top:8px}
 .sheet.open{transform:translateY(calc(88vh - 46vh));transform:translateY(calc(88dvh - 46dvh))}
 .sheet.open.large{transform:none;overflow-y:auto;overscroll-behavior:contain}
@@ -139,8 +139,13 @@ if(HAS_CUR)document.getElementById("curTxt").style.display="";
 const $=s=>document.querySelector(s);
 const COMPASS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
 const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-function colour(kn){const W=[255,255,255],B=[30,111,224],R=[224,32,27];
-  const c=kn<=14?lerp(W,B,Math.max(0,kn-1)/13):lerp(B,R,Math.min(1,(kn-14)/14));return`rgb(${c})`}
+// One wind-speed colour scale for arrows, the legend and the flow overlay: purple 0, blue 5, green 10, yellow 15, orange 20, red 25, dark red 30, maroon 45, grey 50+
+const WIND_SCALE=[[0,[150,30,200]],[5,[50,60,255]],[10,[70,190,40]],[15,[225,225,30]],[20,[255,150,20]],[25,[255,25,10]],[30,[185,0,0]],[45,[65,0,0]],[50,[125,125,125]]];
+function colour(kn){const S=WIND_SCALE;let c=S[S.length-1][1];
+  if(kn<=0)c=S[0][1];else for(let i=1;i<S.length;i++)if(kn<=S[i][0]){c=lerp(S[i-1][1],S[i][1],(kn-S[i-1][0])/(S[i][0]-S[i-1][0]));break}
+  return`rgb(${c})`}
+const SCALE_CSS="linear-gradient(90deg,"+WIND_SCALE.map(x=>`rgb(${x[1]}) ${x[0]*2}%`).join(",")+")";
+document.getElementById("legend").innerHTML=`<b>kn</b><div><div class="ramp" style="background:${SCALE_CSS}"></div><div class="tk">${[0,10,20,30,40,50].map(v=>`<span>${v}${v==50?"+":""}</span>`).join("")}</div></div>`;
 let SC=1; // colour scale in force while drawing (wind 1, current CUR_SCALE)
 const arrowSvg=(kn,dir,size=40)=>{const has=dir!=null;
   return `<svg width="${size}" height="${size}" viewBox="0 0 40 40">${has?`<g transform="rotate(${(dir+180)%360} 20 20)"><path d="M20 3 L30 33 L20 26 L10 33 Z" fill="${colour(kn*SC)}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></g>`
@@ -300,7 +305,7 @@ if(OM_GRID.length)addLayer("om","Forecast model arrows (Open-Meteo)","Modelled, 
 if(WEB_SITES.length)addLayer("web","Other wind sites (links)","Model estimate at each site + link · off by default");
 const FLOWOBS={};   // latest measured wind readings, used by the (beta) wind-flow overlay
 let lastUpdated="";
-if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=window.FlowOverlay({map,CFG,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated});
+if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=window.FlowOverlay({map,CFG,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated});
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const panel=$("#panel");
 for(const k in layers){const on=saved[k]===undefined?!["om","web","flow"].includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);

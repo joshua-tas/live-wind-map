@@ -58,6 +58,16 @@ fi
       GUST=$(redtext 25 62 95 42 0123456789); MIN=$(redtext 315 62 75 42 0123456789)
       DBG="$DBG gust=[$GUST] min=[$MIN]"; echo "$DBG" >> /tmp/rgyc_debug.txt
       okint "$GUST" || GUST=""; okint "$MIN" || MIN=""
+      # sanity check: the 10-min average must sit between the 10-min min and max shown in the dial corners
+      # (e.g. a misread of 7.3 kn as 1.1 kn with min 7 / max 8). Failing that, retry; if every attempt fails the previous good reading is kept.
+      BAD=$(awk -v k="$KN" -v g="${GUST:-}" -v m="${MIN:-}" 'BEGIN{
+        if (g!="" && m!="") { if (k < m-1.5 || k > g+1.5) print 1; else print 0 }
+        else if (g!="" && g+0>=6 && k < 0.25*g) print 1; else print 0 }')
+      if [ "$BAD" = 1 ]; then
+        echo "beacon attempt $attempt rejected: avg=$KN min=${MIN:-?} max=${GUST:-?} inconsistent" >&2
+        echo "attempt $attempt rejected by sanity check (avg=$KN min=${MIN:-?} max=${GUST:-?})" >> /tmp/rgyc_debug.txt
+        GOT=0; sleep 10; continue
+      fi
       break
     fi
   fi

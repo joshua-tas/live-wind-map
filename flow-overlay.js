@@ -20,17 +20,18 @@ body.sheet-open .flowbar{display:none}
 .flowbar .live{font-size:12px;border:1px solid #1e6fe0;color:#1e6fe0;padding:2px 8px;min-height:0;min-width:0}
 .flowbar .live.on{background:#1e6fe0;color:#fff}
 .flowbar .note{font-size:11.5px;color:#444;margin-top:4px;line-height:1.35}
-.flowbar .fb-leg{display:grid;grid-template-columns:1fr 1fr 1fr auto;font-size:10.5px;color:#555;margin-top:3px;align-items:end;row-gap:1px}
+.flowbar .fb-leg{display:grid;grid-template-columns:repeat(5,1fr) auto;font-size:10.5px;color:#555;margin-top:3px;align-items:end;row-gap:1px}
 .flowbar .fb-leg i{grid-column:1/-1;height:8px;border-radius:4px;border:1px solid #8886}
 .flowbar .fb-leg span:last-child{text-align:right}
 .flowbar .sub{font-size:11px;color:#666;margin-top:1px}
 .flow-cv{position:absolute;left:0;top:0;pointer-events:none}
 body.flow-past .wm{opacity:.4}
+body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08)}
 @media(max-width:430px){.flowbar{bottom:calc(env(safe-area-inset-bottom) + 52px)}}`;
 
   const D2R = Math.PI / 180;
-  // warm scale (yellow > orange > red > purple): stands out from blue water, unlike the blue station-arrow scale
-  const STOPS = [[0, [255, 250, 200]], [4, [255, 234, 140]], [8, [254, 196, 79]], [12, [253, 141, 60]], [17, [240, 59, 32]], [23, [189, 0, 38]], [30, [110, 0, 120]]];
+  // wind colour scale shared with the station arrows (supplied by index.html)
+  let STOPS = [[0, [150, 30, 200]], [50, [125, 125, 125]]], LEG = "";
   const rampRGB = (kn) => {
     if (kn <= STOPS[0][0]) return STOPS[0][1];
     for (let i = 1; i < STOPS.length; i++) if (kn <= STOPS[i][0]) {
@@ -39,10 +40,10 @@ body.flow-past .wm{opacity:.4}
     }
     return STOPS[STOPS.length - 1][1];
   };
-  const LEG = "linear-gradient(90deg," + STOPS.map((x) => `rgb(${x[1]}) ${Math.round(x[0] / 30 * 100)}%`).join(",") + ")";
 
   g.FlowOverlay = function (C) {
     const map = C.map, cfg = C.CFG.flow, TZ = C.TZ;
+    if (C.scale) { STOPS = C.scale; LEG = C.css; }
     const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
     C.addLayer("flow", 'Wind flow model · Hobart <span class="fl-beta">BETA</span>', "Animated flow estimated from live stations and terrain · off by default");
     const group = C.layers.flow.group;
@@ -56,7 +57,7 @@ body.flow-past .wm{opacity:.4}
       <div class="r2"><button id="fbPlay" aria-label="Play history" title="Play">▶</button><input id="fbRange" type="range" min="0" max="0" step="1" value="0" aria-label="Scroll back through previous maps">
       <span class="when" id="fbWhen">Live</span><button class="live on" id="fbLive">Live</button></div>
       <div class="sub" id="fbSub"></div>
-      <div class="fb-leg"><i style="background:${LEG}"></i><span>0</span><span>10</span><span>20</span><span>30+ kn flow</span></div>
+      <div class="fb-leg"><i style="background:${LEG}"></i><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50+ kn</span></div>
       <div class="note" id="fbNote" style="display:none">Estimated from the live station readings and the shape of the land (Hobart and the Derwent only). It is a beta model, not a forecast and not a measurement.
       Tested on the last 7 days of readings by hiding each station in turn: typical error about 2.5 kn and 35°. Light winds, sea breezes, gusts and the lee of Kunanyi are the weakest. Tap the map for the modelled wind at that spot.
       Height data: AWS Terrain Tiles. Drag the slider to look back through previous maps (up to 7 days).</div>`;
@@ -139,7 +140,7 @@ body.flow-past .wm{opacity:.4}
         m.on("move zoom viewreset resize", this._reset, this);
         m.on("click", this._probe, this);
         document.addEventListener("visibilitychange", this._vis = () => { if (!document.hidden) this._loop(); });
-        bar.classList.add("show");
+        bar.classList.add("show"); document.body.classList.add("flow-on");
         ensureModel().then(() => { if (!this._m) return; return ensureHist(); }).then(() => { if (this._m) { if (!steps.length) buildSteps(); compute(); } });
         this._reset();
       },
@@ -148,7 +149,7 @@ body.flow-past .wm{opacity:.4}
         m.off("move zoom viewreset resize", this._reset, this); m.off("click", this._probe, this);
         document.removeEventListener("visibilitychange", this._vis);
         L.DomUtil.remove(this._cv); L.DomUtil.remove(this._pc);
-        bar.classList.remove("show"); document.body.classList.remove("flow-past");
+        bar.classList.remove("show"); document.body.classList.remove("flow-past", "flow-on");
         if (this._popup) m.closePopup(this._popup);
       },
       _reset() {
@@ -169,7 +170,7 @@ body.flow-past .wm{opacity:.4}
         const ic = im.getContext("2d"), id = ic.createImageData(mx, my), E = 5;
         for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++) {
           const k = j * mx + i, v = F.spd[k], c = rampRGB(v), e = Math.min(1, Math.min(i, mx - 1 - i, j, my - 1 - j) / E);
-          const a = (0.30 + 0.28 * Math.min(1, v / 12)) * e * (v < 0.5 ? v / 0.5 : 1);
+          const a = 0.55 * e * (v < 0.5 ? v / 0.5 : 1);
           id.data[k * 4] = c[0]; id.data[k * 4 + 1] = c[1]; id.data[k * 4 + 2] = c[2]; id.data[k * 4 + 3] = Math.round(a * 255);
         }
         ic.putImageData(id, 0, 0);
