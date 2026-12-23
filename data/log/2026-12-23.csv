@@ -10034,3 +10034,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T10:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,21.5,26.4,232
 2026-12-23T10:44:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,40,40,227
 2026-12-23T10:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,44,52,215
+2026-12-23T10:45:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.3,36.3,197
+2026-12-23T10:45:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28,35.7,193
+2026-12-23T10:45:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,12.5,24.1,232
+2026-12-23T10:45:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,36.8,44.5,218
+2026-12-23T10:45:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,14.9,22.3,206
+2026-12-23T10:45:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,24.6,35.8,213
+2026-12-23T10:45:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,22.7,29.5,225
+2026-12-23T10:45:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,21.4,27.4,235
+2026-12-23T10:49:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,32,37,224
+2026-12-23T10:50:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,42,57,211
+2026-12-23T10:51:06Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,19.0,25,242
