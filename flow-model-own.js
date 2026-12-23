@@ -1,11 +1,11 @@
-/* Derwent wind model, "Opus 5.6 own model" (BETA). Designed from the river's geography; wind comes ONLY from station readings, never from a forecast.
+/* Derwent wind model, "Opus 5.6: Ridgeline" (BETA). Designed from the river's geography; wind comes ONLY from station readings, never from a forecast.
    1. Every reading is turned into "open wind": what the station would read on open water, by dividing out its ground (land and hills upwind, height,
       crest) and a learnt siting correction, and by undoing the turn the valley gives the wind.
    2. Open wind is spread by kriging. Stations count as "far" from each other across the valley, across a ridge (Kunanyi, Meehan Range) and up a hill.
    3. The ground of each 150 m cell is put back on: slower behind hills and over land, faster on crests and cliff edges, turned along the valley.
    4. Look-ahead (1 to 3 h): each station is moved on from its own recent readings and its neighbours', with damping learnt from the log.
-   On the page only step 4 is used: overlay "Opus 5.6 + look-ahead" draws the original Opus map (flow-model-opus.js) from the readings, now or expected.
-   Steps 1 to 3 stay as a yardstick in scripts/own-model-refit.py, which re-fits the look-ahead weights in config/site.json (flowOwn.options.ahead). */
+   Step 4 also serves the "Opus 5.6" overlay, which draws its own map (flow-model-opus.js) from the same expected readings.
+   Settings come from config/site.json (flowOwn.options), re-fitted by scripts/own-model-refit.py. */
 (function (g) {
   "use strict";
   const D = Math.PI / 180, KM = 111.32;

@@ -67,26 +67,28 @@ Layers, "Wind flow · Opus 5.6 (beta)". Same map, colours, history slider and ta
 - Settings were tuned on the first 4 days; the last column is the unseen 3 days. Two settings (steering and cliff speed-up) were then set by judgement, stronger than the tuning chose, after seeing both periods.
 - Limits: most of the gain comes from averaging speeds better, not from terrain (without any terrain: 3.10 on the last 3 days). Direction is no better than plain inverse distance. No station sits on a cliff edge or in a lee eddy, so those effects are untested. One week and 8 stations is a small sample. The Kunanyi summit cannot be predicted from low stations (RMSE 9.2 kn).
 
-### Opus 5.6 + look-ahead
-Layers, "Wind flow · Opus 5.6 + look-ahead (beta)", off by default. **Now** is the current original Opus 5.6 map: same file, terrain and settings (`flowOpus` in `config/site.json`), so any change to that model shows here too. **+1 h, +2 h and +3 h** first work out what each station should read by then, then draw the same map from those readings. The buttons also work on past times in the History bar. No forecast or model output is read.
+### Look-ahead, +1 to +3 h (Opus 5.6 and Opus 5.6: Ridgeline)
+Both Opus overlays on the Derwent have **Now, +1 h, +2 h and +3 h** buttons, which also work on past times in the History bar. A look-ahead first works out what each station should read by then, and each overlay draws its own map from those readings. No forecast or model output is read.
 
-- The look-ahead is the `predictor` in `flow-model-own.js`: each station's own and its neighbours' readings now and an hour ago, what is arriving from upwind, the summit, and the time of day. The weights (`flowOwn.options.ahead`) are learnt from the log for each horizon.
-- `flow-model-own.js` also holds a separate map model on `data/terrain-derwent-own.json` (150 m, AWS Terrain Tiles). It was on the page for a short time on 23 Dec 2026 and is now only a yardstick in the re-fit script; the page does not load that terrain file.
+It lives in `flow-model-own.js` and uses each station's own and its neighbours' readings now and an hour ago, what is arriving from upwind, the summit, and the time of day. The weights (`flowOwn.options.ahead` in `config/site.json`) are learnt from the log for each horizon. At the stations, on 21 to 23 Dec 2026 (weights chosen on 16 to 20 Dec), RMSE is 3.95, 5.04 and 5.70 kn against 4.37, 5.88 and 6.99 for "no change".
 
-Test, 21 to 23 Dec 2026; look-ahead weights chosen on 16 to 20 Dec. Each station inside the map is hidden in turn (with any twin within 1 km), Kunanyi left out:
+### Opus 5.6: Ridgeline
+Layers, "Wind flow · Opus 5.6: Ridgeline (beta)", off by default. A separate design from the models above, made only from measured stations.
+
+- `flow-model-own.js`: each reading is turned into the wind it would be on open water (land and hills upwind, height, crests, valley turning), spread by kriging in which stations count as further apart across the valley, across a ridge and up a hill, then the ground of each 150 m cell is put back on. A reading wildly above all its neighbours is nearly ignored.
+- `data/terrain-derwent-own.json`: 150 m heights from AWS Terrain Tiles (zoom 12), 127 KB (64 KB compressed), loaded only when the overlay is on. Building it read 2.1 MB of tiles.
+
+Test, 21 to 23 Dec 2026, settings chosen on 16 to 20 Dec; each station hidden in turn (with any twin within 1 km), Kunanyi left out. On its own 10 stations: RMSE 3.29 kn, MAE 2.43, bias 0.00, direction 38°, against 3.79 kn for inverse distance and 4.53 for the nearest station. Both Opus overlays on the same stations, inside the smaller Opus 5.6 map:
 
 | RMSE kn at a hidden station | Now | +1 h | +2 h | +3 h |
 |---|---|---|---|---|
 | Inverse distance, no change | 3.40 | 4.68 | 5.94 | 7.06 |
-| Original map, no change | 3.34 | 4.68 | 5.82 | 6.86 |
-| **Original map with look-ahead (on the page)** | 3.34 | 4.38 | 5.19 | 5.71 |
-| Own map with look-ahead (not shown) | 3.12 | 4.21 | 5.06 | 5.63 |
+| Opus 5.6 | 3.34 | 4.38 | 5.19 | 5.71 |
+| Opus 5.6: Ridgeline | 3.12 | 4.21 | 5.06 | 5.63 |
 
-At the stations themselves the look-ahead scores 3.94, 5.02 and 5.68 kn against 4.35, 5.85 and 6.95 for "no change". MAE of the page's map: 2.5, 3.4, 4.0 and 4.5 kn; direction 37°, 44°, 51° and 53°.
+Limits: three unseen days is few, and they were scored more than once during building, so small gaps between the two are not settled. Lee, cliff, crest and valley-turning strengths are judgement: no station can test them. Ridgeline reads about 2 kn low at John Garrow Light, and the Kunanyi summit cannot be predicted from below. The look-ahead cannot see a front before a station feels it, and its time-of-day part was learnt in one December week. In light wind the Opus 5.6 map can show about twice the station speed on hilltops.
 
-Limits: three unseen days is few, and they were scored more than once during building. The look-ahead cannot see a front before a station feels it, and its time-of-day part was learnt in one December week. In light wind the original map can show about twice the station speed on hilltops; no station tests that.
-
-**Monthly re-fit.** `python3 scripts/own-model-refit.py --archive "~/Documents/Claude/Live Wind Archive"` (a few seconds; add `--apply` to write accepted weights to `config/site.json`; it never commits). It re-fits the look-ahead weights on the older days and judges them on the newest third (at most 30 days). A change needs all of: 0.1 kn lower RMSE on the unseen days, better in 90% of day resamples, direction not 2° worse, at least 21 days, safety check passed. The first weights had only to beat "no change", on 8 days. The map's own settings are re-tuned by the regular review of the original Opus model.
+**Monthly re-fit.** `python3 scripts/own-model-refit.py --archive "~/Documents/Claude/Live Wind Archive"` (a few seconds; add `--apply` to write accepted changes to `config/site.json`; it never commits). It re-fits Ridgeline's settings, its siting corrections (off so far: they did not help yet) and the shared look-ahead on the older days, and judges them on the newest third (at most 30 days). A change needs all of: 0.1 kn lower RMSE on the unseen days, better in 90% of day resamples, direction not 2° worse, at least 21 days, safety check passed. The first look-ahead weights had only to beat "no change", on 8 days. The Opus 5.6 map's own settings are re-tuned by the regular model review.
 
 ## Wind flow model, Port Phillip Bay (beta)
 Layers, "Wind flow · Port Phillip · Opus 5.6 (beta)", off by default. Same model file as the Derwent one (`flow-model-opus.js`) with its own settings (`flowPpb` in `config/site.json`) and a 240 m height grid (`data/terrain-port-phillip-opus.json`, 183 KB, 56 KB gzipped, AWS Terrain Tiles zoom 11).
