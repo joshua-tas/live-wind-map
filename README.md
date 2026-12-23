@@ -34,10 +34,10 @@ Readings are the property of the organisations above; this project only displays
 - `visitor-log/` is an optional private visit counter (Cloudflare Worker, counts by rough location only). See its README.
 
 ## Wind flow models (beta, Hobart only)
-Two separately built models, each named after the AI model that built it: **Sonnet 5.5** and **Opus 5.6**. Both are off by default and only one shows at a time.
+Two separately built models, each named after the AI model that built it, then a name for its method: **Sonnet 5.5: Landfall** and **Opus 5.6: Valley**. Both are off by default and only one shows at a time.
 
-### Sonnet 5.5
-An optional overlay (Layers, "Wind flow · Sonnet 5.5 (beta)", off by default) that shows animated streamlines and colour shading for the wind between the live stations. It is **modelled, not measured**, and not a forecast.
+### Sonnet 5.5: Landfall
+An optional overlay (Layers, "Wind flow · Sonnet 5.5: Landfall (beta)", off by default) that shows animated streamlines and colour shading for the wind between the live stations. It is **modelled, not measured**, and not a forecast.
 - `flow-model.js` is the model: each live reading is stripped of its local terrain effect and blended across a 500 m grid (nearer stations, and stations at a similar height and on the same surface, count more). Wind speeds are averaged separately from directions, which removes the earlier habit of reading low. The flow is then steered around hills, turned part-way along valleys, and the terrain effect is put back (slower after crossing land, slower in the lee of a hill, faster on ridges).
 - `data/terrain-hobart.json` is a 250 m height grid built by `scripts/build-terrain.py` from the open AWS Terrain Tiles (Terrarium, zoom 11). It is built by hand once, not by the Action.
 - `flow-overlay.js` draws it, adds the BETA badge, the hide button, tap-for-modelled-wind and a history slider (previous maps for up to 7 days, built from `data/recent.json`). The slider only exists while the overlay is on.
@@ -45,15 +45,15 @@ An optional overlay (Layers, "Wind flow · Sonnet 5.5 (beta)", off by default) t
 
 | 8 stations in the Opus corridor | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, last 3 days only |
 |---|---|---|---|---|---|
-| Sonnet 5.5, before | 3.43 | 2.57 | -1.40 | 32.6° | 3.16 |
-| Sonnet 5.5, now | 2.97 | 2.18 | -0.21 | 31.9° | 2.83 |
-| Opus 5.6 | 3.05 | 2.25 | -0.17 | 31.9° | 3.06 |
+| Sonnet 5.5: Landfall, before | 3.43 | 2.57 | -1.40 | 32.6° | 3.16 |
+| Sonnet 5.5: Landfall, now | 2.97 | 2.18 | -0.21 | 31.9° | 2.83 |
+| Opus 5.6: Valley | 3.05 | 2.25 | -0.17 | 31.9° | 3.06 |
 
 - On all 11 Hobart-area stations (Kunanyi excluded): RMSE 3.51 before, 3.01 now; MAE 2.60 to 2.21; bias -1.31 to -0.09; direction 36.0° to 34.7°.
 - Limits: one week and about a dozen stations is a small sample, so the lead over Opus is too small to rely on. Most of the gain is from averaging speeds better, not terrain (with terrain switched off the corridor RMSE is 3.09). Valley turning and the steep-lee slow-down are set by general rules that no station here can test. The Kunanyi summit cannot be predicted from low stations (RMSE 10.5 kn).
 
-### Opus 5.6
-Layers, "Wind flow · Opus 5.6 (beta)". Same map, colours, history slider and tap popup (`flow-overlay.js` draws both), different model and terrain.
+### Opus 5.6: Valley
+Layers, "Wind flow · Opus 5.6: Valley (beta)". Same map, colours, history slider and tap popup (`flow-overlay.js` draws both), different model and terrain.
 - `flow-model-opus.js`: air is treated as a layer under a lid that is low in light wind and high in strong wind. Conserving mass in that layer steers wind around hills when it is light and over them when it is strong, turns it along the Derwent valley, and speeds it up over ridges and through gaps. Cliff edges and crests (ground curvature along the wind) add speed; steep upwind ground removes it, and the popup says where to expect gusts and eddies. Stations are blended by optimal interpolation.
 - `data/terrain-derwent-fine.json`: 90 m heights, Bridgewater to Iron Pot and Kunanyi to the airport (226 KB, 95 KB gzipped), built once by `scripts/build-terrain-fine.py` from AWS Terrain Tiles (zoom 12).
 - Test (`scripts/validate-flow.js`, 16 to 23 Dec 2026, each station hidden in turn, 8 stations inside the corridor, Kunanyi excluded):
@@ -61,13 +61,13 @@ Layers, "Wind flow · Opus 5.6 (beta)". Same map, colours, history slider and ta
 | | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, last 3 days only |
 |---|---|---|---|---|---|
 | Inverse distance | 3.43 | 2.52 | -1.09 | 31.3° | 3.27 |
-| Sonnet 5.5 | 2.96 | 2.17 | -0.21 | 31.9° | 2.82 |
-| Opus 5.6 | 3.03 | 2.24 | -0.17 | 31.9° | 3.03 |
+| Sonnet 5.5: Landfall | 2.96 | 2.17 | -0.21 | 31.9° | 2.82 |
+| Opus 5.6: Valley | 3.03 | 2.24 | -0.17 | 31.9° | 3.03 |
 
 - Settings were tuned on the first 4 days; the last column is the unseen 3 days. Two settings (steering and cliff speed-up) were then set by judgement, stronger than the tuning chose, after seeing both periods.
 - Limits: most of the gain comes from averaging speeds better, not from terrain (without any terrain: 3.10 on the last 3 days). Direction is no better than plain inverse distance. No station sits on a cliff edge or in a lee eddy, so those effects are untested. One week and 8 stations is a small sample. The Kunanyi summit cannot be predicted from low stations (RMSE 9.2 kn).
 
-### Look-ahead, +1 to +3 h (Opus 5.6 and Opus 5.6: Ridgeline)
+### Look-ahead, +1 to +3 h (Opus 5.6: Valley and Opus 5.6: Ridgeline)
 Both Opus overlays on the Derwent have **Now, +1 h, +2 h and +3 h** buttons, which also work on past times in the History bar. A look-ahead first works out what each station should read by then, and each overlay draws its own map from those readings. No forecast or model output is read.
 
 It lives in `flow-model-own.js` and uses each station's own and its neighbours' readings now and an hour ago, what is arriving from upwind, the summit, and the time of day. The weights (`flowOwn.options.ahead` in `config/site.json`) are learnt from the log for each horizon. At the stations, on 21 to 23 Dec 2026 (weights chosen on 16 to 20 Dec), RMSE is 3.95, 5.04 and 5.70 kn against 4.37, 5.88 and 6.99 for "no change".
@@ -83,7 +83,7 @@ Test, 21 to 23 Dec 2026, settings chosen on 16 to 20 Dec; each station hidden in
 | RMSE kn at a hidden station | Now | +1 h | +2 h | +3 h |
 |---|---|---|---|---|
 | Inverse distance, no change | 3.40 | 4.68 | 5.94 | 7.06 |
-| Opus 5.6 | 3.34 | 4.38 | 5.19 | 5.71 |
+| Opus 5.6: Valley | 3.34 | 4.38 | 5.19 | 5.71 |
 | Opus 5.6: Ridgeline | 3.12 | 4.21 | 5.06 | 5.63 |
 
 Limits: three unseen days is few, and they were scored more than once during building, so small gaps between the two are not settled. Lee, cliff, crest and valley-turning strengths are judgement: no station can test them. Ridgeline reads about 2 kn low at John Garrow Light, and the Kunanyi summit cannot be predicted from below. The look-ahead cannot see a front before a station feels it, and its time-of-day part was learnt in one December week. In light wind the Opus 5.6 map can show about twice the station speed on hilltops.
@@ -91,14 +91,14 @@ Limits: three unseen days is few, and they were scored more than once during bui
 **Monthly re-fit.** `python3 scripts/own-model-refit.py --archive "~/Documents/Claude/Live Wind Archive"` (a few seconds; add `--apply` to write accepted changes to `config/site.json`; it never commits). It re-fits Ridgeline's settings, its siting corrections (off so far: they did not help yet) and the shared look-ahead on the older days, and judges them on the newest third (at most 30 days). A change needs all of: 0.1 kn lower RMSE on the unseen days, better in 90% of day resamples, direction not 2° worse, at least 21 days, safety check passed. The first look-ahead weights had only to beat "no change", on 8 days. The Opus 5.6 map's own settings are re-tuned by the regular model review.
 
 ## Wind flow model, Port Phillip Bay (beta)
-Layers, "Wind flow · Port Phillip · Opus 5.6 (beta)", off by default. Same model file as the Derwent one (`flow-model-opus.js`) with its own settings (`flowPpb` in `config/site.json`) and a 240 m height grid (`data/terrain-port-phillip-opus.json`, 183 KB, 56 KB gzipped, AWS Terrain Tiles zoom 11).
+Layers, "Wind flow · Port Phillip · Opus 5.6: Valley (beta)", off by default. Same model file as the Derwent one (`flow-model-opus.js`) with its own settings (`flowPpb` in `config/site.json`) and a 240 m height grid (`data/terrain-port-phillip-opus.json`, 183 KB, 56 KB gzipped, AWS Terrain Tiles zoom 11).
 - The land here is mostly flat, so what matters is the ground the wind has just crossed: it loses up to 40% after a long run over land and recovers over open water (`fetchF`, `fetchKm`). This is off for the Derwent.
 - Test (16 to 23 Dec 2026, 21 stations, each hidden in turn together with any station within 1 km, because Fawkner Beacon is listed twice):
 
 | | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, last 3 days only |
 |---|---|---|---|---|---|
 | Inverse distance | 4.15 | 3.13 | -0.41 | 17.0° | 4.17 |
-| Opus 5.6 | 3.26 | 2.44 | -0.25 | 16.5° | 3.56 |
+| Opus 5.6: Valley | 3.26 | 2.44 | -0.25 | 16.5° | 3.56 |
 
 - Settings were chosen on the first 4 days, from several near-equal sets; those sets scored 3.56 to 3.85 on the last 3 days, so 3.6 to 3.8 is the fairer expectation. Without the land-crossing term it scores 3.79. Hills make no measurable difference.
 - Limits: reads low at the Heads (Point Lonsdale by 3.6 kn, South Channel Island by 2.8 kn) and high in the city (Olympic Park by 3.6 kn) and at Ballam Park (3.1 kn). No station tests hilltops or Bass Strait outside the Heads. One week is a small sample.
@@ -106,13 +106,13 @@ Layers, "Wind flow · Port Phillip · Opus 5.6 (beta)", off by default. Same mod
 ## History bar (scroll back 3 days)
 The **History** button (top right) opens a bar at the bottom of the page: slider, ◀ ▶ to step between each recorded time point (5-minute steps with at least 3 stations reporting), a play button and a Live button. The station arrows are redrawn from `data/recent.json` for the chosen time. Current meters and the tide gauge are hidden while looking at the past (they are not in the history). The wind-flow overlays use the same bar (it opens by itself while an overlay is on) so both always show the same time.
 
-### Port Phillip · Sonnet 5.5
-Layers, "Wind flow · Port Phillip · Sonnet 5.5 (beta)", off by default. It reuses `flow-model.js` (the Hobart Sonnet method) with Port Phillip settings from `config/site.json` (`flowPps.options`), mainly a slow-down that grows with the land the wind has crossed in the last 15 km, on the 250 m grid `data/terrain-port-phillip-sonnet.json` (AWS Terrain Tiles). Test, 16 to 23 Dec 2026, 23 input stations, each hidden in turn together with any twin feed within 500 m; settings chosen on the first 4 days:
+### Port Phillip · Sonnet 5.5: Landfall
+Layers, "Wind flow · Port Phillip · Sonnet 5.5: Landfall (beta)", off by default. It reuses `flow-model.js` (the Hobart Sonnet method) with Port Phillip settings from `config/site.json` (`flowPps.options`), mainly a slow-down that grows with the land the wind has crossed in the last 15 km, on the 250 m grid `data/terrain-port-phillip-sonnet.json` (AWS Terrain Tiles). Test, 16 to 23 Dec 2026, 23 input stations, each hidden in turn together with any twin feed within 500 m; settings chosen on the first 4 days:
 
 | | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, held-out 3 days |
 |---|---|---|---|---|---|
 | Inverse distance | 4.28 | 3.27 | -0.41 | 16.6° | 4.31 |
-| Sonnet 5.5 | 3.47 | 2.57 | 0.09 | 17.8° | 3.81 |
+| Sonnet 5.5: Landfall | 3.47 | 2.57 | 0.09 | 17.8° | 3.81 |
 
 One week of data; lee effects are untested.
 
