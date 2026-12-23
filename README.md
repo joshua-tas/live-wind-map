@@ -39,10 +39,19 @@ Two separately built models, each named after the AI model that built it: **Sonn
 
 ### Sonnet 5.5
 An optional overlay (Layers, "Wind flow · Sonnet 5.5 (beta)", off by default) that shows animated streamlines and colour shading for the wind between the live stations. It is **modelled, not measured**, and not a forecast.
-- `flow-model.js` is the model: each live reading is stripped of its local terrain effect, blended across a 500 m grid (nearer stations and stations at a similar height count more), steered around hills and along valleys by a mass-conservation step, then the terrain effect (sea vs land roughness, ridges, lee shelter) is put back.
+- `flow-model.js` is the model: each live reading is stripped of its local terrain effect and blended across a 500 m grid (nearer stations, and stations at a similar height and on the same surface, count more). Wind speeds are averaged separately from directions, which removes the earlier habit of reading low. The flow is then steered around hills, turned part-way along valleys, and the terrain effect is put back (slower after crossing land, slower in the lee of a hill, faster on ridges).
 - `data/terrain-hobart.json` is a 250 m height grid built by `scripts/build-terrain.py` from the open AWS Terrain Tiles (Terrarium, zoom 11). It is built by hand once, not by the Action.
 - `flow-overlay.js` draws it, adds the BETA badge, the hide button, tap-for-modelled-wind and a history slider (previous maps for up to 7 days, built from `data/recent.json`). The slider only exists while the overlay is on.
-- Tested by hiding each station in turn over 7 days of logged readings (excluding the Kunanyi summit station): typical error about 2.5 kn and 35 degrees. The terrain terms improved speed error only slightly (RMSE 3.45 to 3.40 kn); the main gain is the shape of the flow. Weak spots: light winds, sea breezes, gusts and the lee of Kunanyi.
+- Test (16 to 23 Dec 2026, each station hidden in turn, Kunanyi excluded). Settings were chosen on the first 4 days; the 3 days after them were not used to choose.
+
+| 8 stations in the Opus corridor | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, last 3 days only |
+|---|---|---|---|---|---|
+| Sonnet 5.5, before | 3.43 | 2.57 | -1.40 | 32.6° | 3.16 |
+| Sonnet 5.5, now | 2.97 | 2.18 | -0.21 | 31.9° | 2.83 |
+| Opus 5.6 | 3.05 | 2.25 | -0.17 | 31.9° | 3.06 |
+
+- On all 11 Hobart-area stations (Kunanyi excluded): RMSE 3.51 before, 3.01 now; MAE 2.60 to 2.21; bias -1.31 to -0.09; direction 36.0° to 34.7°.
+- Limits: one week and about a dozen stations is a small sample, so the lead over Opus is too small to rely on. Most of the gain is from averaging speeds better, not terrain (with terrain switched off the corridor RMSE is 3.09). Valley turning and the steep-lee slow-down are set by general rules that no station here can test. The Kunanyi summit cannot be predicted from low stations (RMSE 10.5 kn).
 
 ### Opus 5.6
 Layers, "Wind flow · Opus 5.6 (beta)". Same map, colours, history slider and tap popup (`flow-overlay.js` draws both), different model and terrain.

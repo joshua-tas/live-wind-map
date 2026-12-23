@@ -1,23 +1,34 @@
 /* Wind-flow model for Hobart (BETA). A diagnostic model: it does not predict the weather, it estimates the wind
    between the live stations, using the shape of the land.
    Steps: (1) each station reading is converted to an "open-water equivalent" by removing the local terrain effect;
-   (2) those are blended across a 500 m grid (nearer stations and stations at a similar height count more);
-   (3) a mass-conservation step steers the air around hills and along valleys;
-   (4) the local terrain effect is put back: slower over rough land, slower in the lee of a hill, faster on ridges.
+   (2) those are blended across a 500 m grid (nearer stations, and stations at a similar height and on the same
+       surface, water or land, count more); wind speeds are averaged separately from directions;
+   (3) a mass-conservation step steers the air around hills, and the flow is turned part-way along valleys;
+   (4) the local terrain effect is put back: slower after crossing land, slower in the lee of a hill, faster on ridges.
    Units: wind in knots, "dir" = degrees the wind blows FROM, u/v = east/north components of where it blows TO. */
 (function (g) {
   "use strict";
   const D2R = Math.PI / 180, MLAT = 111320;
   const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+  // Speed settings were chosen on the first 4 of 7 days of readings (16-23 Dec 2026) and checked on the last 3.
   const DEFAULTS = {
-    d0km: 2,          // IDW softening distance (km)
-    elevScale: 500,   // station/cell height difference that cuts a station's weight to 1/e
-    landF: 0.95,      // 10 m wind over land relative to open water (tuned on 7 days of readings)
-    aTpi: 0.15,       // speed-up on ridges / slow-down in valleys (small: no measurable effect at the stations)
-    bShel: 0.4,       // reduction in the lee of upwind terrain
-    shelRange: 12,    // cells (500 m each) searched upwind for sheltering terrain
+    d0km: 0.5,        // IDW softening distance (km)
+    pw: 0.5,          // distance weighting power (0.5 = weight falls as 1/distance, so far stations still count)
+    elevScale: 700,   // station/cell height difference that cuts a station's weight to 1/e
+    surf: 0.5,        // weight for a station on a different surface (water/land) from the cell
+    sBlend: 0.95,     // 0 = speed of the averaged vectors (reads low when directions differ), 1 = average of the speeds
+    landF: 1,         // flat slow-down over land (the upwind-land term below does this job)
+    fetchF: 0.25,     // slow-down when the wind has crossed land, not water, in the last few km
+    fetchN: 12,       // cells (500 m each) searched upwind for that land
+    aTpi: 0.2,        // speed-up on ridges / slow-down in valleys
+    bShel: 0.15,      // reduction in the lee of upwind terrain
+    bLee: 0.25,       // further slow-down where the upwind hill stands more than leeDeg above the cell (judgement:
+                      // no station sits in such a lee, and station scores are unchanged by it)
+    leeDeg: 8,
+    shelRange: 12,    // cells searched upwind for sheltering terrain
+    chan: 0.5,        // turn flow along valleys (no measurable effect at the stations; set by judgement)
     divH: 3000,       // depth of air (m) forced over terrain in the continuity step
-    divLam: 0.3,      // strength of the steering step (0 = off); kept weak because it did not improve the station tests
+    divLam: 0.3,      // strength of the steering step (0 = off)
     iter: 60, omega: 1.75,
     useTerrain: true
   };
@@ -81,6 +92,35 @@
       sh.push(arr);
     }
     this.sh = sh;
+    // share of land in the last few km upwind (nearer cells count more), 16 directions
+    const lf = [];
+    for (let d = 0; d < 16; d++) {
+      const a = d * 22.5 * D2R, ex = Math.sin(a), ey = Math.cos(a), arr = new Float32Array(N);
+      for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++) {
+        let sum = 0, wt = 0;
+        for (let s = 0; s <= o.fetchN; s++) {
+          const ii = Math.round(i + s * ex), jj = Math.round(j - s * ey);
+          if (ii < 0 || ii >= mx || jj < 0 || jj >= my) break;
+          const w = 1 / (1 + s); sum += w * (water[jj * mx + ii] ? 0 : 1); wt += w;
+        }
+        arr[j * mx + i] = sum / wt;
+      }
+      lf.push(arr);
+    }
+    this.lf = lf;
+    // valley axis: the direction of least slope in the hills within about 2 km (structure tensor of the gradient)
+    const ax = new Float32Array(N), ay = new Float32Array(N), av = new Float32Array(N);
+    for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++) {
+      const k = j * mx + i; let a = 0, b = 0, c = 0, rim = 0, n = 0;
+      for (let dj = -4; dj <= 4; dj++) for (let di = -4; di <= 4; di++) {
+        const jj = j + dj, ii = i + di; if (jj < 0 || jj >= my || ii < 0 || ii >= mx) continue;
+        const q = jj * mx + ii; a += gx[q] * gx[q]; b += gx[q] * gy[q]; c += gy[q] * gy[q]; rim += Math.max(h[q] - h[k], 0); n++;
+      }
+      const th = 0.5 * Math.atan2(2 * b, a - c) + Math.PI / 2, tr = a + c;
+      ax[k] = Math.cos(th); ay[k] = Math.sin(th);
+      av[k] = tr > 0 ? Math.sqrt((a - c) * (a - c) + 4 * b * b) / tr * clamp(rim / n / 80, 0, 1) : 0;
+    }
+    this.ax = ax; this.ay = ay; this.av = av;
   }
 
   Model.prototype.cellOf = function (lat, lon) {
@@ -99,8 +139,9 @@
     const sx = this.sh[d0][k] * (1 - t) + this.sh[d1][k] * t;
     const rough = this.water[k] ? 1 : o.landF;
     const tpiF = 1 + o.aTpi * clamp(this.tpi[k] / 120, -1, 1);
-    const shelF = 1 - o.bShel * clamp(sx / 10, 0, 1);
-    return rough * tpiF * shelF;
+    const shelF = 1 - o.bShel * clamp(sx / 10, 0, 1) - o.bLee * clamp((sx - o.leeDeg) / 6, 0, 1);
+    const land = this.lf[d0][k] * (1 - t) + this.lf[d1][k] * t;
+    return rough * tpiF * shelF * (1 - o.fetchF * land);
   };
 
   /* obs: [{lat, lon, kn, dir, elev?}]  ->  field {u, v, spd (kn), ...}. Pass `only` = a cell index to get a single-cell
@@ -112,22 +153,23 @@
       if (s.kn == null || s.dir == null) continue;
       const k = this.cellOf(s.lat, s.lon);
       const f = clamp(this.factor(k, s.dir), 0.45, 1.6), r = s.dir * D2R;
-      st.push({ x: s.lon, y: s.lat, u: -s.kn * Math.sin(r) / f, v: -s.kn * Math.cos(r) / f, h: s.elev != null ? s.elev : h[k] });
+      st.push({ x: s.lon, y: s.lat, u: -s.kn * Math.sin(r) / f, v: -s.kn * Math.cos(r) / f, h: s.elev != null ? s.elev : h[k], s: s.kn / f, wet: this.water[k] });
     }
-    const u0 = new Float32Array(N), v0 = new Float32Array(N);
+    const u0 = new Float32Array(N), v0 = new Float32Array(N), s0 = new Float32Array(N);
     if (!st.length) return { u: u0, v: v0, spd: u0, mx, my, model: this, n: 0 };
     const d02 = (o.d0km * 1000) * (o.d0km * 1000), es2 = o.elevScale * o.elevScale, ml = this.mlon;
     for (let j = 0; j < my; j++) {
       const lat = this.cellLat(j);
       for (let i = 0; i < mx; i++) {
         const k = j * mx + i, lon = this.cellLon(i), hc = h[k];
-        let sw = 0, su = 0, sv = 0;
+        let sw = 0, su = 0, sv = 0, ss = 0;
         for (let q = 0; q < st.length; q++) {
           const s = st[q], dx = (lon - s.x) * ml, dy = (lat - s.y) * MLAT, dh = hc - s.h;
-          const w = Math.exp(-(dh * dh) / es2) / (dx * dx + dy * dy + d02);
-          sw += w; su += w * s.u; sv += w * s.v;
+          const r2 = dx * dx + dy * dy + d02;
+          const w = Math.exp(-(dh * dh) / es2) * (s.wet === this.water[k] ? 1 : o.surf) / (o.pw === 0.5 ? Math.sqrt(r2) : Math.pow(r2, o.pw));
+          sw += w; su += w * s.u; sv += w * s.v; ss += w * s.s;
         }
-        if (sw > 0) { u0[k] = su / sw; v0[k] = sv / sw; }
+        if (sw > 0) { u0[k] = su / sw; v0[k] = sv / sw; s0[k] = ss / sw; }
       }
     }
     // steering: find phi with  laplace(phi) = D_terrain - div(u0)  and add its gradient
@@ -156,8 +198,16 @@
     }
     const spd = new Float32Array(N);
     for (let k = 0; k < N; k++) {
+      let m = Math.hypot(u[k], v[k]);
+      if (o.chan > 0 && o.useTerrain && m > 0) {
+        const c = o.chan * this.av[k], al = u[k] * this.ax[k] + v[k] * this.ay[k];
+        const nu = u[k] * (1 - c) + c * al * this.ax[k], nv = v[k] * (1 - c) + c * al * this.ay[k], nm = Math.hypot(nu, nv);
+        if (nm > 1e-6) { u[k] = nu * m / nm; v[k] = nv * m / nm; }
+      }
       const dirFrom = Math.atan2(-u[k], -v[k]) / D2R, f = this.factor(k, dirFrom);
-      u[k] *= f; v[k] *= f; spd[k] = Math.hypot(u[k], v[k]);
+      // vector averaging loses speed where stations disagree in direction, so mix in the average of the speeds
+      const g = m > 1e-6 ? 1 - o.sBlend + o.sBlend * s0[k] / m : 1;
+      u[k] *= f * g; v[k] *= f * g; spd[k] = Math.hypot(u[k], v[k]);
     }
     return { u, v, spd, mx, my, model: this, n: st.length };
   };
