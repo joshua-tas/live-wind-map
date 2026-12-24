@@ -29,6 +29,53 @@ jobs:
           git config user.email "wind-bot@users.noreply.github.com"
           python3 scripts/cwop_listen.py 3400 > /tmp/cwop.log 2>&1 &
           LISTENER=$!
+          # A push from elsewhere that touches data/ can conflict with ours. Then: drop the rebase, take the remote as it is, put back
+          # only what this run added (new log rows; feed files the remote did not touch), re-run the logger and commit again.
+          recover() {
+            local mine theirs base new f
+            git rebase --abort 2>/dev/null || true
+            git fetch -q || return 1
+            mine=$(git rev-parse HEAD) && theirs=$(git rev-parse '@{u}') || return 1
+            base=$(git merge-base "$mine" "$theirs") || base=$(git hash-object -t tree /dev/null)
+            echo "::warning::update-wind: could not rebase onto ${theirs:0:7}; taking the remote state and re-adding this run's readings"
+            new=$(mktemp -d)
+            # log rows that are in neither the starting point nor the remote; a comma in a station name (extra columns) is taken out
+            for f in $(git diff --name-only --diff-filter=d "$base" "$mine" -- 'data/log/*.csv'); do
+              git show "$base:$f" > "$new/base" 2>/dev/null || true
+              git show "$theirs:$f" > "$new/theirs" 2>/dev/null || true
+              git show "$mine:$f" > "$new/mine" || return 1
+              awk -F, -v OFS=, 'FNR == 1 { next }
+                n < 3 { seen[$1,$2,$3] = 1; if (n == 2) name[$2,$3] = $4; next }
+                ($1,$2,$3) in seen { next }
+                NF > 9 { s = $4; for (k = 5; k <= NF - 5; k++) s = s $k; if (($2,$3) in name) s = name[$2,$3]
+                         print $1, $2, $3, s, $(NF-4), $(NF-3), $(NF-2), $(NF-1), $NF; next }
+                { print }' n=1 "$new/base" n=2 "$new/theirs" n=3 "$new/mine" > "$new/$(basename "$f")" || return 1
+            done
+            git diff --name-only "$base" "$theirs" -- data > "$new/changed"
+            git reset -q --hard "$theirs" || return 1
+            for f in $(git diff --name-only --diff-filter=d "$base" "$mine" -- data ':!data/log'); do
+              grep -qxF "$f" "$new/changed" || git checkout -q "$mine" -- "$f"
+            done
+            for f in "$new"/*.csv; do
+              [ -s "$f" ] || continue
+              [ -s "data/log/${f##*/}" ] || echo "time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg" > "data/log/${f##*/}"
+              { tail -n +2 "data/log/${f##*/}"; cat "$f"; } | sort -t, -k1,1 -k2,2 -k3,3 -u > "$new/body"
+              { head -n 1 "data/log/${f##*/}"; cat "$new/body"; } > "$new/day" && cp "$new/day" "data/log/${f##*/}"
+              echo "recovered ${f##*/}: $(wc -l < "$f") rows put back"
+            done
+            bash scripts/log-data.sh || true
+            if [ "$i" -eq 10 ]; then python3 scripts/build-rose.py || true; fi
+            git add data
+            git diff --cached --quiet || git commit -q -m "Update data"
+          }
+          publish() {
+            local try
+            for try in 1 2 3; do
+              git pull --rebase --autostash -q || recover || continue
+              git push -q && return 0
+            done
+            echo "::warning::update-wind: round $i could not be pushed; its readings stay in this checkout and go out with the next round"
+          }
           for i in 1 2 3 4 5 6 7 8 9 10; do
             bash scripts/fetch-bom.sh || true
             bash scripts/fetch-rems.sh || true
@@ -43,8 +90,7 @@ jobs:
             git add data
             if ! git diff --cached --quiet; then
               git commit -m "Update data"
-              git pull --rebase --autostash -q || true
-              git push -q || { git pull --rebase -q && git push -q; } || true
+              publish
             fi
             if [ "$i" -lt 10 ]; then sleep 280; fi
           done
