@@ -13,7 +13,7 @@ entry = None
 try:
     req = urllib.request.Request(st["csv"], headers={"User-Agent": "live-wind-map (github.com/joshua-tas/live-wind-map)"})
     bins = {}
-    for r in csv.DictReader(io.StringIO(urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace"))):
+    for r in csv.DictReader(io.StringIO(urllib.request.urlopen(req, timeout=10).read().decode("utf-8", "replace"))):
         try:
             t = dt.datetime.strptime(r["Date_Time"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=TZ).timestamp()
             v = (float(r["Windspeedmph"]), float(r["WindspeedmphMax"]), float(r["Winddir"]))
