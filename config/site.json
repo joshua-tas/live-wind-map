@@ -528,7 +528,7 @@
    "page": "https://metocean.tasports.com.au/flinders-standby",
    "wind": {
     "view": "157",
-    "stations": [{"eq": "634", "name": "Flinders, Lady Barron", "lat": -40.21141, "lon": 148.24207, "approx": true}],
+    "stations": [{"eq": "634", "name": "Flinders (Lady Barron)", "lat": -40.21141, "lon": 148.24207, "approx": true}],
     "keys": ["WS600s", "WS3s", "WD600s"]
    }
   },
@@ -539,7 +539,7 @@
    "page": "https://metocean.tasports.com.au/kingisland-standby",
    "wind": {
     "view": "131",
-    "stations": [{"eq": "629", "name": "King Island, Grassy", "lat": -40.06523, "lon": 144.06119, "approx": true}],
+    "stations": [{"eq": "629", "name": "King Island (Grassy)", "lat": -40.06523, "lon": 144.06119, "approx": true}],
     "keys": ["WS600s", "WS3s", "WD600s"]
    }
   }
