@@ -608,6 +608,35 @@
    }
   }
  },
+ "flowLocal": {
+  "area": "derwent",
+  "terrain": "data/terrain-derwent-fine.json",
+  "options": {
+   "rules": [
+    {
+     "id": "western-shore-shadow", "type": "shadow", "date": "2026-12-24",
+     "said": "In a strong westerly there is a wind shadow along the western shore from just south of John Garrow Light, past Crayfish Point and the Alum Cliffs, with occasional gusts cat's-pawing onto the water. It reaches about 1/5 of the river width offshore at 25 kn, less as the breeze drops, and there is none at 10 to 12 kn. Where it reaches further or less follows the land to the west, not the river width.",
+     "guess": "keep 0.45; even growth from 12 to 25 kn; the wind sector; the exact ends of the stretch",
+     "open": [-42.948, 147.385], "lat": [-42.921, -42.974], "shoreLon": [147.32, 147.372], "farLon": 147.41, "sector": [220, 245, 295, 320], "from": 12, "full": 25, "reach": 0.2, "keep": 0.45
+    },
+    {
+     "id": "sandy-bay-funnel", "type": "funnel", "date": "2026-12-24",
+     "said": "Wind funnels out of Sandy Bay.", "guess": "gain, width, length, and that it builds with the wind as the shadow does",
+     "open": [-42.899, 147.375], "lat": -42.899, "lon": 147.336, "sector": [220, 245, 295, 320], "from": 12, "full": 25, "width": 400, "length": 1500, "gain": 1.15
+    },
+    {
+     "id": "long-beach-funnel", "type": "funnel", "date": "2026-12-24",
+     "said": "Wind funnels out of Long Beach.", "guess": "gain, width, length, and that it builds with the wind as the shadow does",
+     "open": [-42.912, 147.385], "lat": -42.912, "lon": 147.359, "sector": [220, 245, 295, 320], "from": 12, "full": 25, "width": 300, "length": 1500, "gain": 1.15
+    },
+    {
+     "id": "kingston-beach-funnel", "type": "funnel", "date": "2026-12-24",
+     "said": "Wind funnels out of Kingston Beach.", "guess": "gain, width, length, and that it builds with the wind as the shadow does",
+     "open": [-42.979, 147.37], "lat": -42.979, "lon": 147.327, "sector": [220, 245, 295, 320], "from": 12, "full": 25, "width": 400, "length": 1500, "gain": 1.15
+    }
+   ]
+  }
+ },
  "flowPpb": {
   "area": "port-phillip",
   "terrain": "data/terrain-port-phillip-opus.json",
