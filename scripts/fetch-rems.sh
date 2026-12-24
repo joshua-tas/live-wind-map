@@ -33,7 +33,7 @@ def ser(m; f): [(m // []) | reverse[] | .Timestamp as $t | .FieldsJson as $x | [
 | ($r.wind.keys // ["WS60s10m","WS3s10m","WD60s"]) as $wk
 | ($r.cur_keys // ["Speed0","Direction0","Speed1","Direction1","Speed2","Direction2","Speed3","Direction3"]) as $ck
 | ($r.tide.keys // ["Tide1","PredTide1","ResidTideHt"]) as $tk
-| {wind:[($r.wind.stations // [])[] | . as $s | ser($W.Models; [$wk[]|"\($s.eq).\(.)"]) as $h
+| {wind:[($r.wind.stations // [])[] | . as $s | (ser($W.Models; [$wk[]|"\($s.eq).\(.)"]) | map(select(.[1] != null))) as $h
          | {id:("rw"+$s.eq),name:$s.name,lat:$s.lat,lon:$s.lon,h:$h}
          | . + (if ($h|length)>0 then {time:$h[-1][0],kn:$h[-1][1],gust:$h[-1][2],dir:$h[-1][3]} else {} end)] | map(select(.kn != null)),
    cur:[($r.cur // [])[] | . as $s | ser(($C[0][$s.view].Models); [$ck[]|"\($s.eq).\(.)"]) as $h
