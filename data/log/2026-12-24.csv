@@ -5174,6 +5174,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T01:18:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,26.3,30.3,186
 2026-12-24T01:18:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,17.1,27.4,184
 2026-12-24T01:18:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,23.2,32.8,191
+2026-12-24T01:18:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,22.2,29.7,208
 2026-12-24T01:18:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,22.8,29.4,171
 2026-12-24T01:20:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,20,26,209
 2026-12-24T01:20:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.32,,171
@@ -5200,3 +5201,4 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T01:20:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,7,12,241
 2026-12-24T01:20:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,29,36,201
 2026-12-24T01:23:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,22.3,29,177
+2026-12-24T01:24:04Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,22.4,29,176
