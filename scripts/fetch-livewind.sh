@@ -23,7 +23,7 @@ while IFS='|' read -r id wmoid state name lat lon; do
   [ -s /tmp/lw_one.json ] || { echo "LW $id: no data" >&2; continue; }
   jq -s --slurpfile acc /tmp/lw_new.json '$acc[0] + .' /tmp/lw_one.json > /tmp/lw_next.json && mv /tmp/lw_next.json /tmp/lw_new.json
   sleep 1
-done < <(jq -r '.lw.stations[] | "\(.id)|\(.wmoid)|\(.state)|\(.name)|\(.lat)|\(.lon)"' $CFG)
+done < <(jq -r '.lw.stations[] | select(.type == null) | "\(.id)|\(.wmoid)|\(.state)|\(.name)|\(.lat)|\(.lon)"' $CFG)
 if [ "$(jq length /tmp/lw_new.json)" -gt 0 ]; then
   jq -c --arg now "$NOW" '{updated:$now,stations:.}' /tmp/lw_new.json > data/lw.json
   echo "lw.json: $(jq '.stations|length' data/lw.json) stations"

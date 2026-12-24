@@ -4,57 +4,15 @@
  "short": "Live Wind",
  "place": "Australia",
  "tz": "Australia/Sydney",
- "center": [
-  -37.5,
-  146
- ],
+ "center": [-37.5, 146],
  "zoom": 5,
  "areas": [
-  {
-   "id": "sydney",
-   "name": "Sydney Harbour",
-   "center": [
-    -33.86,
-    151.22
-   ],
-   "zoom": 11
-  },
-  {
-   "id": "port-phillip",
-   "name": "Port Phillip Bay",
-   "center": [
-    -38.05,
-    144.85
-   ],
-   "zoom": 10
-  },
-  {
-   "id": "corio",
-   "name": "Corio Bay (Geelong)",
-   "center": [
-    -38.15,
-    144.45
-   ],
-   "zoom": 11
-  },
-  {
-   "id": "derwent",
-   "name": "Derwent / Hobart",
-   "center": [
-    -42.95,
-    147.34
-   ],
-   "zoom": 11
-  },
-  {
-   "id": "port-dalrymple",
-   "name": "Port Dalrymple (Tamar)",
-   "center": [
-    -41.12,
-    146.86
-   ],
-   "zoom": 11
-  }
+  {"id": "sydney", "name": "Sydney Harbour", "center": [-33.86, 151.22], "zoom": 11},
+  {"id": "port-phillip", "name": "Port Phillip Bay", "center": [-38.05, 144.85], "zoom": 10},
+  {"id": "corio", "name": "Corio Bay (Geelong)", "center": [-38.15, 144.45], "zoom": 11},
+  {"id": "derwent", "name": "Derwent / Hobart", "center": [-42.95, 147.34], "zoom": 11},
+  {"id": "port-dalrymple", "name": "Port Dalrymple (Tamar)", "center": [-41.12, 146.86], "zoom": 11},
+  {"id": "tasmania", "name": "Tasmania", "center": [-41.9, 146.6], "zoom": 7}
  ],
  "bom": {
   "product": "IDN60901",
@@ -99,14 +57,7 @@
     "lon": 151.1731,
     "area": "sydney"
    },
-   {
-    "id": "95756",
-    "product": "IDN60901",
-    "name": "Kurnell",
-    "lat": -34.0039,
-    "lon": 151.2111,
-    "area": "sydney"
-   },
+   {"id": "95756", "product": "IDN60901", "name": "Kurnell", "lat": -34.0039, "lon": 151.2111, "area": "sydney"},
    {
     "id": "94780",
     "product": "IDN60901",
@@ -315,14 +266,7 @@
     "lon": 147.3567,
     "area": "derwent"
    },
-   {
-    "id": "95977",
-    "product": "IDT60901",
-    "name": "Grove",
-    "lat": -42.9844,
-    "lon": 147.0756,
-    "area": "derwent"
-   },
+   {"id": "95977", "product": "IDT60901", "name": "Grove", "lat": -42.9844, "lon": 147.0756, "area": "derwent"},
    {
     "id": "95979",
     "product": "IDT60901",
@@ -363,14 +307,7 @@
     "lon": 146.8983,
     "area": "derwent"
    },
-   {
-    "id": "94961",
-    "product": "IDT60901",
-    "name": "Dover",
-    "lat": -43.333,
-    "lon": 146.998,
-    "area": "derwent"
-   },
+   {"id": "94961", "product": "IDT60901", "name": "Dover", "lat": -43.333, "lon": 146.998, "area": "derwent"},
    {
     "id": "95988",
     "product": "IDT60901",
@@ -378,7 +315,50 @@
     "lat": -42.6621,
     "lon": 148.0179,
     "area": "derwent"
-   }
+   },
+   {"id": "95963", "product": "IDT60801", "name": "Burnie (NTC)", "lat": -41.05, "lon": 145.9149},
+   {"id": "94974", "product": "IDT60801", "name": "Cape Sorell", "lat": -42.1986, "lon": 145.17},
+   {"id": "95960", "product": "IDT60801", "name": "Devonport Airport", "lat": -41.1701, "lon": 146.4289},
+   {"id": "95975", "product": "IDT60801", "name": "Fingal (Fleming St)", "lat": -41.643, "lon": 147.98},
+   {"id": "94980", "product": "IDT60801", "name": "Flinders Island Airport", "lat": -40.0911, "lon": 148.0024},
+   {"id": "94987", "product": "IDT60801", "name": "Friendly Beaches", "lat": -41.9953, "lon": 148.2794},
+   {
+    "id": "94977",
+    "product": "IDT60801",
+    "name": "Hartz Mountain (Keoghs Pimple)",
+    "lat": -43.2006,
+    "lon": 146.7683
+   },
+   {"id": "95954", "product": "IDT60801", "name": "Kennaook/Cape Grim", "lat": -40.6764, "lon": 144.6922},
+   {"id": "94850", "product": "IDT60801", "name": "King Island Airport", "lat": -39.8804, "lon": 143.8857},
+   {"id": "94983", "product": "IDT60801", "name": "Larapuna (Eddystone Point)", "lat": -40.9928, "lon": 148.3467},
+   {"id": "95961", "product": "IDT60801", "name": "Low Rocky Point", "lat": -42.9831, "lon": 145.5025},
+   {"id": "95956", "product": "IDT60801", "name": "Luncheon Hill (Forestry)", "lat": -41.1492, "lon": 145.1517},
+   {
+    "id": "94962",
+    "product": "IDT60801",
+    "name": "Maatsuyker Island Lighthouse",
+    "lat": -43.6578,
+    "lon": 146.2711
+   },
+   {"id": "95952", "product": "IDT60801", "name": "Mount Read", "lat": -41.8444, "lon": 145.5417},
+   {"id": "95958", "product": "IDT60801", "name": "Scotts Peak Dam", "lat": -43.0425, "lon": 146.2722},
+   {
+    "id": "94972",
+    "product": "IDT60801",
+    "name": "Scottsdale (West Minstone Road)",
+    "lat": -41.1708,
+    "lon": 147.4883
+   },
+   {"id": "94955", "product": "IDT60801", "name": "Sheffield School Farm", "lat": -41.389, "lon": 146.3173},
+   {"id": "94953", "product": "IDT60801", "name": "Smithton Aerodrome", "lat": -40.8347, "lon": 145.0847},
+   {"id": "95981", "product": "IDT60801", "name": "St Helens Aerodrome", "lat": -41.3381, "lon": 148.2792},
+   {"id": "94956", "product": "IDT60801", "name": "Strahan Aerodrome", "lat": -42.155, "lon": 145.2908},
+   {"id": "95985", "product": "IDT60801", "name": "Swan Island", "lat": -40.7292, "lon": 148.125},
+   {"id": "95986", "product": "IDT60801", "name": "Tasman Island", "lat": -43.2397, "lon": 148.0025},
+   {"id": "94960", "product": "IDT60801", "name": "Tunnack Fire Station", "lat": -42.4543, "lon": 147.4612},
+   {"id": "95962", "product": "IDT60801", "name": "Warra", "lat": -43.0609, "lon": 146.704},
+   {"id": "95957", "product": "IDT60801", "name": "Wynyard Airport", "lat": -40.9964, "lon": 145.7311}
   ]
  },
  "pv": {
@@ -465,39 +445,13 @@
    "wind": {
     "view": "14",
     "stations": [
-     {
-      "eq": "608",
-      "name": "Low Head",
-      "lat": -41.0671,
-      "lon": 146.798
-     },
-     {
-      "eq": "609",
-      "name": "Port Admin (Bell Bay)",
-      "lat": -41.135,
-      "lon": 146.8696
-     },
-     {
-      "eq": "611",
-      "name": "Berth 6 (Bell Bay)",
-      "lat": -41.1418,
-      "lon": 146.8547
-     },
-     {
-      "eq": "610",
-      "name": "Long Reach",
-      "lat": -41.163,
-      "lon": 146.9192
-     }
+     {"eq": "608", "name": "Low Head", "lat": -41.0671, "lon": 146.798},
+     {"eq": "609", "name": "Port Admin (Bell Bay)", "lat": -41.135, "lon": 146.8696},
+     {"eq": "611", "name": "Berth 6 (Bell Bay)", "lat": -41.1418, "lon": 146.8547},
+     {"eq": "610", "name": "Long Reach", "lat": -41.163, "lon": 146.9192}
     ]
    },
-   "tide": {
-    "view": "36",
-    "eq": "616",
-    "name": "Low Head tide gauge",
-    "lat": -41.0676,
-    "lon": 146.7979
-   },
+   "tide": {"view": "36", "eq": "616", "name": "Low Head tide gauge", "lat": -41.0676, "lon": 146.7979},
    "id": "bellbay",
    "area": "port-dalrymple"
   },
@@ -510,98 +464,160 @@
    "wind": {
     "view": "17",
     "stations": [
-     {
-      "eq": "612",
-      "name": "Hobart Beacon (Newtown)",
-      "lat": -42.8432,
-      "lon": 147.3312
-     },
-     {
-      "eq": "601",
-      "name": "Tasman Bridge North",
-      "lat": -42.8658,
-      "lon": 147.3457
-     },
-     {
-      "eq": "607",
-      "name": "Tasman Bridge South",
-      "lat": -42.866,
-      "lon": 147.3475
-     },
-     {
-      "eq": "602",
-      "name": "Hobart Port Tower",
-      "lat": -42.8831,
-      "lon": 147.3398
-     },
-     {
-      "eq": "613",
-      "name": "John Garrow Light",
-      "lat": -42.9162,
-      "lon": 147.3682
-     }
+     {"eq": "612", "name": "Hobart Beacon (Newtown)", "lat": -42.8432, "lon": 147.3312},
+     {"eq": "601", "name": "Tasman Bridge North", "lat": -42.8658, "lon": 147.3457},
+     {"eq": "607", "name": "Tasman Bridge South", "lat": -42.866, "lon": 147.3475},
+     {"eq": "602", "name": "Hobart Port Tower", "lat": -42.8831, "lon": 147.3398},
+     {"eq": "613", "name": "John Garrow Light", "lat": -42.9162, "lon": 147.3682}
     ]
    },
    "cur": [
-    {
-     "view": "61",
-     "eq": "619",
-     "name": "Risdon",
-     "lat": -42.8349,
-     "lon": 147.3267
-    },
-    {
-     "view": "127",
-     "eq": "603",
-     "name": "Tasman Bridge North",
-     "lat": -42.8629,
-     "lon": 147.3467
-    },
-    {
-     "view": "128",
-     "eq": "604",
-     "name": "Tasman Bridge South",
-     "lat": -42.8673,
-     "lon": 147.3469
-    }
+    {"view": "61", "eq": "619", "name": "Risdon", "lat": -42.8349, "lon": 147.3267},
+    {"view": "127", "eq": "603", "name": "Tasman Bridge North", "lat": -42.8629, "lon": 147.3467},
+    {"view": "128", "eq": "604", "name": "Tasman Bridge South", "lat": -42.8673, "lon": 147.3469}
    ],
-   "tide": {
-    "view": "38",
-    "eq": "617",
-    "name": "Hobart Mac 6 tide gauge",
-    "lat": -42.8775,
-    "lon": 147.3428
+   "tide": {"view": "38", "eq": "617", "name": "Hobart Mac 6 tide gauge", "lat": -42.8775, "lon": 147.3428}
+  },
+  {
+   "id": "burnie",
+   "label": "TasPorts",
+   "api": "https://metoceanapi.tasports.com.au/Rems",
+   "page": "https://metocean.tasports.com.au/burnie-standby",
+   "wind": {"view": "5", "stations": [{"eq": "605", "name": "Burnie (TasPorts)", "lat": -41.05531, "lon": 145.91196}]}
+  },
+  {
+   "id": "burnie-breakwall",
+   "label": "TasPorts",
+   "api": "https://metoceanapi.tasports.com.au/Rems",
+   "page": "https://metocean.tasports.com.au/burnie-standby",
+   "wind": {
+    "view": "5",
+    "stations": [{"eq": "633", "name": "Burnie Breakwall", "lat": -41.0513, "lon": 145.92131}],
+    "keys": ["WS600s", "WS3s", "WD600s"]
+   }
+  },
+  {
+   "id": "devonport",
+   "label": "TasPorts",
+   "api": "https://metoceanapi.tasports.com.au/Rems",
+   "page": "https://metocean.tasports.com.au/devonport-standby",
+   "wind": {
+    "view": "10",
+    "stations": [
+     {"eq": "606", "name": "Devonport Fairway", "lat": -41.16551, "lon": 146.336},
+     {"eq": "625", "name": "Devonport Berth 1E", "lat": -41.17888, "lon": 146.36557},
+     {"eq": "626", "name": "Devonport Berth 3W", "lat": -41.18469, "lon": 146.36222}
+    ]
+   }
+  },
+  {
+   "id": "stanley",
+   "label": "TasPorts",
+   "api": "https://metoceanapi.tasports.com.au/Rems",
+   "page": "https://metocean.tasports.com.au/stanley-standby",
+   "wind": {
+    "view": "150",
+    "stations": [{"eq": "632", "name": "Stanley (TasPorts)", "lat": -40.76617, "lon": 145.29786, "approx": true}],
+    "keys": ["WS600s", "WS3s", "WD600s"]
+   }
+  },
+  {
+   "id": "flinders",
+   "label": "TasPorts",
+   "api": "https://metoceanapi.tasports.com.au/Rems",
+   "page": "https://metocean.tasports.com.au/flinders-standby",
+   "wind": {
+    "view": "157",
+    "stations": [{"eq": "634", "name": "Flinders, Lady Barron", "lat": -40.21141, "lon": 148.24207, "approx": true}],
+    "keys": ["WS600s", "WS3s", "WD600s"]
+   }
+  },
+  {
+   "id": "kingisland",
+   "label": "TasPorts",
+   "api": "https://metoceanapi.tasports.com.au/Rems",
+   "page": "https://metocean.tasports.com.au/kingisland-standby",
+   "wind": {
+    "view": "131",
+    "stations": [{"eq": "629", "name": "King Island, Grassy", "lat": -40.06523, "lon": 144.06119, "approx": true}],
+    "keys": ["WS600s", "WS3s", "WD600s"]
    }
   }
  ],
  "cwop": {
   "stations": [
+   {"id": "EW2958", "name": "Lovely Banks (CWOP EW2958)", "area": "corio"},
+   {"id": "DW5330", "name": "Sydney city (CWOP DW5330)", "lat": -33.8708, "lon": 151.2205, "area": "sydney"},
+   {"id": "GW3249", "name": "Devonport (CWOP GW3249)", "lat": -41.1795, "lon": 146.324, "area": "tasmania"}
+  ]
+ },
+ "lw": {
+  "stations": [
    {
-    "id": "EW2958",
-    "name": "Lovely Banks (CWOP EW2958)",
-    "area": "corio"
+    "id": "lw_2007",
+    "wmoid": "2007",
+    "state": "vic",
+    "name": "Sandringham YC",
+    "lat": -37.945,
+    "lon": 144.995,
+    "area": "port-phillip",
+    "url": "https://live-wind.com.au/location.php?wmoid=2007&state=VIC&city=Sandringham+YC&lat=-37.945&lon=144.995&stateName="
    },
    {
-    "id": "DW5330",
-    "name": "Sydney city (CWOP DW5330)",
-    "lat": -33.8708,
-    "lon": 151.2205,
-    "area": "sydney"
+    "id": "lw_2011",
+    "wmoid": "2011",
+    "state": "vic",
+    "name": "Black Rock YC (BRYC)",
+    "lat": -37.969,
+    "lon": 145.01,
+    "area": "port-phillip",
+    "url": "https://live-wind.com.au/location.php?wmoid=2011&state=VIC&city=BRYC&lat=-37.969&lon=145.01&stateName="
+   },
+   {
+    "id": "sh_singlehill",
+    "type": "freeflightwx",
+    "name": "Single Hill",
+    "lat": -42.8742,
+    "lon": 147.5018,
+    "approx": true,
+    "url": "https://www.freeflightwx.com/singlehill/",
+    "csv": "https://www.freeflightwx.com/singlehill/table.php?h=24&download=csv"
    }
   ]
  },
- "lw": {"stations": [
-    {"id": "lw_2007", "wmoid": "2007", "state": "vic", "name": "Sandringham YC", "lat": -37.945, "lon": 144.995, "area": "port-phillip",
-     "url": "https://live-wind.com.au/location.php?wmoid=2007&state=VIC&city=Sandringham+YC&lat=-37.945&lon=144.995&stateName="},
-    {"id": "lw_2011", "wmoid": "2011", "state": "vic", "name": "Black Rock YC (BRYC)", "lat": -37.969, "lon": 145.01, "area": "port-phillip",
-     "url": "https://live-wind.com.au/location.php?wmoid=2011&state=VIC&city=BRYC&lat=-37.969&lon=145.01&stateName="}]},
  "flow": {"area": "derwent", "terrain": "data/terrain-hobart.json"},
  "flowOpus": {"area": "derwent", "terrain": "data/terrain-derwent-fine.json"},
- "flowOwn": {"area": "derwent", "terrain": "data/terrain-derwent-own.json", "trained": "data/ahead-derwent.json", "options": {"ahead": {"1": {"d": [-0.1806, -0.0665, 0.0076, -0.1974, 0.0504, 0.0328, -0.1904, 0.2688, 0.0197, 0.1989, -1.2768, 0.3785], "k": [-0.2218, -0.0284, -0.0007, -0.1868, 0.1919, 0.0251, 0.2057, -0.6945, 0.6272]}, "2": {"d": [-0.2834, -0.1365, 0.0939, -0.1311, -0.0193, 0.0648, -0.3931, 0.485, -0.1055, 0.3779, -2.1531, 0.963], "k": [-0.3286, -0.0675, 0.0684, -0.1447, 0.2402, 0.0627, 0.344, -1.151, 1.2325]}, "3": {"d": [-0.373, -0.2038, 0.0206, -0.1792, -0.1334, 0.1062, -0.6559, 0.6408, -0.3974, 0.5195, -2.9448, 1.7779], "k": [-0.4058, -0.1155, -0.0222, -0.2134, 0.2128, 0.1025, 0.4687, -1.4973, 1.9987]}}}},
- "flowPpb": {"area": "port-phillip", "terrain": "data/terrain-port-phillip-opus.json",
-  "options": {"corr": 50, "nug": 0.3, "fetchF": 0.4, "fetchKm": 12, "landF": 1, "steer": 0.5}},
- "flowPps": {"area": "port-phillip", "terrain": "data/terrain-port-phillip-sonnet.json",
-  "options": {"fetchF": 0.4, "fetchN": 30, "surf": 1, "d0km": 2, "pw": 0.55, "bShel": 0.3, "aTpi": 0.3}},
+ "flowOwn": {
+  "area": "derwent",
+  "terrain": "data/terrain-derwent-own.json",
+  "trained": "data/ahead-derwent.json",
+  "options": {
+   "ahead": {
+    "1": {
+     "d": [-0.1806, -0.0665, 0.0076, -0.1974, 0.0504, 0.0328, -0.1904, 0.2688, 0.0197, 0.1989, -1.2768, 0.3785],
+     "k": [-0.2218, -0.0284, -0.0007, -0.1868, 0.1919, 0.0251, 0.2057, -0.6945, 0.6272]
+    },
+    "2": {
+     "d": [-0.2834, -0.1365, 0.0939, -0.1311, -0.0193, 0.0648, -0.3931, 0.485, -0.1055, 0.3779, -2.1531, 0.963],
+     "k": [-0.3286, -0.0675, 0.0684, -0.1447, 0.2402, 0.0627, 0.344, -1.151, 1.2325]
+    },
+    "3": {
+     "d": [-0.373, -0.2038, 0.0206, -0.1792, -0.1334, 0.1062, -0.6559, 0.6408, -0.3974, 0.5195, -2.9448, 1.7779],
+     "k": [-0.4058, -0.1155, -0.0222, -0.2134, 0.2128, 0.1025, 0.4687, -1.4973, 1.9987]
+    }
+   }
+  }
+ },
+ "flowPpb": {
+  "area": "port-phillip",
+  "terrain": "data/terrain-port-phillip-opus.json",
+  "options": {"corr": 50, "nug": 0.3, "fetchF": 0.4, "fetchKm": 12, "landF": 1, "steer": 0.5}
+ },
+ "flowPps": {
+  "area": "port-phillip",
+  "terrain": "data/terrain-port-phillip-sonnet.json",
+  "options": {"fetchF": 0.4, "fetchN": 30, "surf": 1, "d0km": 2, "pw": 0.55, "bShel": 0.3, "aTpi": 0.3}
+ },
  "visitLog": "https://wind-visits.joshua-ragg.workers.dev",
  "beacon": {
   "name": "RGYC No. 10 Beacon (Hopetoun #10)",

@@ -144,7 +144,7 @@ const rctx=R=>({R,REMS:R.api,RPAGE:R.page,
   WK:(R.wind&&R.wind.keys)||["WS60s10m","WS3s10m","WD60s"],
   CK:R.cur_keys||["Speed0","Direction0","Speed1","Direction1","Speed2","Direction2","Speed3","Direction3"],
   TK:(R.tide&&R.tide.keys)||["Tide1","PredTide1","ResidTideHt"],
-  TP_WIND:((R.wind&&R.wind.stations)||[]).map(x=>[x.eq,x.name,x.lat,x.lon]),
+  TP_WIND:((R.wind&&R.wind.stations)||[]).map(x=>[x.eq,x.name,x.lat,x.lon,x.approx]),
   TP_CUR:(R.cur||[]).map(x=>[x.view,x.eq,x.name,x.lat,x.lon]),
   TP_TIDE:R.tide?{view:R.tide.view,eq:R.tide.eq,name:R.tide.name,lat:R.tide.lat,lon:R.tide.lon}:null});
 const RC=RS.map(rctx);
@@ -377,6 +377,8 @@ if(CFG.flowPpb&&window.FlowOverlay&&window.FlowModelOpus)window.FLOWPPB=FlowOver
 if(CFG.flowPps&&window.FlowOverlay&&window.FlowModel)window.FLOWPPS=FlowOverlay({...flowCommon,key:"flowpps",cfg:CFG.flowPps,Model:FlowModel.Model,name:"Sonnet 5.5: Landfall",place:"Port Phillip",note:"Port Phillip Bay · modelled from live stations and land upwind · off by default",
   about:"Estimated from the live station readings and the shape of the land around Port Phillip and Corio Bay. Wind that has crossed land is slowed, more the further it has come over land. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.6 kn and 18°. Effects in the lee of hills have not been measured here. Light winds, sea breezes and gusts are the weakest."});
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
+const LIVE_KEYS=["tpw","bom","pv","lw","cwop","beacon"];   // shown as the single "Live wind stations" tick
+{const v=LIVE_KEYS.some(k=>saved[k]!==false);LIVE_KEYS.forEach(k=>saved[k]=v)}
 const panel=$("#panel");
 {const on=FLOW_GROUPS.filter(g=>g.some(k=>saved[k])),last=on[on.length-1];   // a model starts in all its areas together; never two models at once
   FLOW_GROUPS.forEach(g=>g.forEach(k=>saved[k]=g===last))}
@@ -388,6 +390,10 @@ for(const g of FLOW_GROUPS){const ks=g.filter(k=>layers[k]);if(ks.length<2)conti
   first.lastChild.textContent=" "+layers[ks[0]].label.replace(/ \(beta\)$/," (beta)")+" · "+areas.join(" + ");
   panel.querySelector("#i-"+ks[0]).textContent=areas.join(" and ")+" together · modelled from live stations and terrain · off by default";
   for(const k of ks.slice(1)){const l=panel.querySelector(`input[data-k="${k}"]`).closest("label");l.style.display="none";panel.querySelector("#i-"+k).style.display="none"}}
+{const ks=LIVE_KEYS.filter(k=>layers[k]);if(ks.length){   // one tick for every live wind station; the sources are not listed separately
+  const first=panel.querySelector(`input[data-k="${ks[0]}"]`).closest("label");first.lastChild.textContent=" Live wind stations";
+  first.insertAdjacentHTML("afterend",`<small>Measured readings from all sources</small>`);
+  for(const k of ks){if(k!==ks[0])panel.querySelector(`input[data-k="${k}"]`).closest("label").style.display="none";panel.querySelector("#i-"+k).style.display="none"}}}
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b style="font-size:13px">Daily logs</b><br><select id="logDay" style="font-size:14px;margin-top:4px"><option>loading…</option></select> <a id="logLink" href="#" target="_blank" rel="noopener" style="font-size:13px;color:#1e6fe0;font-weight:600">CSV ↗</a></div>`);
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:11px;color:#666;max-width:250px">Cookies only remember your area and favourite. Visits are counted by rough location (country, region, city), never by IP address.</div>`);
 if(SIBLINGS.length)panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:13px">${SIBLINGS.map(x=>`<div><a href="${x.url}" style="color:#1e6fe0;font-weight:600">${x.name} ↗</a></div>`).join("")}</div>`);
@@ -401,6 +407,7 @@ map.on("moveend",flowBars);
 flowBars();
 panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").href="data/log/"+e.target.value+".csv";return}const k=e.target.dataset.k;if(!k)return;
   const setOn=(x,v)=>{if(!layers[x])return;layers[x].on=v;panel.querySelector(`input[data-k="${x}"]`).checked=v;v?layers[x].group.addTo(map):map.removeLayer(layers[x].group)};
+  if(LIVE_KEYS.includes(k)){LIVE_KEYS.forEach(x=>setOn(x,e.target.checked));localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast();return}
   const grp=FLOW_GROUPS.find(g=>g.includes(k));
   if(grp){if(e.target.checked)for(const o of FLOW_KEYS)if(!grp.includes(o))setOn(o,false);grp.forEach(x=>setOn(x,e.target.checked));flowBars()}
   else{layers[k].on=e.target.checked;
@@ -478,12 +485,12 @@ async function loadTPW(){
     const res=await Promise.all(RC.filter(c=>c.TP_WIND.length).map(c=>Promise.all([rems(c.REMS,c.R.wind.view,86400000,"00:10:00"),rems(c.REMS,c.R.wind.view,3600000,"00:01:00")]).then(d=>({c,d}),()=>null)));
     g.clearLayers();let n=0,last;
     for(const x of res){if(!x)continue;const {R,RPAGE,WK,TP_WIND}=x.c,[d24,d1]=x.d;
-      for(const [e,name,lat,lon] of TP_WIND){
+      for(const [e,name,lat,lon,approx] of TP_WIND){
         const keys=WK.map(k=>e+"."+k),mk=ms=>pick(ms,keys).map(x=>({t:x.t,kn:x.v[0],gust:x.v[1],dir:x.v[2]})).filter(x=>x.kn!=null);
         const series=mk(d24),series1=mk(d1),l=series1[series1.length-1]||series[series.length-1];if(!l)continue;n++;last=l.t;
         addLoc("tpw",{name,lat,lon,kn:l.kn,dir:l.dir,gust:l.gust,time:l.t,series,series1,kind:"Measured · "+(R.label||"port authority")+" wind station",
           res24:"Port-authority 10-minute points (60 s average; gust = 3 s maximum).",res1:"Port-authority 1-minute points.",
-          extra:link(RPAGE,(R.label||"Port authority")+" live page")},ageMin(l.t)>STALE_TP);}}
+          extra:link(RPAGE,(R.label||"Port authority")+" live page")+(approx?`<div class="note">The position shown is approximate.</div>`:"")},ageMin(l.t)>STALE_TP);}}
     setInfo("tpw",n?`Measured · ${n} stations · ${ago(last)}`:"No stations returned");return true;
   }catch(e){setInfo("tpw","Not available right now ("+e.message+")");return false}
 }
@@ -581,9 +588,11 @@ async function loadLW(){
     g.clearLayers();let n=0;
     for(const s of d.stations||[]){if(s.kn==null)continue;n++;const stale=ageMin(s.time)>STALE_MIN,m=meta[s.id]||{};
       const series=(s.h||[]).map(a=>({t:new Date(a[0]),kn:a[1],gust:a[2],dir:a[3]})).filter(x=>x.kn!=null);
-      addLoc("lw",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,kind:"Measured · yacht club wind station (via live-wind.com.au)",
-        res24:"Club readings via Live Wind, about 10-minute points.",res1:"Club readings via Live Wind.",
-        extra:(m.url?link(m.url,"Live Wind – this station"):"")+`<div class="note">The station position is the one Live Wind publishes. The data comes from Live Wind's own public feed, which is not an official API and may change.</div>`},stale);}
+      const sh=m.type==="freeflightwx";
+      addLoc("lw",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,
+        kind:sh?"Measured · paragliding wind station (FreeFlight Wx)":"Measured · yacht club wind station (via live-wind.com.au)",
+        res24:sh?"10-minute averages of the station's readings; gust = highest in the 10 minutes.":"Club readings via Live Wind, about 10-minute points.",res1:sh?"10-minute averages.":"Club readings via Live Wind.",
+        extra:(m.url?link(m.url,sh?"FreeFlight Wx – Single Hill":"Live Wind – this station"):"")+`<div class="note">${sh?"Data: FreeFlight Wx. The position shown is the hill, not the exact mast. Do not rely on it for safety.":"The station position is the one Live Wind publishes. The data comes from Live Wind's own public feed, which is not an official API and may change."}</div>`},stale);}
     setInfo("lw",n?`Measured · ${n} station${n===1?"":"s"} · ${ago(d.updated)}`:"No stations returned");return true;
   }catch(e){setInfo("lw","Not available right now");return false}
 }

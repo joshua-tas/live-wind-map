@@ -23,6 +23,7 @@ JQ
 echo '[]' > /tmp/bom_stations.json
 while IFS='|' read -r id name lat lon prod; do
   prod=${prod:-$PRODUCT}
+  sleep 1   # BOM refuses bursts of requests
   j=$(curl -sf -m 25 -A "$UA" "https://www.bom.gov.au/fwo/$prod/$prod.$id.json") || { echo "BOM $id failed" >&2; continue; }
   echo "$j" | jq -c --arg id "$id" --arg name "$name" --arg prod "$prod" --argjson lat "$lat" --argjson lon "$lon" "$PROG" > /tmp/bom_one.json || continue
   [ -s /tmp/bom_one.json ] || { echo "BOM $id: no wind data" >&2; continue; }

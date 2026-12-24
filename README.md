@@ -11,6 +11,9 @@ panel, off by default.
 
 On an iPhone: open the link in Safari → Share → **Add to Home Screen** for a full-screen app.
 
+## Tasmania (added 24 Dec 2026)
+The area picker has a **Tasmania** view. Stations within 50 km of the coast: Bureau of Meteorology, TasPorts (Burnie, Devonport, Stanley, Flinders, King Island as well as Hobart and Bell Bay), one CWOP citizen station at Devonport and the FreeFlight Wx paragliding station at Single Hill (`scripts/fetch-singlehill.py`; its site states no reuse terms). TasPorts publishes only a rounded position for Stanley and Flinders, so those two are placed at the wharf and are approximate, as are King Island (Grassy) and Single Hill. In Layers, every live wind source is now one tick, **Live wind stations**; currents and tide gauges stay separate.
+
 ## Data sources
 
 | Layer | Source | Access | Update |
