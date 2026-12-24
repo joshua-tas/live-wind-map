@@ -89,6 +89,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T13:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,167
 2026-12-23T13:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,32,43,160
 2026-12-23T13:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,17,23,202
+2026-12-23T13:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,23,178
 2026-12-23T13:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,13,26,168
 2026-12-23T13:00:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,41,57,218
 2026-12-23T13:02:00Z,bom,94951,Dunalley,-42.9017,147.7894,22,32,225
@@ -155,6 +156,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T13:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,4,142
 2026-12-23T13:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,170
 2026-12-23T13:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,30,38,162
+2026-12-23T13:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,20,177
 2026-12-23T13:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,49,56,218
 2026-12-23T13:11:00Z,bom,94871,Frankston Beach,-38.148,145.1152,16,27,225
 2026-12-23T13:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,34.1,46,194
@@ -218,6 +220,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T13:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,4,161
 2026-12-23T13:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,201
 2026-12-23T13:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,29,36,163
+2026-12-23T13:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,23,181
 2026-12-23T13:20:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,36,52,202
 2026-12-23T13:20:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.6,23,227
 2026-12-23T13:21:00Z,bom,95864,St Kilda Harbour RMYS,-37.864,144.9639,33,40,202.5
@@ -344,6 +347,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T13:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,3,196
 2026-12-23T13:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,28,41,167
 2026-12-23T13:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,19,27,202
+2026-12-23T13:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,21,175
 2026-12-23T13:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,17,31,168
 2026-12-23T13:30:05Z,lw,lw_2007,Sandringham YC,-37.945,144.995,43,52,221
 2026-12-23T13:31:00Z,bom,95936,Melbourne (Olympic Park),-37.8255,144.9816,9,16,202.5
@@ -405,6 +409,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T13:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,3,202
 2026-12-23T13:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,217
 2026-12-23T13:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,27,36,169
+2026-12-23T13:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,27,178
 2026-12-23T13:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,41,57,202
 2026-12-23T13:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,36.2,43.7,190
 2026-12-23T13:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,33.5,40.9,181
@@ -462,6 +467,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T13:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,3,223
 2026-12-23T13:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,205
 2026-12-23T13:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,29,38,161
+2026-12-23T13:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,22,177
 2026-12-23T13:50:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,46,52,223
 2026-12-23T13:51:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,17,26,225
 2026-12-23T13:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,34.6,44.5,189
@@ -588,6 +594,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,5,5,215
 2026-12-23T14:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,29,41,160
 2026-12-23T14:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,14,21,202
+2026-12-23T14:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,21,182
 2026-12-23T14:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,22,32,168
 2026-12-23T14:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,38,52,218
 2026-12-23T14:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.4,35.7,188
@@ -648,6 +655,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,5,6,202
 2026-12-23T14:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,4,214
 2026-12-23T14:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,27,39,165
+2026-12-23T14:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,23,192
 2026-12-23T14:10:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,36,47,197
 2026-12-23T14:11:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.6,22,222
 2026-12-23T14:12:00Z,bom,95981,St Helens Aerodrome,-41.3381,148.2792,16,24,180
@@ -708,6 +716,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,4,5,213
 2026-12-23T14:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,5,5,222
 2026-12-23T14:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,30,37,161
+2026-12-23T14:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,22,193
 2026-12-23T14:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,47,201
 2026-12-23T14:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.4,39.8,186
 2026-12-23T14:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.4,36.5,185
@@ -838,6 +847,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,5,223
 2026-12-23T14:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,29,39,164
 2026-12-23T14:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,15,23,202
+2026-12-23T14:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,20,25,190
 2026-12-23T14:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,19,28,180
 2026-12-23T14:30:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,39,46,216
 2026-12-23T14:31:00Z,bom,94987,Friendly Beaches,-41.9953,148.2794,15,25,202.5
@@ -900,6 +910,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,3,112
 2026-12-23T14:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,149
 2026-12-23T14:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,27,35,164
+2026-12-23T14:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,22,187
 2026-12-23T14:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,39,50,223
 2026-12-23T14:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,36.8,44.2,175
 2026-12-23T14:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.5,37.9,189
@@ -962,6 +973,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T14:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,3,218
 2026-12-23T14:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,207
 2026-12-23T14:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,31,38,157
+2026-12-23T14:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,22,27,193
 2026-12-23T14:50:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,49,217
 2026-12-23T14:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.2,38.7,181
 2026-12-23T14:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,30.7,36.9,188
@@ -1092,6 +1104,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,5,6,192
 2026-12-23T15:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,27,35,167
 2026-12-23T15:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,14,18,202
+2026-12-23T15:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,22,184
 2026-12-23T15:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,21,31,180
 2026-12-23T15:00:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,40,54,212
 2026-12-23T15:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.9,34.8,183
@@ -1156,6 +1169,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,5,6,151
 2026-12-23T15:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,5,181
 2026-12-23T15:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,26,36,164
+2026-12-23T15:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,21,204
 2026-12-23T15:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,45,206
 2026-12-23T15:11:00Z,bom,94854,Avalon,-38.0288,144.4783,15,22,247.5
 2026-12-23T15:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.6,36.2,184
@@ -1220,6 +1234,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,6,8,186
 2026-12-23T15:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,4,196
 2026-12-23T15:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,31,40,162
+2026-12-23T15:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,14,18,198
 2026-12-23T15:20:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,34,46,210
 2026-12-23T15:21:00Z,bom,94847,Point Wilson,-38.0958,144.5359,21,31,202.5
 2026-12-23T15:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.5,37,189
@@ -1355,6 +1370,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,5,5,209
 2026-12-23T15:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,26,36,161
 2026-12-23T15:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,16,20,202
+2026-12-23T15:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,21,198
 2026-12-23T15:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,14,19,180
 2026-12-23T15:30:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,32,39,200
 2026-12-23T15:32:00Z,bom,95756,Kurnell,-34.0039,151.2111,23,29,292.5
@@ -1416,6 +1432,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,4,6,188
 2026-12-23T15:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,200
 2026-12-23T15:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,32,169
+2026-12-23T15:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,20,196
 2026-12-23T15:40:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,35,44,200
 2026-12-23T15:42:00Z,bom,94853,South Channel Island,-38.3065,144.8016,30,37,202.5
 2026-12-23T15:42:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,18,26,247.5
@@ -1476,6 +1493,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T15:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,5,6,198
 2026-12-23T15:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,4,214
 2026-12-23T15:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,28,37,165
+2026-12-23T15:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,13,20,203
 2026-12-23T15:50:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,32,43,202
 2026-12-23T15:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.4,37.6,178
 2026-12-23T15:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,32.7,41.2,170
@@ -1609,6 +1627,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T16:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,4,197
 2026-12-23T16:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,27,38,163
 2026-12-23T16:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,13,18,202
+2026-12-23T16:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,15,196
 2026-12-23T16:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,16,22,180
 2026-12-23T16:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,42,51,208
 2026-12-23T16:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,33.8,41.2,178
@@ -1669,6 +1688,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T16:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,4,4,159
 2026-12-23T16:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,3,191
 2026-12-23T16:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,28,35,159
+2026-12-23T16:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,12,16,200
 2026-12-23T16:10:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,42,52,209
 2026-12-23T16:12:00Z,bom,94983,Larapuna (Eddystone Point),-40.9928,148.3467,32,39,202.5
 2026-12-23T16:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,33.9,40.1,172
@@ -1733,6 +1753,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T16:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,4,201
 2026-12-23T16:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,3,186
 2026-12-23T16:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,31,38,158
+2026-12-23T16:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,11,16,194
 2026-12-23T16:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,32,47,208
 2026-12-23T16:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,32.7,40.2,162
 2026-12-23T16:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,27.5,34.8,169
@@ -1865,6 +1886,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T16:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,3,183
 2026-12-23T16:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,32,39,156
 2026-12-23T16:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,17,22,202
+2026-12-23T16:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,22,196
 2026-12-23T16:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,15,21,180
 2026-12-23T16:30:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,40,48,211
 2026-12-23T16:31:00Z,bom,94980,Flinders Island Airport,-40.0911,148.0024,15,26,180
@@ -1930,6 +1952,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T16:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,4,148
 2026-12-23T16:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,2,163
 2026-12-23T16:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,33,39,155
+2026-12-23T16:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,21,194
 2026-12-23T16:40:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,38,47,218
 2026-12-23T16:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,33.7,41.9,178
 2026-12-23T16:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,30.9,37.6,185
@@ -1994,6 +2017,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T16:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,4,4,167
 2026-12-23T16:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,5,181
 2026-12-23T16:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,27,38,159
+2026-12-23T16:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,23,199
 2026-12-23T16:50:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,35,42,203
 2026-12-23T16:51:00Z,bom,94865,Laverton,-37.8565,144.7565,17,25,202.5
 2026-12-23T16:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.5,36.9,184
@@ -2126,6 +2150,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T17:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,4,223
 2026-12-23T17:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,27,37,161
 2026-12-23T17:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,15,21,202
+2026-12-23T17:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,12,17,200
 2026-12-23T17:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,14,26,168
 2026-12-23T17:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,36,46,209
 2026-12-23T17:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,32.1,37.1,185
@@ -2187,6 +2212,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T17:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,3,153
 2026-12-23T17:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,227
 2026-12-23T17:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,29,37,157
+2026-12-23T17:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,21,190
 2026-12-23T17:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,40,52,215
 2026-12-23T17:12:00Z,bom,94972,Scottsdale (West Minstone Road),-41.1708,147.4883,17,27,180
 2026-12-23T17:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.5,37.5,182
@@ -2249,6 +2275,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T17:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,4,170
 2026-12-23T17:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,1,2,157
 2026-12-23T17:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,28,43,158
+2026-12-23T17:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,21,193
 2026-12-23T17:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,39,51,215
 2026-12-23T17:20:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,17.1,22,197
 2026-12-23T17:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,33.7,40.5,179
@@ -2383,6 +2410,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T17:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,156
 2026-12-23T17:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,26,35,159
 2026-12-23T17:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,11,14,202
+2026-12-23T17:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,20,188
 2026-12-23T17:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,22,28,202
 2026-12-23T17:30:05Z,lw,lw_2007,Sandringham YC,-37.945,144.995,38,51,221
 2026-12-23T17:33:00Z,bom,94850,King Island Airport,-39.8804,143.8857,19,30,202.5
@@ -2447,6 +2475,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T17:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,3,184
 2026-12-23T17:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,2,216
 2026-12-23T17:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,28,34,157
+2026-12-23T17:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,22,183
 2026-12-23T17:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,36,44,221
 2026-12-23T17:42:00Z,bom,94977,Hartz Mountain (Keoghs Pimple),-43.2006,146.7683,24,34,225
 2026-12-23T17:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.2,35.3,193
@@ -2508,6 +2537,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T17:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,4,5,154
 2026-12-23T17:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,194
 2026-12-23T17:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,24,34,164
+2026-12-23T17:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,11,16,195
 2026-12-23T17:50:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,42,56,198
 2026-12-23T17:51:00Z,bom,94898,Cerberus,-38.3646,145.1785,16,25,202.5
 2026-12-23T17:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.4,38.2,187
@@ -2646,6 +2676,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,184
 2026-12-23T18:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,35,159
 2026-12-23T18:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,11,15,202
+2026-12-23T18:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,8,12,211
 2026-12-23T18:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,16,25,180
 2026-12-23T18:00:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,31,35,187
 2026-12-23T18:01:00Z,bom,95954,Kennaook/Cape Grim,-40.6764,144.6922,27,35,202.5
@@ -2708,6 +2739,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,4,150
 2026-12-23T18:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,215
 2026-12-23T18:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,32,161
+2026-12-23T18:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,8,14,235
 2026-12-23T18:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,32,42,189
 2026-12-23T18:11:00Z,bom,94898,Cerberus,-38.3646,145.1785,14,21,202.5
 2026-12-23T18:11:00Z,bom,94983,Larapuna (Eddystone Point),-40.9928,148.3467,31,41,180
@@ -2769,6 +2801,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,3,163
 2026-12-23T18:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,5,205
 2026-12-23T18:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,32,165
+2026-12-23T18:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,25,180
 2026-12-23T18:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,36,200
 2026-12-23T18:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.6,37.8,180
 2026-12-23T18:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,28.3,38.2,178
@@ -2899,6 +2932,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,180
 2026-12-23T18:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,32,162
 2026-12-23T18:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,8,11,202
+2026-12-23T18:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,26,31,199
 2026-12-23T18:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,14,20,180
 2026-12-23T18:30:01Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,33,36,213
 2026-12-23T18:30:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,34,46,194
@@ -2961,6 +2995,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,4,144
 2026-12-23T18:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,167
 2026-12-23T18:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,24,32,166
+2026-12-23T18:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,24,29,198
 2026-12-23T18:40:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,42,51,208
 2026-12-23T18:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.7,37.2,188
 2026-12-23T18:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,29.2,38.2,179
@@ -3018,6 +3053,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T18:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,4,4,155
 2026-12-23T18:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,217
 2026-12-23T18:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,32,163
+2026-12-23T18:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,22,193
 2026-12-23T18:50:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,35,46,205
 2026-12-23T18:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.2,38.1,179
 2026-12-23T18:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,29.2,36.9,178
@@ -3148,6 +3184,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T19:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,3,149
 2026-12-23T19:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,28,37,160
 2026-12-23T19:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,6,9,202
+2026-12-23T19:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,14,17,205
 2026-12-23T19:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,12,21,168
 2026-12-23T19:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,34,47,200
 2026-12-23T19:01:00Z,bom,94854,Avalon,-38.0288,144.4783,21,31,180
@@ -3215,6 +3252,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T19:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,3,151
 2026-12-23T19:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,3,180
 2026-12-23T19:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,27,34,159
+2026-12-23T19:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,13,215
 2026-12-23T19:10:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,39,48,203
 2026-12-23T19:11:00Z,bom,94854,Avalon,-38.0288,144.4783,21,28,202.5
 2026-12-23T19:11:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,20,26,247.5
@@ -3283,6 +3321,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T19:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,4,5,172
 2026-12-23T19:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,4,189
 2026-12-23T19:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,26,31,156
+2026-12-23T19:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,11,13,207
 2026-12-23T19:20:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,40,49,217
 2026-12-23T19:21:00Z,bom,94980,Flinders Island Airport,-40.0911,148.0024,15,25,157.5
 2026-12-23T19:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.6,38.7,182
@@ -3418,6 +3457,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T19:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,199
 2026-12-23T19:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,29,32,152
 2026-12-23T19:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,6,9,202
+2026-12-23T19:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,12,17,193
 2026-12-23T19:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,12,25,168
 2026-12-23T19:30:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,49,210
 2026-12-23T19:33:00Z,bom,94980,Flinders Island Airport,-40.0911,148.0024,12,20,157.5
@@ -3480,6 +3520,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T19:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,4,175
 2026-12-23T19:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,167
 2026-12-23T19:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,30,34,151
+2026-12-23T19:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,13,16,196
 2026-12-23T19:40:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,40,49,221
 2026-12-23T19:41:00Z,bom,94977,Hartz Mountain (Keoghs Pimple),-43.2006,146.7683,17,23,225
 2026-12-23T19:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.3,36.4,185
@@ -3538,6 +3579,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T19:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,3,214
 2026-12-23T19:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,1,1,165
 2026-12-23T19:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,32,159
+2026-12-23T19:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,13,18,198
 2026-12-23T19:50:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,50,208
 2026-12-23T19:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.4,37.3,180
 2026-12-23T19:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,30.4,36.2,177
@@ -3670,6 +3712,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T20:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,295
 2026-12-23T20:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,34,158
 2026-12-23T20:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,11,16,202
+2026-12-23T20:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,12,16,205
 2026-12-23T20:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,12,21,168
 2026-12-23T20:00:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,36,48,201
 2026-12-23T20:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,32.4,37.8,182
@@ -3727,6 +3770,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T20:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,5,6,207
 2026-12-23T20:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,4,258
 2026-12-23T20:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,24,29,156
+2026-12-23T20:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,13,208
 2026-12-23T20:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,33,46,218
 2026-12-23T20:12:00Z,bom,94870,Moorabbin Airport,-37.98,145.0962,16,26,202.5
 2026-12-23T20:12:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,22,30,225
@@ -3789,6 +3833,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T20:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,4,195
 2026-12-23T20:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,218
 2026-12-23T20:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,31,156
+2026-12-23T20:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,8,10,211
 2026-12-23T20:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,35,43,200
 2026-12-23T20:21:00Z,bom,94898,Cerberus,-38.3646,145.1785,16,25,202.5
 2026-12-23T20:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.1,36.5,177
@@ -3920,6 +3965,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T20:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,189
 2026-12-23T20:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,22,30,160
 2026-12-23T20:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,10,15,202
+2026-12-23T20:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,9,12,205
 2026-12-23T20:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,14,22,168
 2026-12-23T20:30:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,36,42,200
 2026-12-23T20:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,32,38.2,177
@@ -3979,6 +4025,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T20:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,5,7,159
 2026-12-23T20:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,5,190
 2026-12-23T20:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,26,33,160
+2026-12-23T20:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,8,13,191
 2026-12-23T20:40:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,36,48,196
 2026-12-23T20:41:00Z,bom,94898,Cerberus,-38.3646,145.1785,15,25,202.5
 2026-12-23T20:41:00Z,bom,95872,Fawkner Beacon,-37.9483,144.9269,28,38,202.5
@@ -4042,6 +4089,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T20:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,5,6,156
 2026-12-23T20:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,5,190
 2026-12-23T20:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,25,29,155
+2026-12-23T20:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,7,11,234
 2026-12-23T20:50:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,34,43,206
 2026-12-23T20:51:00Z,bom,95872,Fawkner Beacon,-37.9483,144.9269,28,35,202.5
 2026-12-23T20:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,32.3,37.8,183
@@ -4174,6 +4222,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T21:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,6,173
 2026-12-23T21:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,24,30,161
 2026-12-23T21:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,11,15,202
+2026-12-23T21:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,8,11,186
 2026-12-23T21:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,17,25,180
 2026-12-23T21:00:14Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,47,206
 2026-12-23T21:03:00Z,bom,95954,Kennaook/Cape Grim,-40.6764,144.6922,19,29,202.5
@@ -4233,6 +4282,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T21:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,4,4,157
 2026-12-23T21:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,5,172
 2026-12-23T21:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,20,26,164
+2026-12-23T21:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,14,186
 2026-12-23T21:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,32,39,208
 2026-12-23T21:10:06Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,15.5,20,208
 2026-12-23T21:11:00Z,bom,94846,Aireys Inlet,-38.4583,144.0883,16,26,202.5
@@ -4296,6 +4346,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T21:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,3,165
 2026-12-23T21:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,4,200
 2026-12-23T21:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,23,27,158
+2026-12-23T21:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,13,18,191
 2026-12-23T21:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,36,44,214
 2026-12-23T21:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.4,36.2,170
 2026-12-23T21:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,27.9,35.6,177
@@ -4427,6 +4478,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T21:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,89
 2026-12-23T21:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,19,26,165
 2026-12-23T21:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,13,17,202
+2026-12-23T21:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,12,17,188
 2026-12-23T21:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,19,26,180
 2026-12-23T21:30:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,40,47,205
 2026-12-23T21:32:00Z,bom,94870,Moorabbin Airport,-37.98,145.0962,19,25,202.5
@@ -4487,6 +4539,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T21:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,3,25
 2026-12-23T21:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,5,105
 2026-12-23T21:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,20,26,159
+2026-12-23T21:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,21,30,182
 2026-12-23T21:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,31,37,193
 2026-12-23T21:41:00Z,bom,94870,Moorabbin Airport,-37.98,145.0962,15,25,180
 2026-12-23T21:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,27.8,36,182
@@ -4546,6 +4599,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T21:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,2,2,309
 2026-12-23T21:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,1,2,125
 2026-12-23T21:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,19,24,162
+2026-12-23T21:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,25,36,189
 2026-12-23T21:50:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,34,47,214
 2026-12-23T21:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,27.9,31.6,176
 2026-12-23T21:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,25,32,179
@@ -4678,6 +4732,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T22:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,3,116
 2026-12-23T22:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,22,165
 2026-12-23T22:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,14,19,180
+2026-12-23T22:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,24,29,191
 2026-12-23T22:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,19,25,180
 2026-12-23T22:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,31,37,194
 2026-12-23T22:02:04Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,18.6,22,200
@@ -4740,6 +4795,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T22:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,5,6,22
 2026-12-23T22:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,2,68
 2026-12-23T22:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,21,167
+2026-12-23T22:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,25,31,200
 2026-12-23T22:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,35,194
 2026-12-23T22:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,30.6,36.2,176
 2026-12-23T22:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,26.3,31.5,174
@@ -4800,6 +4856,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T22:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,7,8,3
 2026-12-23T22:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,5,6,40
 2026-12-23T22:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,19,25,160
+2026-12-23T22:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,21,30,199
 2026-12-23T22:20:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,38,185
 2026-12-23T22:21:00Z,bom,94980,Flinders Island Airport,-40.0911,148.0024,16,26,180
 2026-12-23T22:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,26.8,32.1,180
@@ -4937,6 +4994,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T22:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,7,9,357
 2026-12-23T22:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,21,26,156
 2026-12-23T22:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,15,19,225
+2026-12-23T22:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,21,195
 2026-12-23T22:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,18,26,180
 2026-12-23T22:30:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,29,39,185
 2026-12-23T22:31:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,18,29,225
@@ -5001,6 +5059,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T22:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,7,9,359
 2026-12-23T22:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,6,9,8
 2026-12-23T22:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,23,165
+2026-12-23T22:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,21,178
 2026-12-23T22:40:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,34,191
 2026-12-23T22:41:00Z,bom,94972,Scottsdale (West Minstone Road),-41.1708,147.4883,15,25,202.5
 2026-12-23T22:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,29.1,35.1,179
@@ -5063,6 +5122,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T22:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,7,8,358
 2026-12-23T22:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,6,8,8
 2026-12-23T22:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,14,19,166
+2026-12-23T22:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,23,186
 2026-12-23T22:50:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,29,34,192
 2026-12-23T22:51:00Z,bom,94972,Scottsdale (West Minstone Road),-41.1708,147.4883,18,26,202.5
 2026-12-23T22:51:00Z,bom,95864,St Kilda Harbour RMYS,-37.864,144.9639,25,31,180
@@ -5205,6 +5265,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T23:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,7,9,5
 2026-12-23T23:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,19,173
 2026-12-23T23:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,13,19,180
+2026-12-23T23:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,27,192
 2026-12-23T23:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,16,22,180
 2026-12-23T23:00:05Z,lw,lw_2007,Sandringham YC,-37.945,144.995,30,37,208
 2026-12-23T23:01:00Z,bom,94962,Maatsuyker Island Lighthouse,-43.6578,146.2711,20,23,315
@@ -5267,6 +5328,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T23:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,7,9,31
 2026-12-23T23:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,11,5
 2026-12-23T23:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,21,166
+2026-12-23T23:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,18,189
 2026-12-23T23:10:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,47,215
 2026-12-23T23:11:00Z,bom,94854,Avalon,-38.0288,144.4783,21,27,180
 2026-12-23T23:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,28.8,33.4,179
@@ -5328,6 +5390,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T23:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,8,9,2
 2026-12-23T23:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,7,9,0
 2026-12-23T23:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,20,160
+2026-12-23T23:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,22,180
 2026-12-23T23:20:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,27,35,214
 2026-12-23T23:21:00Z,bom,95956,Luncheon Hill (Forestry),-41.1492,145.1517,16,27,180
 2026-12-23T23:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,26.5,31.9,178
@@ -5463,6 +5526,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T23:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,10,1
 2026-12-23T23:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,22,155
 2026-12-23T23:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,15,25,202
+2026-12-23T23:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,25,159
 2026-12-23T23:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,16,21,180
 2026-12-23T23:30:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,37,43,213
 2026-12-23T23:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,28.7,34.1,183
@@ -5520,6 +5584,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T23:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,13,16,261
 2026-12-23T23:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,12,355
 2026-12-23T23:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,20,159
+2026-12-23T23:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,21,27,194
 2026-12-23T23:40:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,33,192
 2026-12-23T23:42:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,15,26,247.5
 2026-12-23T23:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,28,32.1,177
@@ -5580,6 +5645,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T23:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,8,9,356
 2026-12-23T23:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,10,1
 2026-12-23T23:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,21,164
+2026-12-23T23:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,20,27,202
 2026-12-23T23:50:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,34,180
 2026-12-23T23:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,27.8,32.4,169
 2026-12-23T23:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,23,28.5,164
@@ -5709,6 +5775,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T00:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,7,8,358
 2026-12-24T00:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,20,163
 2026-12-24T00:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,17,21,202
+2026-12-24T00:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,21,27,205
 2026-12-24T00:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,17,21,202
 2026-12-24T00:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,27,31,182
 2026-12-24T00:00:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,23.0,30,176
@@ -5769,6 +5836,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T00:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,8,10,345
 2026-12-24T00:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,9,5
 2026-12-24T00:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,14,20,165
+2026-12-24T00:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,24,165
 2026-12-24T00:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,40,195
 2026-12-24T00:12:00Z,bom,95956,Luncheon Hill (Forestry),-41.1492,145.1517,15,27,202.5
 2026-12-24T00:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,27.8,33.2,168
@@ -5830,6 +5898,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T00:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,10,11,342
 2026-12-24T00:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,11,0
 2026-12-24T00:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,19,147
+2026-12-24T00:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,24,186
 2026-12-24T00:20:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,27,32,186
 2026-12-24T00:21:00Z,bom,94865,Laverton,-37.8565,144.7565,19,29,202.5
 2026-12-24T00:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,28,35.3,174
@@ -5959,6 +6028,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T00:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,12,7
 2026-12-24T00:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,17,153
 2026-12-24T00:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,16,22,202
+2026-12-24T00:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,24,179
 2026-12-24T00:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,16,21,202
 2026-12-24T00:30:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,23,30,189
 2026-12-24T00:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,26.8,30.4,173
@@ -6017,6 +6087,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T00:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,11,12,324
 2026-12-24T00:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,14,340
 2026-12-24T00:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,12,16,167
+2026-12-24T00:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,13,18,168
 2026-12-24T00:40:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,30,184
 2026-12-24T00:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.9,28.9,171
 2026-12-24T00:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,24.1,29.4,178
@@ -6071,6 +6142,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T00:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,10,12,320
 2026-12-24T00:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,12,15,349
 2026-12-24T00:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,20,177
+2026-12-24T00:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,24,183
 2026-12-24T00:50:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,24,29,191
 2026-12-24T00:50:05Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,26.3,30,170
 2026-12-24T00:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,28.2,33.3,175
@@ -6203,6 +6275,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T01:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,11,349
 2026-12-24T01:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,21,179
 2026-12-24T01:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,16,23,202
+2026-12-24T01:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,24,204
 2026-12-24T01:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,15,19,225
 2026-12-24T01:00:05Z,lw,lw_2007,Sandringham YC,-37.945,144.995,30,35,195
 2026-12-24T01:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,27.1,32.2,175
@@ -6262,6 +6335,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T01:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,11,12,324
 2026-12-24T01:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,11,351
 2026-12-24T01:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,21,178
+2026-12-24T01:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,23,221
 2026-12-24T01:10:06Z,lw,lw_2007,Sandringham YC,-37.945,144.995,27,38,200
 2026-12-24T01:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,27.7,32.5,180
 2026-12-24T01:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,25.7,32.6,178
@@ -6319,6 +6393,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T01:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,12,13,324
 2026-12-24T01:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,13,334
 2026-12-24T01:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,18,21,180
+2026-12-24T01:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,20,42,198
 2026-12-24T01:20:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,29,36,201
 2026-12-24T01:21:00Z,bom,94846,Aireys Inlet,-38.4583,144.0883,15,25,202.5
 2026-12-24T01:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,31.6,37.6,175
@@ -6455,6 +6530,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T01:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,12,336
 2026-12-24T01:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,20,178
 2026-12-24T01:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,17,23,202
+2026-12-24T01:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,20,25,212
 2026-12-24T01:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,15,19,225
 2026-12-24T01:30:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,22,29,202
 2026-12-24T01:31:00Z,bom,94865,Laverton,-37.8565,144.7565,17,29,180
@@ -6516,6 +6592,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T01:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,13,14,318
 2026-12-24T01:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,12,339
 2026-12-24T01:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,19,181
+2026-12-24T01:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,23,168
 2026-12-24T01:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,30,176
 2026-12-24T01:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.5,31,177
 2026-12-24T01:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,23.4,29.1,164
@@ -6572,6 +6649,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T01:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,11,14,308
 2026-12-24T01:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,13,15,327
 2026-12-24T01:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,14,339
+2026-12-24T01:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,16,77
 2026-12-24T01:50:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,30,181
 2026-12-24T01:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,26.7,31.9,166
 2026-12-24T01:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,22.2,27.7,163
@@ -6704,6 +6782,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T02:00:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,14,17,303
 2026-12-24T02:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,7,12,333
 2026-12-24T02:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,18,25,202
+2026-12-24T02:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,11,16,19
 2026-12-24T02:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,14,16,225
 2026-12-24T02:00:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,22,27,192
 2026-12-24T02:01:00Z,bom,95956,Luncheon Hill (Forestry),-41.1492,145.1517,15,26,180
@@ -6762,6 +6841,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T02:10:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,5,10,233
 2026-12-24T02:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,15,15,323
 2026-12-24T02:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,13,15,339
+2026-12-24T02:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,7,12,34
 2026-12-24T02:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,19,27,181
 2026-12-24T02:12:00Z,bom,95986,Tasman Island,-43.2397,148.0025,20,27,225
 2026-12-24T02:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.9,30.6,166
@@ -6821,6 +6901,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T02:20:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,11,13,174
 2026-12-24T02:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,11,13,310
 2026-12-24T02:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,11,16,323
+2026-12-24T02:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,17,3
 2026-12-24T02:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,22,26,183
 2026-12-24T02:21:00Z,bom,94865,Laverton,-37.8565,144.7565,18,26,180
 2026-12-24T02:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.6,29.2,172
@@ -6953,6 +7034,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T02:30:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,13,15,327
 2026-12-24T02:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,11,14,322
 2026-12-24T02:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,21,28,225
+2026-12-24T02:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,21,10
 2026-12-24T02:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,14,17,248
 2026-12-24T02:30:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,20,26,177
 2026-12-24T02:31:04Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,19.7,26,174
@@ -7014,6 +7096,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T02:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,11,12,181
 2026-12-24T02:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,15,16,306
 2026-12-24T02:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,14,337
+2026-12-24T02:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,20,358
 2026-12-24T02:40:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,20,24,176
 2026-12-24T02:41:00Z,bom,95768,North Head,-33.8152,151.2986,20,30,180
 2026-12-24T02:42:00Z,bom,94780,Little Bay,-33.9829,151.2502,18,28,202.5
@@ -7076,6 +7159,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T02:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,11,13,195
 2026-12-24T02:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,14,17,308
 2026-12-24T02:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,6,12,345
+2026-12-24T02:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,22,355
 2026-12-24T02:50:05Z,lw,lw_2007,Sandringham YC,-37.945,144.995,22,30,190
 2026-12-24T02:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,25.4,30.1,178
 2026-12-24T02:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,23,28.5,179
@@ -7209,6 +7293,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T03:00:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,15,17,314
 2026-12-24T03:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,11,16,336
 2026-12-24T03:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,18,26,202
+2026-12-24T03:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,20,22,354
 2026-12-24T03:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,15,17,248
 2026-12-24T03:00:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,27,38,202
 2026-12-24T03:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.6,28.7,178
@@ -7269,6 +7354,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T03:10:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,12,13,199
 2026-12-24T03:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,14,17,312
 2026-12-24T03:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,10,14,327
+2026-12-24T03:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,20,352
 2026-12-24T03:10:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,26,32,199
 2026-12-24T03:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,25.8,29.9,172
 2026-12-24T03:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,22.5,28.1,181
@@ -7327,6 +7413,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T03:20:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,13,14,184
 2026-12-24T03:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,13,15,303
 2026-12-24T03:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,11,16,309
+2026-12-24T03:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,19,338
 2026-12-24T03:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,24,32,202
 2026-12-24T03:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.6,29,177
 2026-12-24T03:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,23.7,29,183
@@ -7457,6 +7544,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T03:30:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,13,18,295
 2026-12-24T03:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,12,15,323
 2026-12-24T03:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,16,21,225
+2026-12-24T03:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,14,16,341
 2026-12-24T03:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,13,16,248
 2026-12-24T03:30:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,32,38,220
 2026-12-24T03:31:00Z,bom,95752,Wattamolla,-34.1407,151.1185,22,31,180
@@ -7516,6 +7604,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T03:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,14,17,192
 2026-12-24T03:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,15,17,308
 2026-12-24T03:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,12,322
+2026-12-24T03:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,18,329
 2026-12-24T03:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,33,39,212
 2026-12-24T03:40:04Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,20.7,24,181
 2026-12-24T03:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.3,29.8,175
@@ -7575,6 +7664,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T03:50:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,19,20,156
 2026-12-24T03:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,12,13,184
 2026-12-24T03:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,14,16,321
+2026-12-24T03:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,20,326
 2026-12-24T03:50:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,31,39,194
 2026-12-24T03:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.7,30.5,179
 2026-12-24T03:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,22,28.1,175
@@ -7706,6 +7796,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T04:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,14,22,327
 2026-12-24T04:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,13,16,183
 2026-12-24T04:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,17,23,202
+2026-12-24T04:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,21,326
 2026-12-24T04:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,12,16,248
 2026-12-24T04:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,38,206
 2026-12-24T04:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.2,31.8,174
@@ -7762,6 +7853,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T04:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,17,19,298
 2026-12-24T04:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,11,18,329
 2026-12-24T04:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,13,18,178
+2026-12-24T04:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,20,326
 2026-12-24T04:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,32,201
 2026-12-24T04:11:00Z,bom,95756,Kurnell,-34.0039,151.2111,23,33,225
 2026-12-24T04:11:00Z,bom,95956,Luncheon Hill (Forestry),-41.1492,145.1517,15,23,180
@@ -7826,6 +7918,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T04:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,15,17,305
 2026-12-24T04:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,10,15,319
 2026-12-24T04:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,22,174
+2026-12-24T04:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,20,327
 2026-12-24T04:20:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,26,33,207
 2026-12-24T04:21:00Z,bom,95752,Wattamolla,-34.1407,151.1185,29,40,180
 2026-12-24T04:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,22.1,26.5,184
@@ -7954,6 +8047,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T04:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,13,18,315
 2026-12-24T04:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,20,174
 2026-12-24T04:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,17,27,225
+2026-12-24T04:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,20,325
 2026-12-24T04:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,11,15,248
 2026-12-24T04:30:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,33,214
 2026-12-24T04:30:04Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,16.4,20,180
@@ -8016,6 +8110,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T04:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,15,17,294
 2026-12-24T04:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,14,18,314
 2026-12-24T04:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,21,168
+2026-12-24T04:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,14,18,321
 2026-12-24T04:40:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,24,34,202
 2026-12-24T04:41:00Z,bom,95956,Luncheon Hill (Forestry),-41.1492,145.1517,15,25,180
 2026-12-24T04:42:00Z,bom,94953,Smithton Aerodrome,-40.8347,145.0847,18,24,202.5
@@ -8082,6 +8177,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T04:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,14,16,301
 2026-12-24T04:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,14,299
 2026-12-24T04:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,21,165
+2026-12-24T04:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,18,320
 2026-12-24T04:50:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,21,28,187
 2026-12-24T04:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,21.9,24.9,178
 2026-12-24T04:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,20.2,25.1,184
@@ -8216,6 +8312,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T05:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,10,15,337
 2026-12-24T05:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,14,18,163
 2026-12-24T05:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,16,23,202
+2026-12-24T05:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,18,319
 2026-12-24T05:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,10,15,248
 2026-12-24T05:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,29,34,216
 2026-12-24T05:02:00Z,bom,94767,Sydney Airport,-33.9465,151.1731,30,37,202.5
@@ -8279,6 +8376,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T05:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,15,17,310
 2026-12-24T05:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,13,18,328
 2026-12-24T05:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,19,175
+2026-12-24T05:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,18,318
 2026-12-24T05:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,29,34,224
 2026-12-24T05:11:00Z,bom,95756,Kurnell,-34.0039,151.2111,23,35,225
 2026-12-24T05:11:00Z,bom,95956,Luncheon Hill (Forestry),-41.1492,145.1517,17,25,202.5
@@ -8339,6 +8437,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T05:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,16,18,313
 2026-12-24T05:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,12,19,336
 2026-12-24T05:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,14,18,178
+2026-12-24T05:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,14,17,317
 2026-12-24T05:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,36,217
 2026-12-24T05:20:04Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,18.1,20,180
 2026-12-24T05:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,22.7,26.3,181
@@ -8478,6 +8577,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T05:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,15,325
 2026-12-24T05:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,19,174
 2026-12-24T05:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,19,24,202
+2026-12-24T05:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,13,16,319
 2026-12-24T05:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,10,13,270
 2026-12-24T05:30:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,27,31,215
 2026-12-24T05:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,23.5,27.7,178
@@ -8536,6 +8636,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T05:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,14,16,308
 2026-12-24T05:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,10,16,329
 2026-12-24T05:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,23,165
+2026-12-24T05:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,15,20,320
 2026-12-24T05:40:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,26,39,203
 2026-12-24T05:42:00Z,bom,94977,Hartz Mountain (Keoghs Pimple),-43.2006,146.7683,19,30,247.5
 2026-12-24T05:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,21.4,25.5,176
@@ -8595,6 +8696,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T05:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,14,15,300
 2026-12-24T05:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,13,16,318
 2026-12-24T05:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,18,170
+2026-12-24T05:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,14,314
 2026-12-24T05:50:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,27,35,200
 2026-12-24T05:51:00Z,bom,94865,Laverton,-37.8565,144.7565,16,26,180
 2026-12-24T05:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,22.2,27.5,185
@@ -8730,6 +8832,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T06:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,5,12,325
 2026-12-24T06:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,13,18,170
 2026-12-24T06:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,17,23,202
+2026-12-24T06:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,8,11,315
 2026-12-24T06:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,12,16,248
 2026-12-24T06:00:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,38,207
 2026-12-24T06:01:00Z,bom,94850,King Island Airport,-39.8804,143.8857,15,25,225
@@ -8793,6 +8896,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T06:10:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,23,24,217
 2026-12-24T06:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,13,14,301
 2026-12-24T06:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,14,17,176
+2026-12-24T06:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,8,12,333
 2026-12-24T06:10:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,31,38,205
 2026-12-24T06:11:00Z,bom,94850,King Island Airport,-39.8804,143.8857,18,23,202.5
 2026-12-24T06:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,22.4,28.3,186
@@ -8856,6 +8960,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T06:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,10,12,315
 2026-12-24T06:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,10,14,335
 2026-12-24T06:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,18,174
+2026-12-24T06:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,6,9,322
 2026-12-24T06:20:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,38,219
 2026-12-24T06:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,21.8,27.9,182
 2026-12-24T06:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,22.1,26,184
@@ -8989,6 +9094,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T06:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,12,331
 2026-12-24T06:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,19,176
 2026-12-24T06:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,15,19,202
+2026-12-24T06:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,4,6,340
 2026-12-24T06:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,12,15,270
 2026-12-24T06:30:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,30,44,206
 2026-12-24T06:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,23.8,27.8,182
@@ -9047,6 +9153,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T06:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,12,13,312
 2026-12-24T06:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,12,339
 2026-12-24T06:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,22,182
+2026-12-24T06:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,5,6,353
 2026-12-24T06:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,37,196
 2026-12-24T06:41:00Z,bom,94780,Little Bay,-33.9829,151.2502,20,29,225
 2026-12-24T06:41:00Z,bom,95752,Wattamolla,-34.1407,151.1185,35,46,180
@@ -9107,6 +9214,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T06:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,10,13,327
 2026-12-24T06:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,12,345
 2026-12-24T06:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,21,165
+2026-12-24T06:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,2,4,22
 2026-12-24T06:50:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,33,207
 2026-12-24T06:51:00Z,bom,95986,Tasman Island,-43.2397,148.0025,20,29,225
 2026-12-24T06:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,22.1,26.9,175
@@ -9240,6 +9348,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T07:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,7,10,324
 2026-12-24T07:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,18,23,162
 2026-12-24T07:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,17,22,202
+2026-12-24T07:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,3,5,126
 2026-12-24T07:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,11,14,248
 2026-12-24T07:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,24,34,206
 2026-12-24T07:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,19.4,23.4,176
@@ -9296,6 +9405,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T07:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,9,11,325
 2026-12-24T07:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,12,336
 2026-12-24T07:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,22,168
+2026-12-24T07:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,6,11,196
 2026-12-24T07:10:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,23,30,198
 2026-12-24T07:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,20,23.4,178
 2026-12-24T07:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,16.9,20.2,181
@@ -9355,6 +9465,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T07:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,8,9,333
 2026-12-24T07:20:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,11,351
 2026-12-24T07:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,23,162
+2026-12-24T07:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,5,7,99
 2026-12-24T07:20:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,24,28,211
 2026-12-24T07:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,20.6,24.8,176
 2026-12-24T07:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,14.1,19.8,178
@@ -9488,6 +9599,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T07:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,10,338
 2026-12-24T07:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,18,24,163
 2026-12-24T07:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,16,22,225
+2026-12-24T07:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,22,208
 2026-12-24T07:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,10,13,248
 2026-12-24T07:30:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,22,25,202
 2026-12-24T07:33:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,19,28,225
@@ -9548,6 +9660,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T07:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,7,8,352
 2026-12-24T07:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,9,16
 2026-12-24T07:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,19,24,162
+2026-12-24T07:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,16,21,189
 2026-12-24T07:40:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,21,28,210
 2026-12-24T07:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,23.1,28,173
 2026-12-24T07:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,21.7,25,185
@@ -9607,6 +9720,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T07:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,7,8,342
 2026-12-24T07:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,9,15
 2026-12-24T07:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,22,166
+2026-12-24T07:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,21,203
 2026-12-24T07:50:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,22,27,204
 2026-12-24T07:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.5,28.6,180
 2026-12-24T07:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,20.3,25.5,188
@@ -9737,6 +9851,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T08:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,6,10,5
 2026-12-24T08:00:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,18,22,163
 2026-12-24T08:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,19,24,202
+2026-12-24T08:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,23,199
 2026-12-24T08:00:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,8,10,225
 2026-12-24T08:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,35,216
 2026-12-24T08:02:00Z,bom,95954,Kennaook/Cape Grim,-40.6764,144.6922,22,29,202.5
@@ -9798,6 +9913,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T08:10:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,6,6,325
 2026-12-24T08:10:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,6,357
 2026-12-24T08:10:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,18,23,165
+2026-12-24T08:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,22,207
 2026-12-24T08:10:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,29,35,218
 2026-12-24T08:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,22.1,26.2,177
 2026-12-24T08:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,20.3,24.5,185
@@ -9856,6 +9972,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T08:20:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,10,12,204
 2026-12-24T08:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,5,6,342
 2026-12-24T08:20:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,21,169
+2026-12-24T08:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,20,24,203
 2026-12-24T08:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,23,31,197
 2026-12-24T08:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,23.8,27.9,177
 2026-12-24T08:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,20.5,27.6,175
@@ -9987,6 +10104,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T08:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,5,6,4
 2026-12-24T08:30:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,15,20,171
 2026-12-24T08:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,18,23,225
+2026-12-24T08:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,19,23,198
 2026-12-24T08:30:00Z,rems_wind,rw634,Flinders, Lady Barron,-40.21141,148.24207,9,11,225
 2026-12-24T08:30:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,33,205
 2026-12-24T08:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,19.2,23.3,188
@@ -10000,9 +10118,12 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T08:34:57Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,20,24,192
 2026-12-24T08:36:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,21.8,29.9,180
 2026-12-24T08:36:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,21.8,26.7,177
+2026-12-24T08:36:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,6.9,13.1,226
 2026-12-24T08:36:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,23.6,27.8,198
 2026-12-24T08:36:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,12,19.8,188
+2026-12-24T08:36:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,19.6,26,196
 2026-12-24T08:36:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,14,19.1,214
+2026-12-24T08:36:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,18.4,23.5,187
 2026-12-24T08:39:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,25.5,30.2,177
 2026-12-24T08:39:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,21.5,26.8,175
 2026-12-24T08:39:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,8,17,231
@@ -10039,8 +10160,15 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T08:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,4,298
 2026-12-24T08:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,4,328
 2026-12-24T08:40:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,16,21,172
+2026-12-24T08:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,20,24,204
 2026-12-24T08:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,32,203
+2026-12-24T08:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24.8,30.2,178
+2026-12-24T08:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,22.1,27.4,171
+2026-12-24T08:42:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,24.6,27.8,204
 2026-12-24T08:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,10.7,19.9,191
+2026-12-24T08:42:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,17.5,23.1,202
+2026-12-24T08:44:00Z,bom,94767,Sydney Airport,-33.9465,151.1731,24,34,202.5
+2026-12-24T08:45:00Z,bom,95766,Sydney Harbour (Wedding Cake West),-33.8405,151.2643,26,34,225
 2026-12-24T08:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,29,32,202
 2026-12-24T08:45:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,23,25,213
 2026-12-24T08:45:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,24,30.1,177
@@ -10051,6 +10179,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T08:45:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,20.4,30.9,195
 2026-12-24T08:45:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,19.1,26.2,205
 2026-12-24T08:45:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,18.6,25.1,179
+2026-12-24T08:46:00Z,bom,94769,Fort Denison,-33.8551,151.2254,15,23,225
+2026-12-24T08:48:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,14.2,24.2,184
 2026-12-24T08:50:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,19,22,196
 2026-12-24T08:50:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.34,,1
 2026-12-24T08:50:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.38,,341
@@ -10078,4 +10208,25 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-24T08:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,12,13,179
 2026-12-24T08:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,3,328
 2026-12-24T08:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,2,3,318
+2026-12-24T08:50:00Z,rems_wind,rw629,King Island, Grassy,-40.06523,144.06119,17,22,163
+2026-12-24T08:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,25,201
 2026-12-24T08:50:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,28,36,217
+2026-12-24T08:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,26.2,30,176
+2026-12-24T08:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,20.2,25.4,176
+2026-12-24T08:51:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,23.9,26.7,198
+2026-12-24T08:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,18,23.3,205
+2026-12-24T08:54:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,26.9,31.2,174
+2026-12-24T08:54:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,20.6,25.4,172
+2026-12-24T08:54:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,9.2,19.1,224
+2026-12-24T08:54:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,23.2,26.2,201
+2026-12-24T08:54:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.9,22.7,190
+2026-12-24T08:54:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,19.5,27.1,191
+2026-12-24T08:54:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,18.6,23.6,206
+2026-12-24T08:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,18.5,23.4,184
+2026-12-24T08:54:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,21,22,205
+2026-12-24T08:59:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,21,24,211
+2026-12-24T09:00:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.37,,5
+2026-12-24T09:00:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.52,,344
+2026-12-24T09:00:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.23,,359
+2026-12-24T09:00:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.60,,343
+2026-12-24T09:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,24,31,193
