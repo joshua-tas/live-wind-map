@@ -1,6 +1,1 @@
-attempt 1 2026-12-24T01:41:04Z dial kn=[22.1] wedge=[173] gust=[2] min=[17]
-attempt 1 rejected by sanity check (avg=22.1 min=17 max=2)
-attempt 2 2026-12-24T01:41:04Z dial kn=[22.1] wedge=[173] gust=[2] min=[17]
-attempt 2 rejected by sanity check (avg=22.1 min=17 max=2)
-attempt 3 2026-12-24T01:41:04Z dial kn=[22.1] wedge=[173] gust=[2] min=[17]
-attempt 3 rejected by sanity check (avg=22.1 min=17 max=2)
+attempt 1 2026-12-24T01:57:56Z dial kn=[20.8] wedge=[170] gust=[28] min=[17]
