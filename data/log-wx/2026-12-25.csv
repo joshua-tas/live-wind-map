@@ -212,7 +212,7 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2026-12-25T00:00:00Z,obs,95977,Grove,17,7.9,55,,,0,,
 2026-12-25T00:00:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),11.1,6,71,,,0,,
 2026-12-25T00:00:00Z,obs,95988,Maria Island,16.2,8.7,61,1026.4,,0,,
-2026-12-25T00:30:00Z,obs,94619,Hobart Airport,16.5,7.7,56,1026.3,0,0,,
+2026-12-25T00:30:00Z,obs,94619,Hobart Airport,16.5,7.7,56,1026.3,,0,,
 2026-12-25T00:30:00Z,obs,94951,Dunalley,16.1,11.1,72,1026.7,,0,,
 2026-12-25T00:30:00Z,obs,94964,Bushy Park,19.6,6.4,42,,,0,,
 2026-12-25T00:30:00Z,obs,94970,Hobart (Ellerslie Road),17.3,7.4,52,1026.5,,0,,
@@ -222,5 +222,12 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2026-12-25T00:30:00Z,obs,95977,Grove,17.8,9.2,57,,,0,,
 2026-12-25T00:30:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),12.8,7.3,69,,,0,,
 2026-12-25T00:30:00Z,obs,95988,Maria Island,16.2,8.9,62,1026.3,,0,,
+2026-12-25T01:00:00Z,obs,94619,Hobart Airport,17.1,7.2,55,1026.1,0,0,,
+2026-12-25T01:00:00Z,obs,94951,Dunalley,16.2,11.4,73,1026.5,,0,,
+2026-12-25T01:00:00Z,obs,94964,Bushy Park,20.4,3.6,33,,,0,,
+2026-12-25T01:00:00Z,obs,94970,Hobart (Ellerslie Road),17.7,7.4,51,1026.3,,0,,
+2026-12-25T01:00:00Z,obs,94988,Dennes Point (Bruny Island),16.7,7.6,55,1026.6,,0,,
+2026-12-25T01:00:00Z,obs,95977,Grove,19.3,10,55,,,0,,
+2026-12-25T01:00:00Z,obs,95988,Maria Island,16.8,9.5,62,1026.3,,0,,
 2026-12-25T05:57:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.09
 2026-12-25T12:58:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,1.09
