@@ -465,7 +465,7 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2026-12-25T12:30:00Z,obs,95988,Maria Island,15.6,10.8,73,1028,,0,,
 2026-12-25T12:58:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,1.09
 2026-12-25T13:00:00Z,obs,94619,Hobart Airport,15.4,11,75,1028.1,8,0,,
-2026-12-25T13:00:00Z,obs,94951,Dunalley,15.6,14.3,91,1028.2,,0,,
+2026-12-25T13:00:00Z,obs,94951,Dunalley,15.6,14.3,92,1028.2,,0,,
 2026-12-25T13:00:00Z,obs,94964,Bushy Park,14.2,11,81,,,0,,
 2026-12-25T13:00:00Z,obs,94970,Hobart (Ellerslie Road),14.9,9.9,72,1028.4,,0,,
 2026-12-25T13:00:00Z,obs,94988,Dennes Point (Bruny Island),14.8,10.4,75,1028.4,,0,,
