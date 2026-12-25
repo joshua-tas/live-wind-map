@@ -3109,7 +3109,13 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T19:00:00Z,rems_wind,rw634,Flinders (Lady Barron),-40.21141,148.24207,10,15,112
 2026-12-25T19:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,17,34,139
 2026-12-25T19:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,20.9,26.2,128
+2026-12-25T19:03:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,25.7,31.9,120
 2026-12-25T19:03:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.9,22.7,143
+2026-12-25T19:03:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,27.8,32.1,129
+2026-12-25T19:03:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,14.1,22,144
+2026-12-25T19:03:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,22.7,29.2,146
+2026-12-25T19:03:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,21.1,26.8,151
+2026-12-25T19:03:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,14.4,19.7,125
 2026-12-25T19:05:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.0,0.0,231
 2026-12-25T19:05:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,17,28,142
 2026-12-25T19:05:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,9,14,166
@@ -3170,3 +3176,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T19:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,15.4,20.1,127
 2026-12-25T19:14:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,12,12,164
 2026-12-25T19:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,15,21,131
+2026-12-25T19:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,21.7,29.1,121
+2026-12-25T19:15:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,23.5,28.3,127
+2026-12-25T19:15:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,14.6,19.4,139
+2026-12-25T19:15:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,27.8,32.8,131
+2026-12-25T19:15:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.1,21.7,140
+2026-12-25T19:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,21.2,26.5,140
+2026-12-25T19:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,19.4,23.6,143
+2026-12-25T19:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,15.7,19.9,129
+2026-12-25T19:19:56Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,14,15,168
+2026-12-25T19:20:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,7.1,7.8,69
+2026-12-25T19:20:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,14,22,140
