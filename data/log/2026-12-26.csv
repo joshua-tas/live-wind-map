@@ -5207,3 +5207,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T23:15:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.0,1.7,224
 2026-12-25T23:15:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,5.2,11.3,157
 2026-12-25T23:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,10,16,132
+2026-12-25T23:15:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,17.3,22.3,95
+2026-12-25T23:15:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,10.8,21.4,127
+2026-12-25T23:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,21.6,28.3,126
+2026-12-25T23:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,17,20.5,130
+2026-12-25T23:19:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,5,7,174
+2026-12-25T23:20:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,6.9,8.7,71
+2026-12-25T23:20:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,10,13,85
+2026-12-25T23:20:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,12,22,122
