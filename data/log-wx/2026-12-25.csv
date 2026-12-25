@@ -232,7 +232,7 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2026-12-25T01:00:00Z,obs,95977,Grove,19.3,10,55,,,0,,
 2026-12-25T01:00:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),12.6,6.2,65,,,0,,
 2026-12-25T01:00:00Z,obs,95988,Maria Island,16.8,9.5,62,1026.3,,0,,
-2026-12-25T01:30:00Z,obs,94619,Hobart Airport,17.4,8.5,56,1026.2,0,0,,
+2026-12-25T01:30:00Z,obs,94619,Hobart Airport,17.4,8.5,56,1026.2,,0,,
 2026-12-25T01:30:00Z,obs,94951,Dunalley,16.8,11.1,69,1026.5,,0,,
 2026-12-25T01:30:00Z,obs,94964,Bushy Park,21.8,8,41,,,0,,
 2026-12-25T01:30:00Z,obs,94970,Hobart (Ellerslie Road),18.3,8,51,1026.2,,0,,
