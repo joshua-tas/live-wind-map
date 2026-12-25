@@ -227,7 +227,10 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2026-12-25T01:00:00Z,obs,94964,Bushy Park,20.4,3.6,33,,,0,,
 2026-12-25T01:00:00Z,obs,94970,Hobart (Ellerslie Road),17.7,7.4,51,1026.3,,0,,
 2026-12-25T01:00:00Z,obs,94988,Dennes Point (Bruny Island),16.7,7.6,55,1026.6,,0,,
+2026-12-25T01:00:00Z,obs,95967,Cape Bruny,17.4,9.1,57,1026.7,,0,,
+2026-12-25T01:00:00Z,obs,95972,Campania,18.8,8.5,51,,,0,,
 2026-12-25T01:00:00Z,obs,95977,Grove,19.3,10,55,,,0,,
+2026-12-25T01:00:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),12.6,6.2,67,,,0,,
 2026-12-25T01:00:00Z,obs,95988,Maria Island,16.8,9.5,62,1026.3,,0,,
 2026-12-25T05:57:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.09
 2026-12-25T12:58:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,1.09
