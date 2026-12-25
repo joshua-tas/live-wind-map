@@ -3128,7 +3128,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T19:06:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,20.7,25.6,150
 2026-12-25T19:06:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,16.1,20.3,128
 2026-12-25T19:08:00Z,bom,95954,Kennaook/Cape Grim,-40.6764,144.6922,14,19,67.5
+2026-12-25T19:09:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,20.7,28.2,128
 2026-12-25T19:09:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,25.8,29.7,120
+2026-12-25T19:09:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.4,22.5,140
 2026-12-25T19:09:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,26.4,30.8,129
 2026-12-25T19:09:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,12.1,20.6,144
 2026-12-25T19:09:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,19.5,27,143
@@ -3224,5 +3226,17 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T19:20:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,17,20,45
 2026-12-25T19:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,24,102
 2026-12-25T19:20:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,14,22,140
+2026-12-25T19:24:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,18.7,24.7,118
+2026-12-25T19:24:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,22.4,27.3,123
+2026-12-25T19:24:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.7,21.4,143
+2026-12-25T19:24:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,27.3,33.2,131
+2026-12-25T19:24:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,10.3,19,134
+2026-12-25T19:24:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,17.2,25.9,135
+2026-12-25T19:24:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,20,24.5,138
+2026-12-25T19:24:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,16,23.5,128
 2026-12-25T19:24:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,8,11,180
+2026-12-25T19:25:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,0.0,2.6,206
 2026-12-25T19:25:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,11,21,137
+2026-12-25T19:29:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,11,13,160
+2026-12-25T19:30:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,10.7,12.2,55
+2026-12-25T19:30:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,16,24,140
