@@ -12026,6 +12026,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T12:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,16.5,21.6,131
 2026-12-25T12:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,18.6,22.4,134
 2026-12-25T12:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,12.3,16.4,129
+2026-12-25T12:54:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,20.1,28.2,116
+2026-12-25T12:54:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,18.2,25.4,131
 2026-12-25T12:54:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,8.3,16.3,128
 2026-12-25T12:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,17,28,139
 2026-12-25T12:55:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,11,19,157
