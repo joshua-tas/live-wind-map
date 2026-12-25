@@ -1623,7 +1623,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T16:03:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,16.1,20.5,112
 2026-12-25T16:05:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,17,25,138
 2026-12-25T16:05:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,9,12,169
+2026-12-25T16:06:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,19.8,27.1,120
 2026-12-25T16:06:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,26.2,32.2,121
+2026-12-25T16:06:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.6,22.6,134
 2026-12-25T16:06:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,15.7,22.3,111
 2026-12-25T16:06:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,14.2,23.1,142
 2026-12-25T16:06:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,22.8,30.4,140
@@ -1668,3 +1670,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T16:10:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,12,14,71
 2026-12-25T16:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,7,8,165
 2026-12-25T16:10:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,14,21,137
+2026-12-25T16:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,20.4,26.3,120
+2026-12-25T16:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,25.5,30.3,117
+2026-12-25T16:12:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,12.8,17,135
+2026-12-25T16:12:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,18.6,23.9,116
+2026-12-25T16:12:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,12.3,21.3,138
+2026-12-25T16:12:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,20.3,25.8,140
+2026-12-25T16:12:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,20.4,25.1,144
+2026-12-25T16:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,16.3,20,110
+2026-12-25T16:14:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,9,12,152
+2026-12-25T16:15:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,2.6,7.0,145
+2026-12-25T16:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,19,27,141
