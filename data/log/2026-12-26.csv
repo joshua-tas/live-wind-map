@@ -2130,6 +2130,12 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T17:06:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,16.9,23.8,147
 2026-12-25T17:06:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,19.7,25.3,147
 2026-12-25T17:06:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,15.6,20.6,116
+2026-12-25T17:09:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,23.4,30,120
+2026-12-25T17:09:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,19.7,26.4,104
+2026-12-25T17:09:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,9.3,16,148
+2026-12-25T17:09:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,16.7,24.3,146
+2026-12-25T17:09:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,19.6,25.3,145
+2026-12-25T17:09:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,14.9,19.1,116
 2026-12-25T17:10:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.0,1.7,34
 2026-12-25T17:10:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,7,12,171
 2026-12-25T17:10:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.13,,358
@@ -2161,3 +2167,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T17:10:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,12,14,62
 2026-12-25T17:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,13,16,74
 2026-12-25T17:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,15,23,143
+2026-12-25T17:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,18.7,24.5,119
+2026-12-25T17:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,22.9,28.6,121
+2026-12-25T17:12:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,14.4,25.6,143
+2026-12-25T17:12:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,18.4,25.4,109
+2026-12-25T17:12:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,10,16.5,153
+2026-12-25T17:12:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,14.9,22.3,146
+2026-12-25T17:12:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,18.7,25.4,145
+2026-12-25T17:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,15.2,20.2,115
+2026-12-25T17:14:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,9,12,146
+2026-12-25T17:15:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,0.0,3.5,201
+2026-12-25T17:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,16,24,140
