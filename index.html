@@ -549,13 +549,15 @@ async function loadCWOP(){
 }
 
 /* ---------- RGYC beacon: data/rgyc.json + data/rgyc_hist.json + live image ---------- */
+// the club's picture is asked for at most once every 15 minutes per visitor (the browser reuses its copy in between)
+function beaconStamp(){const n=Date.now();let t=n-n%9e5;try{t=+localStorage.getItem("lwm_beacon")||0;if(!(n-t>=0&&n-t<9e5)){t=n;localStorage.setItem("lwm_beacon",t)}}catch(e){}return t}
 async function loadBeacon(){
   const g=layers.beacon.group;g.clearLayers();
   const get=async f=>{try{const r=await fetch(f+"?"+Date.now());return r.ok?await r.json():null}catch(e){return null}};
   const [d,hist]=await Promise.all([get("data/rgyc.json"),get("data/rgyc_hist.json")]);
   const series=(hist||[]).map(x=>({t:new Date(x.t),kn:x.kn,gust:x.gust,dir:x.dir}));
-  const extra=`${link(CFG.beacon.page,"Club page")}<img class="live" src="${CFG.beacon.img}?${Date.now()}" alt="Live beacon display">`
-    +`<div class="note">Our GitHub Action tries to read this display about every 15 min, but the club’s website sometimes blocks it – when that happens you see the live image above and the last good reading is used until it goes stale. “Gust” is the club display’s 10-minute maximum.</div>`;
+  const extra=`${link(CFG.beacon.page,"Club page")}<img class="live" src="${CFG.beacon.img}?${beaconStamp()}" alt="Live beacon display">`
+    +`<div class="note">Our GitHub Action reads this display at most once every 15 min, but the club’s website sometimes blocks it – when that happens you see the live image above and the last good reading is used until it goes stale. “Gust” is the club display’s 10-minute maximum.</div>`;
   const ok=d&&d.ok&&d.kn!=null&&ageMin(d.time)<=STALE_MIN;
   const base={name:CFG.beacon.name,lat:CFG.beacon.lat,lon:CFG.beacon.lon,series,extra,res24:"Readings taken by our Action – gaps are normal.",res1:"Readings taken by our Action."};
   if(ok){

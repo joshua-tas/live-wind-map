@@ -88,8 +88,8 @@ jobs:
             bash scripts/fetch-livewind.sh || true
             python3 scripts/fetch-singlehill.py || true
             bash scripts/fetch-cwop.sh || true
-            # the club's server answers a CAPTCHA if polled too often: read the beacon image only every 3rd pass (~15 min)
-            if [ $(( (i - 1) % 3 )) -eq 0 ]; then bash scripts/fetch-rgyc.sh || true; fi
+            # the club's server is asked at most once every 15 minutes: fetch-rgyc.sh enforces that by the clock, across runs
+            bash scripts/fetch-rgyc.sh || true
             bash scripts/log-data.sh || true
             if [ "$LAST" -eq 1 ]; then python3 scripts/build-rose.py || true; fi
             git add data
