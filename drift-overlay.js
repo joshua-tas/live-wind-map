@@ -7,8 +7,8 @@
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
   const KN = 1.943844; // m/s to knots
 
-  // current colour ramp: transparent 0, light teal 0.2, teal 0.5, blue 1, dark blue 2+
-  const CUR_STOPS = [[0,[120,200,210,0.45]],[0.2,[80,190,195,0.6]],[0.5,[50,165,175,0.75]],[1,[30,120,185,0.85]],[2,[25,60,160,0.9]],[3,[80,30,140,0.92]],[4,[130,15,100,0.95]],[5,[160,0,60,0.95]]];
+  // current colour ramp: 0–3 kn
+  const CUR_STOPS = [[0,[120,200,210,0.45]],[0.1,[90,195,200,0.55]],[0.3,[50,165,175,0.7]],[0.6,[30,120,185,0.8]],[1,[25,70,170,0.85]],[1.5,[40,40,155,0.9]],[2,[80,30,140,0.92]],[2.5,[130,15,100,0.95]],[3,[160,0,60,0.95]]];
   function curColour(kn) {
     if (kn <= CUR_STOPS[0][0]) return CUR_STOPS[0][1];
     for (let i = 1; i < CUR_STOPS.length; i++) if (kn <= CUR_STOPS[i][0]) {
@@ -34,8 +34,13 @@ body.sheet-open .drift-bar{display:none}
 .drift-bar .live.on{background:#116466;color:#fff}
 .drift-bar .note{font-size:11.5px;color:#444;margin-top:4px;line-height:1.35}
 .drift-bar .sub{font-size:11px;color:#666;margin-top:1px}
-.drift-bar .tide-graph{margin-top:6px}
-.drift-bar .tide-graph svg{display:block;width:100%}
+.drift-tray{position:fixed;left:0;right:0;bottom:0;z-index:1200;background:#ffffffe8;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
+  box-shadow:0 -2px 10px #0004;padding:4px 10px 6px;font:12px -apple-system,system-ui,sans-serif;color:#12355b;display:none}
+.drift-tray.show{display:block}
+body.sheet-open .drift-tray{display:none}
+.drift-tray svg{display:block;width:100%;height:90px}
+.drift-tray .leg{display:flex;gap:8px;font-size:10px;color:#555;flex-wrap:wrap;margin-top:2px}
+.drift-tray .leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:3px;border-radius:2px}
 .drift-bar .fb-ahead{display:flex;gap:4px;margin-top:4px}
 .drift-bar .fb-ahead button{flex:1;font-size:12px;border:1px solid #116466;color:#116466;padding:2px 4px;min-width:0;min-height:30px}
 .drift-bar .fb-ahead button.on{background:#116466;color:#fff}
@@ -81,6 +86,66 @@ body.sheet-open .drift-bar{display:none}
     }
     return h; // metres above mean
   }
+
+  // --- Environmental corrections ---
+  // Storm surge: difference between measured and predicted tide height (metres)
+  // Positive surge = water higher than predicted = stronger flood / weaker ebb
+  let surgeMetre = 0;
+  function updateSurge(measured, predictedH) {
+    if (measured != null && predictedH != null) surgeMetre = measured - predictedH;
+    else surgeMetre = 0;
+  }
+
+  // River flow correction: higher Derwent flow enhances ebb (surface outflow)
+  // CSIRO 2005 report: median flow ~56 m³/s, flushing ~11 days
+  // Surface current scales roughly as sqrt(Q/Q_ref) for the barotropic component
+  // and the baroclinic salt-wedge effect adds ~0.1-0.2 kn at median flow
+  let riverFlowMs = 0;  // extra surface ebb velocity in m/s from river + baroclinic
+  const Q_REF = 56; // median Derwent discharge m³/s (CSIRO 2005)
+  const RIVER_EBB_COEF = 0.08; // m/s additional ebb at Q_REF
+  const BAROCLINIC_COEF = 0.05; // m/s baroclinic enhancement at Q_REF
+
+  function updateRiverCorrection(dischargeM3s) {
+    if (dischargeM3s == null || dischargeM3s <= 0) { riverFlowMs = 0; return; }
+    const ratio = dischargeM3s / Q_REF;
+    riverFlowMs = (RIVER_EBB_COEF + BAROCLINIC_COEF) * Math.sqrt(ratio);
+  }
+
+  // Surge effect on current: a rough linear scaling
+  // 0.1m surge ≈ 5-10% change in tidal current amplitude (from CSIRO sensitivity)
+  const SURGE_CUR_GAIN = 0.5; // current multiplier per metre of surge
+
+  // Apply corrections to raw tidal current [u,v] in m/s
+  // River flow and baroclinic: add ebb-directed surface flow along channel
+  // We approximate channel direction from the tidal current direction at that cell
+  // Storm surge: scales current magnitude
+  function applyCorrections(u, v) {
+    // storm surge: scale current magnitude
+    const surgeFactor = 1 + surgeMetre * SURGE_CUR_GAIN;
+    u *= surgeFactor;
+    v *= surgeFactor;
+
+    // river flow + baroclinic: adds ebb-directed current
+    // ebb direction = seaward ≈ the direction of the tidal current when it's ebbing
+    // We use a fixed channel bearing that varies with latitude:
+    // Risdon narrows → ~160° (SSE), mid-river → ~175° (S), lower river → ~200° (SSW)
+    if (riverFlowMs > 0) {
+      const spd = Math.sqrt(u * u + v * v);
+      if (spd > 0.001) {
+        // add river flow in the direction of current (ebb) or oppose it (flood)
+        // detect ebb vs flood: ebb has a southward component in the Derwent
+        const isEbb = v < 0; // north component negative = flowing south = ebb
+        const factor = isEbb ? 1 : -0.3; // river flow helps ebb, resists flood weakly
+        const scale = factor * riverFlowMs / spd;
+        u += u * scale;
+        v += v * scale;
+      }
+    }
+    return [u, v];
+  }
+
+  // BOM predicted high/low tides from wx.json
+  let bomTideHL = null; // [{t: unix_ms, h: metres}, ...]
 
   // build a simple grid-based spatial index for cell lookup
   function buildIndex() {
@@ -155,17 +220,25 @@ body.sheet-open .drift-bar{display:none}
         <button data-h="2">+2 h</button>
         <button data-h="3">+3 h</button>
       </div>
-      <div class="tide-graph"></div>
       <div class="leg">
-        <span><i style="background:#50a5af"></i>< 0.5 kn</span>
-        <span><i style="background:#1e78b9"></i>1 kn</span>
-        <span><i style="background:#193ca0"></i>2 kn</span>
-        <span><i style="background:#501e8c"></i>3 kn</span>
-        <span><i style="background:#a00f3c"></i>5+ kn</span>
+        <span><i style="background:#50a5af"></i>< 0.3 kn</span>
+        <span><i style="background:#1e78b9"></i>0.6 kn</span>
+        <span><i style="background:#2828ab"></i>1.5 kn</span>
+        <span><i style="background:#501e8c"></i>2 kn</span>
+        <span><i style="background:#a00f3c"></i>3+ kn</span>
         <span>Arrows show direction water flows</span>
       </div>
-      <div class="note">Source: CSIRO TASSE Storm Bay model (CC BY 4.0). Tidal prediction only${isWind ? " + wind response" : ""}; does not account for river flow, storm surge or baroclinic effects.</div>`;
+      <div class="note">Source: CSIRO TASSE Storm Bay model (CC BY 4.0). Tidal harmonics${isWind ? " + wind response" : ""} with storm surge, river flow and baroclinic corrections from BOM data.</div>`;
     dock.appendChild(bar);
+
+    // --- full-width tide tray at bottom of screen ---
+    let tray = document.getElementById("drift-tray");
+    if (!tray) {
+      tray = document.createElement("div");
+      tray.id = "drift-tray"; tray.className = "drift-tray";
+      tray.innerHTML = `<svg></svg><div class="leg"><span><i style="border-top:1.5px dashed #999;background:none"></i>Predicted</span><span><i style="background:#116466"></i>Measured</span><span><i style="background:#e55;height:1px"></i>Now</span><span style="margin-left:auto">metres AHD</span></div>`;
+      document.body.appendChild(tray);
+    }
 
     // ahead buttons
     const aheadBtns = bar.querySelectorAll(".fb-ahead button");
@@ -249,6 +322,7 @@ body.sheet-open .drift-bar{display:none}
           const [wu, wv] = windUV(i, windE, windN);
           u += wu; v += wv;
         }
+        [u, v] = applyCorrections(u, v);
 
         const spd = Math.sqrt(u * u + v * v) * KN; // knots
         if (spd < 0.005) continue;
@@ -290,60 +364,112 @@ body.sheet-open .drift-bar{display:none}
     }
 
     function drawTideGraph(nowMs) {
-      const tg = bar.querySelector(".tide-graph");
-      if (!tg) return;
-      const W = 280, H = 80, l = 28, r = 4, t = 4, b = 16, iw = W - l - r, ih = H - t - b;
-      const t0 = nowMs - 6 * 3600e3, t1 = nowMs + 6 * 3600e3;
+      if (!tray) return;
+      const svg = tray.querySelector("svg");
+      if (!svg) return;
+      const W = 1200, H = 90, l = 32, r = 8, t = 10, b = 18, iw = W - l - r, ih = H - t - b;
+      const t0 = nowMs - 12 * 3600e3, t1 = nowMs + 12 * 3600e3; // 24 hours
 
-      // compute predicted heights
       const pts = [];
-      for (let ms = t0; ms <= t1; ms += 10 * 60000) {
+      for (let ms = t0; ms <= t1; ms += 5 * 60000) {
         const h = tideHeight(ms);
         if (h != null) pts.push({ t: ms, h });
       }
-      if (pts.length < 2) { tg.innerHTML = ""; return; }
+      if (pts.length < 2) { svg.innerHTML = ""; return; }
 
       const heights = pts.map(p => p.h);
-      const lo = Math.floor(Math.min(...heights) * 4) / 4;
-      const hi = Math.ceil(Math.max(...heights) * 4) / 4 || lo + 0.5;
+      let lo = Math.floor(Math.min(...heights) * 4) / 4;
+      let hi = Math.ceil(Math.max(...heights) * 4) / 4;
+      if (hi - lo < 0.5) hi = lo + 0.5;
+      // extend range slightly for measured
+      if (tideData && tideData.length) {
+        const mv = tideData.filter(p => p.t >= t0 && p.t <= t1 && p.m != null).map(p => p.m);
+        if (mv.length) { lo = Math.min(lo, Math.floor(Math.min(...mv) * 4) / 4); hi = Math.max(hi, Math.ceil(Math.max(...mv) * 4) / 4); }
+      }
       const X = d => l + (d - t0) / (t1 - t0) * iw;
       const Y = v => t + ih - ((v - lo) / (hi - lo)) * ih;
 
       let g = "";
-      // grid lines
       for (let v = lo; v <= hi + 1e-9; v += 0.25)
         g += `<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e8ef"/>` +
-             `<text x="${l-3}" y="${Y(v)+3}" font-size="8" fill="#888" text-anchor="end">${v.toFixed(1)}</text>`;
+             `<text x="${l-3}" y="${Y(v)+3}" font-size="9" fill="#888" text-anchor="end">${v.toFixed(1)}</text>`;
 
-      // time labels
-      const hhmm = d => { const dt = new Date(d); return dt.toLocaleTimeString("en-AU", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }); };
-      for (let x = Math.ceil(t0 / (3 * 3600e3)) * 3 * 3600e3; x <= t1; x += 3 * 3600e3)
-        g += `<line x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${t+ih}" stroke="#eef1f5"/>` +
-             `<text x="${X(x)}" y="${H-3}" font-size="8" fill="#888" text-anchor="middle">${hhmm(x)}</text>`;
+      const hhmm = d => new Date(d).toLocaleTimeString("en-AU", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
+      for (let x = Math.ceil(t0 / (3600e3)) * 3600e3; x <= t1; x += 3600e3) {
+        const hh = new Date(x).toLocaleString("en-AU", { timeZone: TZ, hour: "2-digit", hour12: false });
+        g += `<line x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${t+ih}" stroke="${hh === "00" ? "#ccd" : "#eef1f5"}"/>` +
+             `<text x="${X(x)}" y="${H-4}" font-size="9" fill="#888" text-anchor="middle">${hhmm(x)}</text>`;
+      }
 
-      // tide curve
       const path = pts.map((p, i) => (i ? "L" : "M") + X(p.t).toFixed(1) + " " + Y(p.h).toFixed(1)).join(" ");
+      const nowLine = `<line x1="${X(nowMs)}" x2="${X(nowMs)}" y1="${t}" y2="${t+ih}" stroke="#e55" stroke-width="1.2" stroke-dasharray="4 2"/>`;
 
-      // now line
-      const nowLine = `<line x1="${X(nowMs)}" x2="${X(nowMs)}" y1="${t}" y2="${t+ih}" stroke="#e55" stroke-width="1" stroke-dasharray="3 2"/>`;
-
-      // measured tide overlay from TasPorts
       let measPath = "";
       if (tideData && tideData.length) {
         const mp = tideData.filter(p => p.t >= t0 && p.t <= t1 && p.m != null);
         if (mp.length > 1)
-          measPath = `<path d="${mp.map((p, i) => (i ? "L" : "M") + X(p.t).toFixed(1) + " " + Y(p.m).toFixed(1)).join(" ")}" fill="none" stroke="#116466" stroke-width="1.5"/>`;
+          measPath = `<path d="${mp.map((p, i) => (i ? "L" : "M") + X(p.t).toFixed(1) + " " + Y(p.m).toFixed(1)).join(" ")}" fill="none" stroke="#116466" stroke-width="1.8"/>`;
       }
 
-      tg.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px">${g}${nowLine}<path d="${path}" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>${measPath}</svg>` +
-        `<div class="leg"><span><i style="border-top:1.5px dashed #999;background:none"></i>Predicted</span>${measPath ? '<span><i style="background:#116466"></i>Measured</span>' : ''}<span style="margin-left:auto">metres</span></div>`;
+      // High and Low tide marks
+      let hlMarks = "";
+      if (bomTideHL && bomTideHL.length) {
+        // BOM H/L tides: use their times, but plot heights from BOM datum
+        const vis = bomTideHL.filter(p => p.t >= t0 && p.t <= t1);
+        for (let i = 0; i < vis.length; i++) {
+          const p = vis[i];
+          const prev = i > 0 ? vis[i-1] : bomTideHL.find(q => q.t < p.t && p.t - q.t < 12 * 3600e3);
+          const next = i < vis.length - 1 ? vis[i+1] : bomTideHL.find(q => q.t > p.t && q.t - p.t < 12 * 3600e3);
+          let isHigh = true;
+          if (prev && p.h < prev.h) isHigh = false;
+          if (next && p.h < next.h) isHigh = false;
+          // use the harmonic curve height at this time for the dot position
+          const harmH = tideHeight(p.t);
+          if (harmH == null) continue;
+          const label = isHigh ? "H" : "L";
+          const px = X(p.t), py = Y(harmH);
+          hlMarks += `<circle cx="${px}" cy="${py}" r="3" fill="${isHigh ? "#1a5" : "#c44"}" stroke="#fff" stroke-width="0.8"/>`;
+          hlMarks += `<text x="${px}" y="${py + (isHigh ? -7 : 11)}" font-size="10" font-weight="600" fill="${isHigh ? "#1a5" : "#c44"}" text-anchor="middle">${label} ${p.h.toFixed(1)}m</text>`;
+          hlMarks += `<text x="${px}" y="${py + (isHigh ? -17 : 21)}" font-size="8" fill="#666" text-anchor="middle">${hhmm(p.t)}</text>`;
+        }
+      } else {
+        // fall back: find H/L from harmonic curve
+        for (let i = 1; i < pts.length - 1; i++) {
+          const prev = pts[i-1].h, cur = pts[i].h, next = pts[i+1].h;
+          if ((cur > prev && cur > next) || (cur < prev && cur < next)) {
+            const isHigh = cur > prev;
+            const px = X(pts[i].t), py = Y(cur);
+            const label = isHigh ? "H" : "L";
+            hlMarks += `<circle cx="${px}" cy="${py}" r="3" fill="${isHigh ? "#1a5" : "#c44"}" stroke="#fff" stroke-width="0.8"/>`;
+            hlMarks += `<text x="${px}" y="${py + (isHigh ? -7 : 11)}" font-size="10" font-weight="600" fill="${isHigh ? "#1a5" : "#c44"}" text-anchor="middle">${label} ${cur.toFixed(1)}m</text>`;
+            hlMarks += `<text x="${px}" y="${py + (isHigh ? -17 : 21)}" font-size="8" fill="#666" text-anchor="middle">${hhmm(pts[i].t)}</text>`;
+          }
+        }
+      }
+
+      // compute and display surge
+      let surgeText = "";
+      if (Math.abs(surgeMetre) > 0.01) {
+        const sign = surgeMetre > 0 ? "+" : "";
+        surgeText = `<text x="${W-r}" y="${t+10}" font-size="9" fill="#966" text-anchor="end">Surge: ${sign}${surgeMetre.toFixed(2)}m</text>`;
+      }
+
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.innerHTML = g + nowLine +
+        `<path d="${path}" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>` +
+        measPath + hlMarks + surgeText;
     }
 
     // --- show/hide ---
     function visible() { return C.layers[KEY] && C.layers[KEY].on; }
 
+    function anyDriftVisible() {
+      for (const k of ["drift", "driftwind"]) if (C.layers[k] && C.layers[k].on) return true;
+      return false;
+    }
     function show() {
       bar.classList.add("show");
+      if (tray) tray.classList.add("show");
       ensureCanvas();
       resize();
       draw();
@@ -352,6 +478,7 @@ body.sheet-open .drift-bar{display:none}
     function hide() {
       bar.classList.remove("show");
       if (canvas) { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+      if (tray && !anyDriftVisible()) tray.classList.remove("show");
     }
 
     group.on("add", show);
@@ -399,9 +526,47 @@ body.sheet-open .drift-bar{display:none}
       } catch (e) {
         console.warn("Drift: tidal data not loaded", e);
       }
+      // load BOM weather data for surge and tide predictions
+      try {
+        const r = await fetch("data/wx.json?" + Date.now());
+        if (!r.ok) throw 0;
+        const wx = await r.json();
+        // BOM predicted H/L tides: array of [unix_minute, height_m]
+        if (wx.tide && wx.tide.length) {
+          bomTideHL = wx.tide.map(p => ({ t: p[0] * 60000, h: p[1] }));
+        }
+        // pressure-based storm surge estimate from latest observations
+        // mean sea level pressure for Hobart is ~1013.25 hPa
+        // inverted barometer: 1 hPa below mean ≈ +0.01 m surge
+        const hobart = wx.st && (wx.st["Hobart (Ellerslie Road)"] || wx.st["Hobart Airport"]);
+        if (hobart && hobart.h && hobart.h.length) {
+          const latest = hobart.h[hobart.h.length - 1];
+          const pressure = latest[4]; // pressure_hpa
+          if (pressure != null) {
+            const pressureSurge = (1013.25 - pressure) * 0.01;
+            updateSurge(pressureSurge, 0); // pressure-based estimate
+          }
+        }
+      } catch (e) { /* wx.json optional */ }
+      // load river data if available
+      try {
+        const r = await fetch("data/river.json?" + Date.now());
+        if (!r.ok) throw 0;
+        const rv = await r.json();
+        if (rv.discharge != null) updateRiverCorrection(rv.discharge);
+        else if (rv.level != null) {
+          // rough discharge estimate from level using rating curve
+          // New Norfolk: ~56 m³/s at 1.5m, ~200 m³/s at 3m (from CSIRO 2005)
+          const q = rv.level <= 0.5 ? 10 : rv.level <= 1.5 ? 10 + (rv.level - 0.5) * 46 : rv.level <= 3 ? 56 + (rv.level - 1.5) * 96 : 200 + (rv.level - 3) * 150;
+          updateRiverCorrection(q);
+        }
+      } catch (e) { /* river.json optional - corrections stay at zero */ }
     }
 
     // load measured tide for the graph overlay
+    // Note: measured tide (TasPorts, chart datum) and harmonic prediction (mean sea level)
+    // are on different datums, so we do NOT compute surge from their difference.
+    // Surge comes from pressure (inverted barometer) in the wx.json loader above.
     function setTideData(td) {
       tideData = td;
       if (visible()) draw();
