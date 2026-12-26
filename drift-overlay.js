@@ -65,8 +65,8 @@ body.sheet-open .drift-bar{display:none}
   // wind-driven current at cell j given wind anomaly (east, north) in m/s
   function windUV(j, we, wn) {
     const o = j * 4;
-    const u = (data.wr[o] * we + data.wr[o+1] * wn) / data.scale;
-    const v = (data.wr[o+2] * we + data.wr[o+3] * wn) / data.scale;
+    const u = (data.wr[o] * we + data.wr[o+1] * wn) / 1e5;
+    const v = (data.wr[o+2] * we + data.wr[o+3] * wn) / 1e5;
     return [u, v];
   }
 
@@ -259,7 +259,7 @@ body.sheet-open .drift-bar{display:none}
 
         ctx.save();
         ctx.translate(pt.x, pt.y);
-        ctx.rotate(-dir); // canvas Y is down
+        ctx.rotate(dir);
 
         ctx.strokeStyle = `rgba(${rgba[0]},${rgba[1]},${rgba[2]},${rgba[3]})`;
         ctx.fillStyle = ctx.strokeStyle;
