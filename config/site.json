@@ -723,5 +723,9 @@
    {"id": "561070", "name": "Belmont water level", "lat": -33.04025, "lon": 151.6537, "url": "https://www.bom.gov.au/cgi-bin/wrap_fwo.pl?IDN60143.html", "area": "lake-macquarie", "row": "Lake Macquarie at Belmont"},
    {"id": "561090", "name": "Swansea Channel water level", "lat": -33.08679, "lon": 151.64087, "url": "https://www.bom.gov.au/cgi-bin/wrap_fwo.pl?IDN60143.html", "area": "lake-macquarie", "row": "Lake Macquarie at Swansea Channel"}
   ]
+ },
+ "flowCfdNowcast": {
+  "area": "derwent",
+  "cfd": "data/cfd-derwent-100m.json"
  }
 }
