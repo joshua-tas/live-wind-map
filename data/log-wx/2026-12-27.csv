@@ -160,5 +160,9 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2026-12-26T21:30:00Z,obs,95977,Grove,16.9,14,83,,,0,,
 2026-12-26T21:30:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),11.6,11.6,100,,,0.6,,
 2026-12-26T21:30:00Z,obs,95988,Maria Island,17.3,16.8,97,1015.3,,0.4,,
+2026-12-26T22:00:00Z,obs,94961,Dover,17,14.6,86,,6,0.1,,
+2026-12-26T22:00:00Z,obs,94964,Bushy Park,18,13.7,76,,,0,,
+2026-12-26T22:00:00Z,obs,94970,Hobart (Ellerslie Road),18.4,13.7,74,1016,,0,,
+2026-12-26T22:00:00Z,obs,95988,Maria Island,17.4,16.9,97,1015.3,,0.4,,
 2026-12-27T00:05:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,1.56
 2026-12-27T07:45:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.17
