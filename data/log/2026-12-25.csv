@@ -11995,6 +11995,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-25T12:48:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,12.7,17.7,129
 2026-12-25T12:49:49Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,12,15,159
 2026-12-25T12:50:00Z,bom,95765,Sydney Olympic Park,-33.8338,151.0718,4,6,112.5
+2026-12-25T12:50:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,11.8,29.5,221
 2026-12-25T12:50:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,3.8,6.1,124
 2026-12-25T12:50:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.24,,19
 2026-12-25T12:50:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.25,,28
