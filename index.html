@@ -132,6 +132,7 @@ body.hist-open #legend{display:none}
 <script src="flow-model-local.js"></script>
 <script src="flow-model-remarkable.js"></script>
 <script src="flow-overlay.js"></script>
+<script src="drift-overlay.js"></script>
 <script type="module">
 /* ---------- config: everything location-specific lives in config/site.json ---------- */
 // every request gets a 20 s limit, so one slow or stalled source can never leave the page on "Updating…"
@@ -322,6 +323,7 @@ if(CFG.cwop&&CFG.cwop.stations.length)addLayer("cwop","CWOP citizen stations","M
 if(CFG.beacon)addLayer("beacon","RGYC No. 10 Beacon","Measured · club display, read by our Action");
 if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
 if(HAS_TIDE)addLayer("tide","Tide gauges (TasPorts)","Measured · live");
+const DRIFT_KEYS=["drift","driftwind"];
 const HOBS={};   // every measured wind station drawn on the map (for the scroll-back history)
 const FLOWOBS={};   // latest measured wind readings, used by the (beta) wind-flow overlay
 let lastUpdated="";
@@ -383,13 +385,16 @@ if(CFG.flowPpb&&window.FlowOverlay&&window.FlowModelOpus)window.FLOWPPB=FlowOver
   about:"Estimated from the live station readings around Port Phillip Bay and a 240 m height grid: wind loses speed after crossing land and city and picks up again over open water, with small effects from hills. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.5 kn and 17°. It reads low at the Heads (Point Lonsdale, about 3.5 kn) and high in the city and Frankston. Bass Strait outside the Heads, hilltops, gusts and sudden wind changes are the least certain."});
 if(CFG.flowPps&&window.FlowOverlay&&window.FlowModel)window.FLOWPPS=FlowOverlay({...flowCommon,key:"flowpps",cfg:CFG.flowPps,Model:FlowModel.Model,name:"Sonnet 5.5: Landfall",place:"Port Phillip",note:"Port Phillip Bay · modelled from live stations and land upwind · off by default",
   about:"Estimated from the live station readings and the shape of the land around Port Phillip and Corio Bay. Wind that has crossed land is slowed, more the further it has come over land. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.6 kn and 18°. Effects in the lee of hills have not been measured here. Light winds, sea breezes and gusts are the weakest."});
+if(window.DriftOverlay){const driftCommon={map,TZ,dock:$("#dock"),addLayer,layers,FLOWOBS:()=>Object.values(FLOWOBS).map(o=>[o.name,o.lat,o.lon,o.kn,o.dir,o.stale])};
+window.DRIFT=DriftOverlay({...driftCommon,key:"drift",note:"Derwent · CSIRO TASSE tidal harmonics · 6 h back and ahead · BETA · off by default"});
+window.DRIFTWIND=DriftOverlay({...driftCommon,key:"driftwind",windMode:true,note:"Derwent · tidal + wind-driven current from live stations · BETA · off by default"});}
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const LIVE_KEYS=["tpw","bom","pv","lw","cwop","beacon"];   // shown as the single "Live wind stations" tick
 {const v=LIVE_KEYS.some(k=>saved[k]!==false);LIVE_KEYS.forEach(k=>saved[k]=v)}
 const panel=$("#panel");
 {const on=FLOW_GROUPS.filter(g=>g.some(k=>saved[k])),last=on[on.length-1];   // a model starts in all its areas together; never two models at once
   FLOW_GROUPS.forEach(g=>g.forEach(k=>saved[k]=g===last))}
-for(const k in layers){const on=saved[k]===undefined?!FLOW_KEYS.includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
+for(const k in layers){const on=saved[k]===undefined?!FLOW_KEYS.includes(k)&&!DRIFT_KEYS.includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
   panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
 for(const g of FLOW_GROUPS){const ks=g.filter(k=>layers[k]);if(ks.length<2)continue;   // one row per model: the first member's row stands for all of them
   const first=panel.querySelector(`input[data-k="${ks[0]}"]`).closest("label");
@@ -415,6 +420,7 @@ flowBars();
 panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").href="data/log/"+e.target.value+".csv";return}const k=e.target.dataset.k;if(!k)return;
   const setOn=(x,v)=>{if(!layers[x])return;layers[x].on=v;panel.querySelector(`input[data-k="${x}"]`).checked=v;v?layers[x].group.addTo(map):map.removeLayer(layers[x].group)};
   if(LIVE_KEYS.includes(k)){LIVE_KEYS.forEach(x=>setOn(x,e.target.checked));localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast();return}
+  if(DRIFT_KEYS.includes(k)){if(e.target.checked)for(const o of DRIFT_KEYS)if(o!==k)setOn(o,false);setOn(k,e.target.checked);localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast();return}
   const grp=FLOW_GROUPS.find(g=>g.includes(k));
   if(grp){if(e.target.checked)for(const o of FLOW_KEYS)if(!grp.includes(o))setOn(o,false);grp.forEach(x=>setOn(x,e.target.checked));flowBars()}
   else{layers[k].on=e.target.checked;
@@ -523,10 +529,10 @@ async function loadTide(){
   if(!layers.tide)return;const g=layers.tide.group;
   try{
     const res=await Promise.all(RC.filter(c=>c.TP_TIDE).map(c=>rems(c.REMS,c.TP_TIDE.view,86400000,"00:10:00").then(ms=>({c,ms}),()=>null)));
-    g.clearLayers();let n=0,last;
+    g.clearLayers();let n=0,last,tideP=[];
     for(const x of res){if(!x)continue;const {R,RPAGE,TK,TP_TIDE}=x.c,e=TP_TIDE.eq;
       const p=pick(x.ms,TK.map(k=>e+"."+k)).map(x=>({t:x.t,m:x.v[0],p:x.v[1],r:x.v[2]})).filter(x=>x.m!=null);
-      if(!p.length)continue;n++;
+      if(!p.length)continue;n++;if(!tideP.length)tideP=p;
       const l=p[p.length-1],prev=p[Math.max(0,p.length-7)],trend=l.m>prev.m+.005?"▲ rising":l.m<prev.m-.005?"▼ falling":"steady";last=l.t;
       const ms24=p.map(x=>x.m),mn=Math.min(...ms24),mx=Math.max(...ms24);
       const html=`<div class="now"><div class="big" style="color:#116466">${l.m.toFixed(2)} m</div><div class="txt">${trend}${l.p!=null?` · predicted ${l.p.toFixed(2)} m`:""}${l.r!=null?` · residual ${l.r>=0?"+":""}${l.r.toFixed(2)} m`:""} · ${ago(l.t)}</div></div>`
@@ -534,7 +540,8 @@ async function loadTide(){
         +`<p class="note">Residual = measured minus predicted (weather and pressure effects). Heights are relative to the port’s datum.</p>`;
       L.marker([TP_TIDE.lat,TP_TIDE.lon],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="tide">${l.m.toFixed(2)} m<small>${trend}</small></div>`})})
         .on("click",ev=>{L.DomEvent.stopPropagation(ev);openSheet({name:TP_TIDE.name,kind:"Measured · "+(R.label||"port authority")+" tide gauge",html,series:[],extra:link(RPAGE,(R.label||"Port authority")+" live page")});lift([TP_TIDE.lat,TP_TIDE.lon])}).addTo(g);}
-    setInfo("tide",n?`Measured · ${n} gauge${n===1?"":"s"} · ${ago(last)}`:"No gauges returned");return true;
+    setInfo("tide",n?`Measured · ${n} gauge${n===1?"":"s"} · ${ago(last)}`:"No gauges returned");
+    if(window.DRIFT&&tideP.length)window.DRIFT.setTideData(tideP);if(window.DRIFTWIND&&tideP.length)window.DRIFTWIND.setTideData(tideP);return true;
   }catch(e){setInfo("tide","Not available right now ("+e.message+")");return false}
 }
 /* ---------- CWOP citizen weather stations via data/cwop.json (APRS-IS, written by the Action) ---------- */
