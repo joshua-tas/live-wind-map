@@ -33,7 +33,7 @@ def stations():
     return out
 
 NAMES = stations()
-PKT = re.compile(r"^([A-Z0-9-]+)>[^:]*:[@/](\d{2})(\d{2})(\d{2})z(\d{4}\.\d{2})([NS])[/\\](\d{5}\.\d{2})([EW])_(\d{3}|\.{3})/(\d{3}|\.{3})(?:g(\d{3}|\.{3}))?")
+PKT = re.compile(r"^([A-Za-z0-9-]+)>[^:]*:[@/](\d{2})(\d{2})(\d{2})z(\d{4}\.\d{2})([NS])[/\\](\d{5}\.\d{2})([EW])_(\d{3}|\.{3})/(\d{3}|\.{3})(?:g(\d{3}|\.{3}))?")
 
 def parse(line, now):
     m = PKT.match(line)
@@ -88,7 +88,7 @@ def main():
         print("cwop: no stations configured"); return
     state = load_state()
     end = time.time() + secs
-    filt = "b/" + "/".join(NAMES)
+    filt = "b/" + "/".join(x for n in NAMES for x in (n, n.lower()))   # the server matches case, and some stations send lower case
     print("cwop: listening for", ", ".join(NAMES), "for", secs, "s", flush=True)
     tries = 0
     while time.time() < end:

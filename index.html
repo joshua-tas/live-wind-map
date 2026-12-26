@@ -64,7 +64,7 @@ body.sheet-open .legend{display:none}
 .leg i.g{border-top:2px dashed #e0201b}
 .wm.cur .k{color:#000;font-weight:700}
 .wm.cur svg{filter:none}
-.tide{font:800 13px -apple-system,system-ui,sans-serif;background:#fff;border:2px solid #116466;border-radius:9px;padding:2px 5px;color:#12355b;white-space:nowrap;margin:-14px 0 0 -26px;box-shadow:0 1px 4px #0006;text-align:center;line-height:14px}
+.tide{font:800 13px -apple-system,system-ui,sans-serif;background:#fff;border:2px solid #116466;border-radius:9px;padding:2px 5px;color:#12355b;white-space:nowrap;margin:-14px 0 0 -26px;box-shadow:0 1px 4px #0006;text-align:center;line-height:14px;width:max-content}
 .tide small{display:block;font-weight:600;font-size:10px;color:#116466}
 .legend .ramp.c{width:170px}
 
@@ -151,7 +151,7 @@ const rctx=R=>({R,REMS:R.api,RPAGE:R.page,
   TP_CUR:(R.cur||[]).map(x=>[x.view,x.eq,x.name,x.lat,x.lon]),
   TP_TIDE:R.tide?{view:R.tide.view,eq:R.tide.eq,name:R.tide.name,lat:R.tide.lat,lon:R.tide.lon}:null});
 const RC=RS.map(rctx);
-const HAS_WIND=RC.some(c=>c.TP_WIND.length),HAS_CUR=RC.some(c=>c.TP_CUR.length),HAS_TIDE=RC.some(c=>c.TP_TIDE);
+const HAS_WIND=RC.some(c=>c.TP_WIND.length),HAS_CUR=RC.some(c=>c.TP_CUR.length),LEVELS=(CFG.levels&&CFG.levels.stations)||[],HAS_TIDE=RC.some(c=>c.TP_TIDE)||LEVELS.length>0;
 const CUR_SCALE=18.67; // colours: 1.5 kn current = 28 kn wind on the ramp
 document.title=CFG.name;
 if(HAS_CUR)document.getElementById("curTxt").style.display="";
@@ -232,7 +232,7 @@ function tideChart(p){
   for(let x=Math.ceil((t0+off)/(6*3600e3))*6*3600e3-off;x<=t1;x+=6*3600e3)g+=`<line x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${t+ih}" stroke="#eef1f5"/><text x="${X(x)}" y="${H-5}" font-size="9" fill="#777" text-anchor="middle">${hhmm(new Date(x))}</text>`;
   const path=k=>p.filter(x=>x[k]!=null).map((x,j)=>(j?"L":"M")+X(+x.t).toFixed(1)+" "+Y(x[k]).toFixed(1)).join(" ");
   return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}<path d="${path("p")}" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="4 3"/><path d="${path("m")}" fill="none" stroke="#116466" stroke-width="2"/></svg>`
-   +`<div class="leg"><span><i style="border-color:#116466"></i>Measured</span><span><i style="border-top:2px dashed #999"></i>Predicted</span><span>metres</span></div>`}
+   +`<div class="leg"><span><i style="border-color:#116466"></i>Measured</span>${p.some(x=>x.p!=null)?`<span><i style="border-top:2px dashed #999"></i>Predicted</span>`:""}<span>metres</span></div>`}
 
 /* ---------- detail sheet ---------- */
 const sheet=$("#sheet");
@@ -318,11 +318,11 @@ const addLayer=(k,label,note)=>{layers[k]={label,note,group:L.layerGroup()}};
 if(HAS_WIND)addLayer("tpw","Port-authority wind (TasPorts)","Measured · live, ~1 min");
 if(CFG.bom&&CFG.bom.stations.length)addLayer("bom","BOM stations","Measured · updated via GitHub Action");
 if(CFG.pv&&CFG.pv.stations.length)addLayer("pv","Ports Victoria","Measured · via GitHub Action");
-if(CFG.lw&&CFG.lw.stations.length)addLayer("lw","Yacht clubs (via live-wind.com.au)","Measured · Sandringham YC, Black Rock YC · via GitHub Action");
+if(CFG.lw&&CFG.lw.stations.length)addLayer("lw","Club and paragliding stations","Measured · via GitHub Action");
 if(CFG.cwop&&CFG.cwop.stations.length)addLayer("cwop","CWOP citizen stations","Measured · citizen weather, ~15 min");
 if(CFG.beacon)addLayer("beacon","RGYC No. 10 Beacon","Measured · club display, read by our Action");
 if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
-if(HAS_TIDE)addLayer("tide","Tide gauges (TasPorts)","Measured · live");
+if(HAS_TIDE)addLayer("tide","Tide gauges","Measured · live");
 const DRIFT_KEYS=["drift","driftwind"];
 const HOBS={};   // every measured wind station drawn on the map (for the scroll-back history)
 const FLOWOBS={};   // latest measured wind readings, used by the (beta) wind-flow overlay
@@ -538,7 +538,9 @@ async function loadTide(){
   if(!layers.tide)return;const g=layers.tide.group;
   try{
     const res=await Promise.all(RC.filter(c=>c.TP_TIDE).map(c=>rems(c.REMS,c.TP_TIDE.view,86400000,"00:10:00").then(ms=>({c,ms}),()=>null)));
+    const lg=L.layerGroup(),lv=await levelGauges(lg);
     g.clearLayers();let n=0,last,tideP=[];
+    lg.eachLayer(m=>m.addTo(g));
     for(const x of res){if(!x)continue;const {R,RPAGE,TK,TP_TIDE}=x.c,e=TP_TIDE.eq;
       const p=pick(x.ms,TK.map(k=>e+"."+k)).map(x=>({t:x.t,m:x.v[0],p:x.v[1],r:x.v[2]})).filter(x=>x.m!=null);
       if(!p.length)continue;n++;if(!tideP.length)tideP=p;
@@ -549,9 +551,27 @@ async function loadTide(){
         +`<p class="note">Residual = measured minus predicted (weather and pressure effects). Heights are relative to the port’s datum.</p>`;
       L.marker([TP_TIDE.lat,TP_TIDE.lon],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="tide">${l.m.toFixed(2)} m<small>${trend}</small></div>`})})
         .on("click",ev=>{L.DomEvent.stopPropagation(ev);openSheet({name:TP_TIDE.name,kind:"Measured · "+(R.label||"port authority")+" tide gauge",html,series:[],extra:link(RPAGE,(R.label||"Port authority")+" live page")});lift([TP_TIDE.lat,TP_TIDE.lon])}).addTo(g);}
-    setInfo("tide",n?`Measured · ${n} gauge${n===1?"":"s"} · ${ago(last)}`:"No gauges returned");
+    const total=n+lv.n,newest=!last||(lv.last&&lv.last>last)?lv.last:last;
+    setInfo("tide",total?`Measured · ${total} gauge${total===1?"":"s"} · ${ago(newest)}`:"No gauges returned");
     if(window.DRIFT&&tideP.length)window.DRIFT.setTideData(tideP);if(window.DRIFTWIND&&tideP.length)window.DRIFTWIND.setTideData(tideP);return true;
   }catch(e){setInfo("tide","Not available right now ("+e.message+")");return false}
+}
+async function levelGauges(g){   // BOM water level gauges via data/level.json: measured height only
+  if(!LEVELS.length)return{n:0};
+  try{
+    const r=await fetch("data/level.json?"+Date.now());if(!r.ok)throw new Error(r.status);const d=await r.json();
+    let n=0,last;
+    for(const s of d.stations||[]){const p=(s.h||[]).map(a=>({t:new Date(a[0]),m:a[1],p:null}));if(!p.length)continue;n++;
+      const l=p[p.length-1],prev=p[Math.max(0,p.length-7)],trend=l.m>prev.m+.015?"▲ rising":l.m<prev.m-.015?"▼ falling":"steady";if(!last||l.t>last)last=l.t;
+      const h=p.map(x=>x.m),mn=Math.min(...h),mx=Math.max(...h),old=ageMin(l.t)>STALE_MIN*2;
+      const html=`<div class="now"><div class="big" style="color:#116466">${l.m.toFixed(2)} m</div><div class="txt">${trend} · ${ago(l.t)}</div></div>`
+        +`<div class="stats"><div><b>${mx.toFixed(2)} m</b><span>24 h high</span></div><div><b>${mn.toFixed(2)} m</b><span>24 h low</span></div><div><b>${(mx-mn).toFixed(2)} m</b><span>Range</span></div></div>`+tideChart(p)
+        +`<p class="note">Water level in metres above the Australian Height Datum. Measured only: there is no predicted tide for this gauge. The Bureau updates it about every hour or less, and history builds up from when it was added.${old?" <b>⚠ data is old</b>":""}</p>`;
+      const meta=LEVELS.find(x=>x.id===s.id)||{};
+      L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="tide">${l.m.toFixed(2)} m<small>${trend}</small></div>`})})
+        .on("click",ev=>{L.DomEvent.stopPropagation(ev);openSheet({name:s.name,kind:"Measured · water level gauge (NSW, published by BOM)",html,series:[],extra:meta.url?link(meta.url,"BOM – river heights bulletin"):""});lift([s.lat,s.lon])}).addTo(g);}
+    return{n,last};
+  }catch(e){return{n:0}}
 }
 /* ---------- CWOP citizen weather stations via data/cwop.json (APRS-IS, written by the Action) ---------- */
 async function loadCWOP(){
@@ -617,7 +637,7 @@ async function loadLW(){
       addLoc("lw",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,
         kind:sh?"Measured · paragliding wind station (FreeFlight Wx)":"Measured · yacht club wind station (via live-wind.com.au)",
         res24:sh?"10-minute averages of the station's readings; gust = highest in the 10 minutes.":"Club readings via Live Wind, about 10-minute points.",res1:sh?"10-minute averages.":"Club readings via Live Wind.",
-        extra:(m.url?link(m.url,sh?"FreeFlight Wx – Single Hill":"Live Wind – this station"):"")+`<div class="note">${sh?"Data: FreeFlight Wx. The position shown is the hill, not the exact mast. Do not rely on it for safety.":"The station position is the one Live Wind publishes. The data comes from Live Wind's own public feed, which is not an official API and may change."}</div>`},stale);}
+        extra:(m.url?link(m.url,sh?`FreeFlight Wx – ${s.name}`:"Live Wind – this station"):"")+`<div class="note">${sh?`Data: FreeFlight Wx. ${m.approx?"The position shown is the hill, not the exact mast. ":""}Do not rely on it for safety.`:"The station position is the one Live Wind publishes. The data comes from Live Wind's own public feed, which is not an official API and may change."}</div>`},stale);}
     setInfo("lw",n?`Measured · ${n} station${n===1?"":"s"} · ${ago(d.updated)}`:"No stations returned");return true;
   }catch(e){setInfo("lw","Not available right now");return false}
 }

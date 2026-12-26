@@ -87,6 +87,7 @@ jobs:
             bash scripts/fetch-pv.sh || true
             bash scripts/fetch-livewind.sh || true
             python3 scripts/fetch-singlehill.py || true
+            python3 scripts/fetch-level.py || true
             bash scripts/fetch-cwop.sh || true
             # the club's server is asked at most once every 15 minutes: fetch-rgyc.sh enforces that by the clock, across runs
             bash scripts/fetch-rgyc.sh || true

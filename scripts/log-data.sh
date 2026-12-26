@@ -2,7 +2,7 @@
 # Appends every reading we have to one CSV per local day: data/log/YYYY-MM-DD.csv   (local day = config tz)
 #   time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 # sources: bom | rems_wind | rems_cur (kn=speed, dir=flows TOWARDS) | rems_cur1-3 (depth bands) |
-#          rems_tide (kn column = measured metres, gust_kn column = predicted metres) | pv | lw
+#          rems_tide (kn column = measured metres, gust_kn column = predicted metres) | bom_tide (kn = measured metres) | pv | lw
 # Rows are de-duplicated on (time_utc, source, id), so re-running is safe and gaps backfill. Also writes data/log/index.json.
 set -u
 cd "$(dirname "$0")/.."
@@ -25,6 +25,7 @@ if [ -s data/rems.json ]; then
           ([$p[0],"rems_cur3",$s.id,$s.name,$s.lat,$s.lon,$p[7],null,$p[8]])] | '"$TO_ROWS" data/rems.json >> /tmp/rows.txt
   jq -r '[(.tide // [])[] | . as $s | $s.h[] | [.[0],"rems_tide",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],null]] | '"$TO_ROWS" data/rems.json >> /tmp/rows.txt
 fi
+[ -s data/level.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"bom_tide",$s.id,$s.name,$s.lat,$s.lon,.[1],null,null]] | '"$TO_ROWS" data/level.json >> /tmp/rows.txt
 HEADER="time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg"
 for day in $(cut -d'|' -f1 /tmp/rows.txt | sort -u); do
   f="data/log/$day.csv"
