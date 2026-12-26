@@ -522,6 +522,15 @@ async function loadTPC(){
         res24:"Port-authority 10-minute points.",res1:"Port-authority 1-minute points.",
         extra:`<h4 style="margin:0 0 4px">By depth (now)</h4><table style="font-size:13px;border-collapse:collapse"><tbody>${bands}</tbody></table><div style="margin-top:8px">${link(RPAGE,(R.label||"Port authority")+" live page")}</div>`
         },ageMin(l.t)>STALE_TP);});
+    // feed live current readings to drift overlays for calibration
+    const curObs = [];
+    items.forEach(({c,t:[v,e,name,lat,lon]},i)=>{if(!all[i])return;const {CK}=c;
+      const keys=[e+"."+CK[0],e+"."+CK[1]],mk=ms=>pick(ms,keys).map(x=>({t:x.t,kn:x.v[0],dir:x.v[1]==null?null:(x.v[1]+180)%360})).filter(x=>x.kn!=null);
+      const s1=mk(all[i][1].length?all[i][1]:all[i][0]),latest=s1[s1.length-1];
+      if(latest&&latest.kn!=null&&latest.dir!=null)curObs.push({lat,lon,kn:latest.kn,dir:latest.dir});
+    });
+    if(window.DRIFT)window.DRIFT.setCurrentObs(curObs);
+    if(window.DRIFTWIND)window.DRIFTWIND.setCurrentObs(curObs);
     setInfo("tpc",n?`Measured · ${n} meters · ${ago(last)}`:"No meters returned");return true;
   }catch(e){setInfo("tpc","Not available right now ("+e.message+")");return false}
 }
