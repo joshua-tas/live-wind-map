@@ -6013,4 +6013,22 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-26T00:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,12,23
 2026-12-26T00:50:06Z,lw,lw_2007,Sandringham YC,-37.945,144.995,18,31,139
 2026-12-26T00:51:10Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,12,17,151
+2026-12-26T00:54:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,21.4,26.6,113
+2026-12-26T00:54:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,19.9,24.5,100
+2026-12-26T00:54:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,14,19,132
+2026-12-26T00:54:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,23.8,27.4,125
+2026-12-26T00:54:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.3,23.5,131
+2026-12-26T00:54:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,24.1,30.1,131
+2026-12-26T00:54:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,21.3,26.5,133
+2026-12-26T00:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,20.8,25,129
 2026-12-26T00:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,16,27,89
+2026-12-26T00:58:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,1.7,4.3,128
+2026-12-26T01:00:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,16.4,18.2,80
+2026-12-26T01:00:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.15,,146
+2026-12-26T01:00:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.16,,206
+2026-12-26T01:00:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.15,,169
+2026-12-26T01:00:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.12,,98
+2026-12-26T01:00:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,10,11,92
+2026-12-26T01:00:00Z,rems_wind,rw605,Burnie (TasPorts),-41.05531,145.91196,8,12,75
+2026-12-26T01:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,10,14,123
+2026-12-26T01:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,15,25,102
