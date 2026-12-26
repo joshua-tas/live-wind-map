@@ -185,14 +185,16 @@ body.sheet-open .drift-bar{display:none}
       if (canvas) return;
       canvas = document.createElement("canvas");
       canvas.className = "drift-cv";
-      canvas.style.zIndex = "399";
-      map.getContainer().appendChild(canvas);
+      map.getPane("overlayPane").appendChild(canvas);
       ctx = canvas.getContext("2d");
     }
 
     function resize() {
       if (!canvas) return;
       const s = map.getSize();
+      const topLeft = map.containerPointToLayerPoint([0, 0]);
+      canvas.style.left = topLeft.x + "px";
+      canvas.style.top = topLeft.y + "px";
       canvas.width = s.x * devicePixelRatio;
       canvas.height = s.y * devicePixelRatio;
       canvas.style.width = s.x + "px";
@@ -205,6 +207,7 @@ body.sheet-open .drift-bar{display:none}
       if (!data || !canvas || !visible()) return;
       resize();
       const s = map.getSize();
+      const topLeft = map.containerPointToLayerPoint([0, 0]);
       ctx.clearRect(0, 0, s.x, s.y);
 
       const ms = Date.now() + aheadH * 3600000;
@@ -250,7 +253,7 @@ body.sheet-open .drift-bar{display:none}
         const spd = Math.sqrt(u * u + v * v) * KN; // knots
         if (spd < 0.005) continue;
 
-        const pt = map.latLngToContainerPoint([lat, lon]);
+        const pt = map.latLngToLayerPoint([lat, lon]).subtract(topLeft);
         const dir = Math.atan2(u, v); // direction water flows TO (east, north frame)
         const rgba = curColour(spd);
 
