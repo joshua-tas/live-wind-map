@@ -453,6 +453,7 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2026-12-24T12:00:00Z,obs,95977,Grove,10.7,7.2,79,,,0,,
 2026-12-24T12:00:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),5.6,-0.2,66,,,0,,
 2026-12-24T12:00:00Z,obs,95988,Maria Island,13.3,8.6,73,1022.3,,0.2,,
+2026-12-24T12:00:00Z,sst,ramssa,Storm Bay (BOM RAMSSA),,,,,,,16.32,
 2026-12-24T12:30:00Z,obs,94619,Hobart Airport,10.6,7.7,82,1022.7,,0,,
 2026-12-24T12:30:00Z,obs,94951,Dunalley,13.4,12.5,94,1022.8,,0,,
 2026-12-24T12:30:00Z,obs,94964,Bushy Park,12.9,7.1,68,,,0,,
