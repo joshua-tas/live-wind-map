@@ -10363,5 +10363,13 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-26T09:40:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,21,25,52
 2026-12-26T09:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,7,8,108
 2026-12-26T09:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,13,16,162
+2026-12-26T09:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,18.1,21.9,134
+2026-12-26T09:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,14.7,16.7,139
+2026-12-26T09:42:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,7.3,10.4,172
+2026-12-26T09:42:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,20.9,25.1,117
+2026-12-26T09:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,6.9,11.6,145
+2026-12-26T09:42:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,12.7,15.5,148
+2026-12-26T09:42:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,11.1,14.3,157
+2026-12-26T09:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,17.7,23.2,126
 2026-12-26T09:45:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,2.6,6.1,143
 2026-12-26T09:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,13,17,153
