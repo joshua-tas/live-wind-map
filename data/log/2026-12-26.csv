@@ -8666,6 +8666,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-26T06:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,16.3,20.6,124
 2026-12-26T06:15:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,2.6,6.1,143
 2026-12-26T06:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,12,15,164
+2026-12-26T06:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,15.5,18.3,138
+2026-12-26T06:15:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,8.9,12.2,158
 2026-12-26T06:15:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,16.4,19.5,127
 2026-12-26T06:18:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,15.4,18.1,137
 2026-12-26T06:18:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,15.8,18,134
@@ -8705,3 +8707,17 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-26T06:20:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,27,33,46
 2026-12-26T06:20:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,12,14,30
 2026-12-26T06:20:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,12,17,161
+2026-12-26T06:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,15.3,18.1,136
+2026-12-26T06:21:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,7.8,11.8,145
+2026-12-26T06:21:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11.5,14.8,148
+2026-12-26T06:21:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,13.2,15.5,167
+2026-12-26T06:21:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,14.9,17.7,127
+2026-12-26T06:24:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,15.7,18,143
+2026-12-26T06:24:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,15.5,18.4,135
+2026-12-26T06:24:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,10.2,14.3,149
+2026-12-26T06:24:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,17.7,21.3,131
+2026-12-26T06:24:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,8.6,13.3,145
+2026-12-26T06:24:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11,14.8,151
+2026-12-26T06:24:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,13.1,15.7,169
+2026-12-26T06:24:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,14.8,19,128
+2026-12-26T06:25:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,15,20,152
