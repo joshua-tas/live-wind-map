@@ -61,6 +61,7 @@ An optional overlay (Layers, "Wind flow · Sonnet 5.5: Landfall (beta)", off by 
 Layers, "Wind flow · Opus 5.6: Valley (beta)". Same map, colours, history slider and tap popup (`flow-overlay.js` draws both), different model and terrain.
 - `flow-model-opus.js`: air is treated as a layer under a lid that is low in light wind and high in strong wind. Conserving mass in that layer steers wind around hills when it is light and over them when it is strong, turns it along the Derwent valley, and speeds it up over ridges and through gaps. Cliff edges and crests (ground curvature along the wind) add speed; steep upwind ground removes it, and the popup says where to expect gusts and eddies. Stations are blended by optimal interpolation.
 - `data/terrain-derwent-fine.json`: 90 m heights, Bridgewater to Iron Pot and Kunanyi to the airport (226 KB, 95 KB gzipped), built once by `scripts/build-terrain-fine.py` from AWS Terrain Tiles (zoom 12).
+- `data/terrain-derwent-45.json`: the same box at 45 m (724 x 940 cells, 0.9 MB, 0.3 MB gzipped, AWS Terrain Tiles zoom 13), used by the page since 26 Dec 2026 for Valley, Local Knowledge and Remarkable. Built with the `build-terrain-fine.py` tool of the `wind-map-creations` skill (SOUTH NORTH WEST EAST = -43.08989 -42.71 147.14 147.539648, cell 45, its 200,000-cell limit raised). The model reads edges and solves steering over the same distances at either cell size, and gives identical output to before on the 90 m grids. Against 90 m, over the water it differs by about 0.1 kn RMS and the hidden-station error is unchanged (3.24 kn RMSE, last 3 of 7 days): sharper, not more accurate. The remarks on 90 m below refer to the tests made then.
 - Test (`scripts/validate-flow.js`, 16 to 23 Dec 2026, each station hidden in turn, 8 stations inside the corridor, Kunanyi excluded):
 
 | | RMSE kn | MAE kn | bias kn | direction MAE | RMSE, last 3 days only |
@@ -134,6 +135,8 @@ Layers, "Wind flow · Port Phillip · Opus 5.6: Valley (beta)", off by default. 
 
 - Settings were chosen on the first 4 days, from several near-equal sets; those sets scored 3.56 to 3.85 on the last 3 days, so 3.6 to 3.8 is the fairer expectation. Without the land-crossing term it scores 3.79. Hills make no measurable difference.
 - Limits: reads low at the Heads (Point Lonsdale by 3.6 kn, South Channel Island by 2.8 kn) and high in the city (Olympic Park by 3.6 kn) and at Ballam Park (3.1 kn). No station tests hilltops or Bass Strait outside the Heads. One week is a small sample.
+
+**Flow drawing** (`flow-overlay.js`): lines use exact screen positions (Leaflet's `latLngToLayerPoint` rounds to whole pixels), are drawn at up to twice the screen resolution with tapered trails, and the colours fade from one map to the next.
 
 ## History bar (scroll back 3 days)
 The **History** button (top right) opens a bar at the bottom of the page: slider, ◀ ▶ to step between each recorded time point (5-minute steps with at least 3 stations reporting), a play button and a Live button. The station arrows are redrawn from `data/recent.json` for the chosen time. Current meters and the tide gauge are hidden while looking at the past (they are not in the history). The wind-flow overlays use the same bar (it opens by itself while an overlay is on) so both always show the same time.

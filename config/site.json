@@ -586,7 +586,7 @@
   ]
  },
  "flow": {"area": "derwent", "terrain": "data/terrain-hobart.json"},
- "flowOpus": {"area": "derwent", "terrain": "data/terrain-derwent-fine.json"},
+ "flowOpus": {"area": "derwent", "terrain": "data/terrain-derwent-45.json"},
  "flowOwn": {
   "area": "derwent",
   "terrain": "data/terrain-derwent-own.json",
@@ -610,7 +610,7 @@
  },
  "flowLocal": {
   "area": "derwent",
-  "terrain": "data/terrain-derwent-fine.json",
+  "terrain": "data/terrain-derwent-45.json",
   "options": {
    "rules": [
     {
@@ -660,7 +660,7 @@
  },
  "flowRemarkable": {
   "area": "derwent",
-  "terrain": "data/terrain-derwent-fine.json",
+  "terrain": "data/terrain-derwent-45.json",
   "options": {"mode": "cfd", "cfd": "data/cfd-derwent-remarkable.json", "cfdWeight": 0.3}
  }
 }

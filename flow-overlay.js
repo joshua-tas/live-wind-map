@@ -36,6 +36,8 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
 `;
 
   const D2R = Math.PI / 180;
+  const BIN = 16, TRAIL = 26;                                   // spread bins across the view; trail length in 1/30 s
+  const TAIL = [[1.7, 0.85], [1.45, 0.6], [1.15, 0.38], [0.85, 0.18]];   // [width, opacity] from head to tail
   // wind colour scale shared with the station arrows (supplied by index.html)
   let STOPS = [[0, [150, 30, 200]], [50, [125, 125, 125]]], LEG = "";
   const rampRGB = (kn) => {
@@ -134,7 +136,7 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
         if (!m.getPane("flow")) { const p = m.createPane("flow"); p.style.zIndex = 250; p.style.pointerEvents = "none"; }
         const pane = m.getPane("flow");
         this._cv = L.DomUtil.create("canvas", "flow-cv", pane); this._pc = L.DomUtil.create("canvas", "flow-cv", pane);
-        this._img = document.createElement("canvas");
+        this._img = null; this._imF = null; this._mixT = 0;
         this._parts = []; this._run = true;
         m.on("move zoom viewreset resize", this._reset, this);
         m.on("click", this._probe, this);
@@ -153,76 +155,111 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
       },
       _reset() {
         const m = this._m; if (!m) return;
-        const s = m.getSize(), o = m.containerPointToLayerPoint([0, 0]);
-        for (const c of [this._cv, this._pc]) { c.width = s.x; c.height = s.y; L.DomUtil.setPosition(c, o); }
-        this._o = o;
+        const s = m.getSize(), o = m.containerPointToLayerPoint([0, 0]), d = Math.min(2, window.devicePixelRatio || 1);
+        for (const c of [this._cv, this._pc]) {        // drawn at the screen's own resolution, laid out in map pixels
+          c.width = Math.round(s.x * d); c.height = Math.round(s.y * d); c.style.width = s.x + "px"; c.style.height = s.y + "px";
+          L.DomUtil.setPosition(c, o); c.getContext("2d").setTransform(d, 0, 0, d, 0, 0);
+        }
+        this._o = o; this._parts = [];
         this._paint();
       },
-      _xy(lat, lon) { const p = this._m.latLngToLayerPoint([lat, lon]); return [p.x - this._o.x, p.y - this._o.y]; },
+      // exact screen positions: Leaflet's latLngToLayerPoint rounds to whole pixels, which made the flow lines jerk and stall
+      _exact(lat, lon) { const p = this._m.project([lat, lon]), z = this._m.getPixelOrigin(); return L.point(p.x - z.x, p.y - z.y); },
+      _ll(x, y) { const z = this._m.getPixelOrigin(); return this._m.unproject(L.point(x + this._o.x + z.x, y + this._o.y + z.y)); },
+      _xy(lat, lon) { const p = this._exact(lat, lon); return [p.x - this._o.x, p.y - this._o.y]; },
       _paint() {
         const m = this._m; if (!m || !this._cv) return;
-        const ctx = this._cv.getContext("2d"); ctx.clearRect(0, 0, this._cv.width, this._cv.height);
-        this._pc.getContext("2d").clearRect(0, 0, this._pc.width, this._pc.height);
-        if (!F || !model) { return; }
+        if (!F || !model) { this._cv.getContext("2d").clearRect(0, 0, this._cv.width, this._cv.height); this._pc.getContext("2d").clearRect(0, 0, this._pc.width, this._pc.height); this._imF = null; return; }
         // colour image (one pixel per model cell, soft edge)
-        const mx = F.mx, my = F.my, im = this._img;
+        const mx = F.mx, my = F.my;
         if (this._imF !== F) {          // recolour only when the field changes, not on every pan
-        this._imF = F; im.width = mx; im.height = my;
-        const ic = im.getContext("2d"), id = ic.createImageData(mx, my), E = Math.max(5, Math.round(1200 / (model.dlat * 111320)));
-        for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++) {
-          const k = j * mx + i, v = F.spd[k], c = rampRGB(v), e = Math.min(1, Math.min(i, mx - 1 - i, j, my - 1 - j) / E);
-          const a = 0.55 * e * (v < 0.5 ? v / 0.5 : 1);
-          id.data[k * 4] = c[0]; id.data[k * 4 + 1] = c[1]; id.data[k * 4 + 2] = c[2]; id.data[k * 4 + 3] = Math.round(a * 255);
+          const had = !!this._imF, im = document.createElement("canvas");
+          this._old = had ? this._img : null; this._img = im; this._imF = F; im.width = mx; im.height = my;
+          const ic = im.getContext("2d"), id = ic.createImageData(mx, my), E = Math.max(5, Math.round(1200 / (model.dlat * 111320)));
+          for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++) {
+            const k = j * mx + i, v = F.spd[k], c = rampRGB(v), e = Math.min(1, Math.min(i, mx - 1 - i, j, my - 1 - j) / E);
+            const a = 0.55 * e * (v < 0.5 ? v / 0.5 : 1);
+            id.data[k * 4] = c[0]; id.data[k * 4 + 1] = c[1]; id.data[k * 4 + 2] = c[2]; id.data[k * 4 + 3] = Math.round(a * 255);
+          }
+          ic.putImageData(id, 0, 0);
+          this._mixT = had && !reduce && !document.hidden ? performance.now() : 0;
         }
-        ic.putImageData(id, 0, 0);
-        }
-        const a = this._xy(model.T.n, model.T.w), b = this._xy(model.T.n - my * model.dlat, model.T.w + mx * model.dlon);
-        ctx.imageSmoothingEnabled = true; ctx.drawImage(im, a[0], a[1], b[0] - a[0], b[1] - a[1]);
-        this._seed();
+        this._colour();
+        if (this._parts.length === 0) this._seed();   // a new map keeps the lines moving; they restart only when the view changes
         if (reduce) this._static(); else this._loop();
       },
-      _seed() {
-        const m = this._m, s = m.getSize(), n = Math.max(500, Math.min(2200, Math.round(s.x * s.y / 480)));
-        this._parts = []; for (let i = 0; i < n; i++) this._parts.push(this._spawn({}));
+      _colour(now) {           // colour layer; fades from the previous map to the new one
+        const ctx = this._cv.getContext("2d"), s = this._m.getSize();
+        const a = this._xy(model.T.n, model.T.w), b = this._xy(model.T.n - F.my * model.dlat, model.T.w + F.mx * model.dlon);
+        const t = this._mixT ? Math.min(1, Math.max(0, ((now || performance.now()) - this._mixT) / 600)) : 1;
+        ctx.clearRect(0, 0, s.x, s.y); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+        ctx.globalCompositeOperation = "lighter";      // the two shares add up, so the shading does not dim half way
+        if (t < 1 && this._old) { ctx.globalAlpha = 1 - t; ctx.drawImage(this._old, a[0], a[1], b[0] - a[0], b[1] - a[1]); }
+        ctx.globalAlpha = t; ctx.drawImage(this._img, a[0], a[1], b[0] - a[0], b[1] - a[1]);
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+        if (t >= 1) { this._mixT = 0; this._old = null; }
       },
-      _spawn(p) {
-        const T = model.T, b = this._m.getBounds();
-        const s = Math.max(T.s, b.getSouth()), nn = Math.min(T.n, b.getNorth()), w = Math.max(T.w, b.getWest()), e = Math.min(T.e, b.getEast());
-        if (s >= nn || w >= e) { p.lat = T.n; p.lon = T.w; p.age = 999; return p; }
-        p.lat = s + Math.random() * (nn - s); p.lon = w + Math.random() * (e - w); p.age = Math.floor(Math.random() * 60); p.life = 50 + Math.random() * 50; return p;
+      _seed() {
+        const s = this._m.getSize(), n = Math.max(450, Math.min(1500, Math.round(s.x * s.y / 620)));
+        const b = this._m.getBounds(), T = model.T;
+        this._box = { s: Math.max(T.s, b.getSouth()), n: Math.min(T.n, b.getNorth()), w: Math.max(T.w, b.getWest()), e: Math.min(T.e, b.getEast()) };
+        this._bin = new Uint16Array(BIN * BIN);
+        this._parts = []; for (let i = 0; i < n; i++) this._parts.push(this._spawn({}, true));
+      },
+      _spawn(p, fresh) {       // of three random spots take the emptiest, so the lines stay evenly spread
+        const B = this._box; if (p.bin != null) this._bin[p.bin]--;
+        p.trail = []; p.bin = null;
+        if (B.s >= B.n || B.w >= B.e) { p.age = 999; p.life = 0; return p; }
+        let best = 1e9, la = 0, lo = 0, bin = 0;
+        for (let t = 0; t < 3; t++) {
+          const u = Math.random(), v = Math.random(), k = (v * BIN | 0) * BIN + (u * BIN | 0);
+          if (this._bin[k] < best) { best = this._bin[k]; bin = k; la = B.s + v * (B.n - B.s); lo = B.w + u * (B.e - B.w); }
+        }
+        this._bin[bin]++; p.bin = bin;
+        const q = this._xy(la, lo); p.x = q[0]; p.y = q[1];
+        p.life = 60 + Math.random() * 70; p.age = fresh ? Math.floor(Math.random() * p.life) : 0; return p;
+      },
+      // one step of a line (px of screen), using the wind half way along the step so curves stay round
+      _step(x, y, k, out) {
+        let ll = this._ll(x, y), r = model.sample(F, ll.lat, ll.lng, out); if (!r) return null;
+        const spd = r.spd; if (spd < 0.4) return null;
+        ll = this._ll(x + r.u * k / 2, y - r.v * k / 2); r = model.sample(F, ll.lat, ll.lng, out) || r;
+        return { x: x + r.u * k, y: y - r.v * k, spd };
       },
       _loop() {
         if (this._anim || reduce) return; this._anim = true; let last = 0;
         const step = (ts) => {
           if (!this._run || !this._m || document.hidden) { this._anim = false; return; }
-          if (ts - last >= 33) { last = ts; this._frame(); }
+          if (F && this._mixT) this._colour(ts);
+          const dt = last ? Math.min(3, (ts - last) / 33.3) : 1;       // same speed on any screen refresh rate
+          if (dt >= 0.45) { last = ts; this._frame(dt); }
           requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
       },
-      _frame() {
+      _frame(dt) {
         if (!F) return;
-        const ctx = this._pc.getContext("2d"), m = this._m, tmp = {};
-        ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,0.08)"; ctx.fillRect(0, 0, this._pc.width, this._pc.height);
-        ctx.globalCompositeOperation = "source-over"; ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(10,24,52,0.78)"; ctx.beginPath();
+        const ctx = this._pc.getContext("2d"), s = this._m.getSize(), tmp = {};
+        const paths = TAIL.map(() => new Path2D());
         for (const p of this._parts) {
-          const r = model.sample(F, p.lat, p.lon, tmp);
-          if (!r || r.spd < 0.4 || ++p.age > p.life) { this._spawn(p); continue; }
-          const a = m.latLngToLayerPoint([p.lat, p.lon]), k = 0.13;
-          const bpt = L.point(a.x + r.u * k, a.y - r.v * k), ll = m.layerPointToLatLng(bpt);
-          ctx.moveTo(a.x - this._o.x, a.y - this._o.y); ctx.lineTo(bpt.x - this._o.x, bpt.y - this._o.y);
-          p.lat = ll.lat; p.lon = ll.lng;
+          p.age += dt;
+          const r = p.age > p.life || p.bin == null ? null : this._step(p.x, p.y, 0.13 * dt, tmp);
+          if (!r || r.x < -20 || r.y < -20 || r.x > s.x + 20 || r.y > s.y + 20) { this._spawn(p); continue; }
+          p.x = r.x; p.y = r.y;
+          const t = p.trail; t.push(r.x, r.y, p.age); while (t.length > 3 && p.age - t[2] > TRAIL) t.splice(0, 3);
+          for (let i = 3; i < t.length; i += 3) {       // older parts are thinner and fainter
+            const g = Math.min(TAIL.length - 1, (p.age - t[i + 2]) / TRAIL * TAIL.length | 0);
+            paths[g].moveTo(t[i - 3], t[i - 2]); paths[g].lineTo(t[i], t[i + 1]);
+          }
         }
-        ctx.stroke();
+        ctx.clearRect(0, 0, s.x, s.y); ctx.lineCap = "round";
+        for (let g = TAIL.length - 1; g >= 0; g--) { ctx.lineWidth = TAIL[g][0]; ctx.strokeStyle = `rgba(10,24,52,${TAIL[g][1]})`; ctx.stroke(paths[g]); }
       },
       _static() {            // reduced motion: draw fixed streamlines once
-        const ctx = this._pc.getContext("2d"), m = this._m, tmp = {}; ctx.strokeStyle = "rgba(10,24,52,0.7)"; ctx.lineWidth = 1.4;
+        const ctx = this._pc.getContext("2d"), s = this._m.getSize(), tmp = {}; ctx.clearRect(0, 0, s.x, s.y); ctx.strokeStyle = "rgba(10,24,52,0.7)"; ctx.lineWidth = 1.4;
         for (const p of this._parts.slice(0, 700)) {
-          this._spawn(p); ctx.beginPath(); let a = m.latLngToLayerPoint([p.lat, p.lon]); ctx.moveTo(a.x - this._o.x, a.y - this._o.y);
-          for (let s = 0; s < 22; s++) {
-            const ll = m.layerPointToLatLng(a), r = model.sample(F, ll.lat, ll.lng, tmp); if (!r || r.spd < 0.4) break;
-            a = L.point(a.x + r.u * 0.5, a.y - r.v * 0.5); ctx.lineTo(a.x - this._o.x, a.y - this._o.y);
-          }
+          this._spawn(p); if (p.bin == null) continue; let x = p.x, y = p.y; ctx.beginPath(); ctx.moveTo(x, y);
+          for (let n = 0; n < 22; n++) { const r = this._step(x, y, 0.5, tmp); if (!r) break; x = r.x; y = r.y; ctx.lineTo(x, y); }
           ctx.stroke();
         }
       },

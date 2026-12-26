@@ -60,42 +60,46 @@
     const h = this.h = new Float32Array(N), water = this.water = new Uint8Array(N), s = atob(T.q);
     for (let j = 0, k = 0; j < my; j++) for (let i = 0, q = 0; i < mx; i++, k++) { q = (q + s.charCodeAt(k)) & 255; h[k] = q * q / 50; water[k] = q ? 0 : 1; }
     const dx = this.dlon * this.mlon, dy = this.dlat * MLAT;
-    // half grid (~180 m) and quarter grid (~360 m)
-    const nx = this.nx = mx >> 1, ny = this.ny = my >> 1, M = nx * ny, h2 = halve(h, mx, my), qx = this.qx = nx >> 1, qy = this.qy = ny >> 1, h4 = this.h4 = halve(h2, nx, ny);
+    // The terrain physics works on grids of about 180 and 360 m, and reads edges and crests over about 90 m, whatever the
+    // cell size. f = how many times finer than 90 m the cells are (1 or 2); F = cells per 180 m grid step.
+    const f = this.f = Math.max(1, Math.round(90 / dy)), F = this.F = 2 * f;
+    let h2 = h, nx = mx, ny = my; for (let n = 1; n < F; n *= 2) { h2 = halve(h2, nx, ny); nx >>= 1; ny >>= 1; }
+    this.nx = nx; this.ny = ny; const M = nx * ny, qx = this.qx = nx >> 1, qy = this.qy = ny >> 1, h4 = this.h4 = halve(h2, nx, ny);
     // 1. terrain response: R[lid] = [uu, vu, uv, vv] on the half grid
     this.R = LIDS.map((H) => {
       const layer = (a) => a.map((z) => 90 * Math.log(1 + Math.exp((H - z) / 90)) + 40), D2 = layer(h2), D4 = layer(h4), out = [];
       for (const [ex, ey] of [[1, 0], [0, 1]]) {
         const p4 = new Float32Array(qx * qy), p2 = new Float32Array(M);
-        relax(p4, D4, 4 * dx, 4 * dy, ex, ey, qx, qy, 160, 1.93);
+        relax(p4, D4, 2 * F * dx, 2 * F * dy, ex, ey, qx, qy, 160, 1.93);
         for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
           const fx = clamp((i - .5) / 2, 0, qx - 1.001), fy = clamp((j - .5) / 2, 0, qy - 1.001), a = fx | 0, b = fy | 0, tx = fx - a, ty = fy - b, k = b * qx + a;
           p2[j * nx + i] = (p4[k] * (1 - tx) + p4[k + 1] * tx) * (1 - ty) + (p4[k + qx] * (1 - tx) + p4[k + qx + 1] * tx) * ty;
         }
-        relax(p2, D2, 2 * dx, 2 * dy, ex, ey, nx, ny, 40, 1.6);
+        relax(p2, D2, F * dx, F * dy, ex, ey, nx, ny, 40, 1.6);
         const u = new Float32Array(M), v = new Float32Array(M);
         for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
           const jj = clamp(j, 1, ny - 2), ii = clamp(i, 1, nx - 2), k = jj * nx + ii, q = j * nx + i;
-          u[q] = ex + (p2[k + 1] - p2[k - 1]) / (4 * dx); v[q] = ey + (p2[k - nx] - p2[k + nx]) / (4 * dy);
+          u[q] = ex + (p2[k + 1] - p2[k - 1]) / (2 * F * dx); v[q] = ey + (p2[k - nx] - p2[k + nx]) / (2 * F * dy);
         }
         out.push(u, v);
       }
       return out;
     });
     // 2. curvature (1/m, times its length scale) at 90 m and 360 m
-    const curv = (a, nx, ny, dx, dy, L) => {
-      const c = [0, 1, 2].map(() => new Float32Array(nx * ny));
-      for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+    const curv = (a, nx, ny, dx, dy, L, g) => {          // differences taken g cells apart
+      const c = [0, 1, 2].map(() => new Float32Array(nx * ny)), w = g * nx;
+      for (let j = g; j < ny - g; j++) for (let i = g; i < nx - g; i++) {
         const k = j * nx + i;
-        c[0][k] = L * (a[k + 1] - 2 * a[k] + a[k - 1]) / (dx * dx); c[1][k] = L * (a[k - nx] - 2 * a[k] + a[k + nx]) / (dy * dy);
-        c[2][k] = L * (a[k - nx + 1] - a[k - nx - 1] - a[k + nx + 1] + a[k + nx - 1]) / (4 * dx * dy);
+        c[0][k] = L * (a[k + g] - 2 * a[k] + a[k - g]) / (g * g * dx * dx); c[1][k] = L * (a[k - w] - 2 * a[k] + a[k + w]) / (g * g * dy * dy);
+        c[2][k] = L * (a[k - w + g] - a[k - w - g] - a[k + w + g] + a[k + w - g]) / (4 * g * g * dx * dy);
       }
       return c;
     };
-    this.c1 = curv(blur(h, mx, my), mx, my, dx, dy, 150); this.c4 = curv(blur(h4, qx, qy), qx, qy, 4 * dx, 4 * dy, 500);
+    let hs = h; for (let n = 0; n < f * f; n++) hs = blur(hs, mx, my);     // same smoothing distance at any cell size
+    this.c1 = curv(hs, mx, my, dx, dy, 150, f); this.c4 = curv(blur(h4, qx, qy), qx, qy, 2 * F * dx, 2 * F * dy, 500, 1);
     // lee shelter: steepest upwind rise (as a slope) for 16 wind directions, looking up to 9 km upwind
-    const steps = []; for (let r = 1; r * 2 * dx < 9000; r = Math.max(r + 1, Math.round(r * 1.18))) steps.push(r);
-    this.sh = []; const c2 = 2 * (dx + dy) / 2;
+    const steps = []; for (let r = 1; r * F * dx < 9000; r = Math.max(r + 1, Math.round(r * 1.18))) steps.push(r);
+    this.sh = []; const c2 = F * (dx + dy) / 2;
     for (let d = 0; d < ND; d++) {
       const a = d * 360 / ND * D2R, ex = Math.sin(a), ey = Math.cos(a), arr = new Float32Array(M);
       const di = steps.map((r) => Math.round(r * ex)), dj = steps.map((r) => Math.round(-r * ey)), inv = steps.map((r) => 1 / (r * c2));
@@ -113,7 +117,9 @@
   const P = Model.prototype;
   // share of land (0..1) the wind has just crossed, nearest ground counting most, for 16 wind directions
   P._landUp = function () {
-    const nx = this.nx, ny = this.ny, c = 2 * this.dlat * MLAT, w = halve(this.water, this.mx, this.my), out = [], n = Math.ceil(3 * this.o.fetchKm * 1000 / c);
+    const nx = this.nx, ny = this.ny, c = this.F * this.dlat * MLAT;
+    let w = this.water, wx = this.mx, wy = this.my; for (let n = 1; n < this.F; n *= 2) { w = halve(w, wx, wy); wx >>= 1; wy >>= 1; }
+    const out = [], n = Math.ceil(3 * this.o.fetchKm * 1000 / c);
     for (let d = 0; d < ND; d++) {
       const a = d * 360 / ND * D2R, ex = Math.sin(a), ey = Math.cos(a), arr = new Float32Array(nx * ny);
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
@@ -130,7 +136,7 @@
 
   // upwind slope sheltering cell k for a wind blowing towards (u, v)
   P.upSlope = function (k, u, v) {
-    const j = k / this.mx | 0, i = k - j * this.mx, fx = clamp((i - .5) / 2, 0, this.nx - 1.001), fy = clamp((j - .5) / 2, 0, this.ny - 1.001), a = fx | 0, b = fy | 0;
+    const j = k / this.mx | 0, i = k - j * this.mx, F = this.F, fx = clamp((i - (F - 1) / 2) / F, 0, this.nx - 1.001), fy = clamp((j - (F - 1) / 2) / F, 0, this.ny - 1.001), a = fx | 0, b = fy | 0;
     return this._sh(this.sh, b * this.nx + a, fx - a, fy - b, u, v);
   };
   P._sh = function (S, q, tx, ty, u, v) {
@@ -148,7 +154,7 @@
     // lid from wind speed, then blend the two nearest lids
     const H = clamp(150 + s0 * 51.44, LIDS[0], LIDS[2]), l = H < LIDS[1] ? 0 : 1, t = (H - LIDS[l]) / (LIDS[l + 1] - LIDS[l]);
     const A = this.R[l], B = this.R[l + 1];
-    const fx = clamp((i - .5) / 2, 0, nx - 1.001), fy = clamp((j - .5) / 2, 0, this.ny - 1.001), a = fx | 0, b = fy | 0, tx = fx - a, ty = fy - b, q = b * nx + a, r = q + nx;
+    const F = this.F, fx = clamp((i - (F - 1) / 2) / F, 0, nx - 1.001), fy = clamp((j - (F - 1) / 2) / F, 0, this.ny - 1.001), a = fx | 0, b = fy | 0, tx = fx - a, ty = fy - b, q = b * nx + a, r = q + nx;
     const w0 = (1 - tx) * (1 - ty), w1 = tx * (1 - ty), w2 = (1 - tx) * ty, w3 = tx * ty;
     const a0 = (1 - t) * u0, a1 = (1 - t) * v0, b0 = t * u0, b1 = t * v0;
     let u = 0, v = 0;
@@ -158,7 +164,7 @@
     { const x = B[1], y = B[3]; v += b0 * (w0 * x[q] + w1 * x[q + 1] + w2 * x[r] + w3 * x[r + 1]) + b1 * (w0 * y[q] + w1 * y[q + 1] + w2 * y[r] + w3 * y[r + 1]); }
     u = u0 + o.steer * (u - u0); v = v0 + o.steer * (v - v0);
     const s = Math.sqrt(u * u + v * v) || 1e-6, ee = u * u / (s * s), nn = v * v / (s * s), en = 2 * u * v / (s * s), c = this.c1, c4 = this.c4;
-    const m = Math.min(j >> 2, this.qy - 1) * this.qx + Math.min(i >> 2, this.qx - 1);
+    const m = Math.min(j / (2 * F) | 0, this.qy - 1) * this.qx + Math.min(i / (2 * F) | 0, this.qx - 1);
     const edge = 1 - o.aEdge * clamp(c[0][k] * ee + c[1][k] * nn + c[2][k] * en + c4[0][m] * ee + c4[1][m] * nn + c4[2][m] * en, -1, 1);
     const shel = 1 - o.bShel * clamp((this._sh(this.sh, q, tx, ty, u, v) - 0.05) / (ROTOR - 0.05), 0, 1);
     const fet = o.fetchF && this.h[k] < 350 ? 1 - o.fetchF * clamp((350 - this.h[k]) / 200, 0, 1) * this._sh(this.lu || (this.lu = this._landUp()), q, tx, ty, u, v) : 1;
@@ -194,11 +200,11 @@
     for (let c = n - 1; c >= 0; c--) for (let m = n; m < n + 4; m++) { let s = A[c][m]; for (let r = c + 1; r < n; r++) s -= A[c][r] * A[r][m]; A[c][m] = s / A[c][c]; }
     const sum = (m) => { let s = 0; for (let i = 0; i < n; i++) s += A[i][m]; return s; }, S1 = sum(n), mean = [1, 2, 3].map((m) => sum(n + m) / S1);
     const co = st.map((_, i) => mean.map((m, q) => A[i][n + 1 + q] - m * A[i][n]));
-    // background wind on the quarter grid, stretched to 90 m cells
-    const qx = this.qx, qy = this.qy, G = [0, 1, 2].map(() => new Float32Array(qx * qy)), d4x = 4 * this.dlon * this.mlon / 1000, d4y = 4 * this.dlat * MLAT / 1000;
+    // background wind on the quarter grid, stretched to the map cells
+    const qx = this.qx, qy = this.qy, G = [0, 1, 2].map(() => new Float32Array(qx * qy)), S = 2 * this.F, d4x = S * this.dlon * this.mlon / 1000, d4y = S * this.dlat * MLAT / 1000;
     let i0 = 0, i1 = mx - 1, j0 = 0, j1 = my - 1;
     if (near) { i0 = clamp(Math.floor((near.lon - T.w) / this.dlon - .5), 0, mx - 2); i1 = i0 + 1; j0 = clamp(Math.floor((T.n - near.lat) / this.dlat - .5), 0, my - 2); j1 = j0 + 1; }
-    const q4 = (i, m) => clamp((i - 1.5) / 4, 0, m - 1.001);
+    const q4 = (i, m) => clamp((i - (S - 1) / 2) / S, 0, m - 1.001);
     for (let j = q4(j0, qy) | 0, je = (q4(j1, qy) | 0) + 1; j <= je; j++) for (let i = q4(i0, qx) | 0, ie = (q4(i1, qx) | 0) + 1; i <= ie; i++) {
       const k = j * qx + i, x = (i + .5) * d4x, y = (j + .5) * d4y, z = this.h4[k]; let a = mean[0], b = mean[1], c = mean[2];
       for (let p = 0; p < n; p++) { const s = st[p], w = cov(x - s.x, y - s.y, z - s.h); a += w * co[p][0]; b += w * co[p][1]; c += w * co[p][2]; }
