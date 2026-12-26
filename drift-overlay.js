@@ -8,7 +8,7 @@
   const KN = 1.943844; // m/s to knots
 
   // current colour ramp: transparent 0, light teal 0.2, teal 0.5, blue 1, dark blue 2+
-  const CUR_STOPS = [[0,[140,200,210,0.4]],[0.1,[100,200,200,0.6]],[0.2,[60,170,180,0.7]],[0.5,[50,160,170,0.8]],[1,[30,100,180,0.9]],[1.5,[20,50,140,0.95]],[2,[60,0,100,0.95]]];
+  const CUR_STOPS = [[0,[120,200,210,0.45]],[0.2,[80,190,195,0.6]],[0.5,[50,165,175,0.75]],[1,[30,120,185,0.85]],[2,[25,60,160,0.9]],[3,[80,30,140,0.92]],[4,[130,15,100,0.95]],[5,[160,0,60,0.95]]];
   function curColour(kn) {
     if (kn <= CUR_STOPS[0][0]) return CUR_STOPS[0][1];
     for (let i = 1; i < CUR_STOPS.length; i++) if (kn <= CUR_STOPS[i][0]) {
@@ -157,10 +157,11 @@ body.sheet-open .drift-bar{display:none}
       </div>
       <div class="tide-graph"></div>
       <div class="leg">
-        <span><i style="background:#64c8c8"></i>< 0.2 kn</span>
-        <span><i style="background:#32a0aa"></i>0.5 kn</span>
-        <span><i style="background:#1e648c"></i>1 kn</span>
-        <span><i style="background:#3c0064"></i>2+ kn</span>
+        <span><i style="background:#50a5af"></i>< 0.5 kn</span>
+        <span><i style="background:#1e78b9"></i>1 kn</span>
+        <span><i style="background:#193ca0"></i>2 kn</span>
+        <span><i style="background:#501e8c"></i>3 kn</span>
+        <span><i style="background:#a00f3c"></i>5+ kn</span>
         <span>Arrows show direction water flows</span>
       </div>
       <div class="note">Source: CSIRO TASSE Storm Bay model (CC BY 4.0). Tidal prediction only${isWind ? " + wind response" : ""}; does not account for river flow, storm surge or baroclinic effects.</div>`;
@@ -350,11 +351,8 @@ body.sheet-open .drift-bar{display:none}
       if (canvas) { ctx.clearRect(0, 0, canvas.width, canvas.height); }
     }
 
-    // hook into layer toggle
-    const origAdd = group.addTo.bind(group);
-    const origRemove = group.removeFrom ? group.removeFrom.bind(group) : group.remove.bind(group);
-    group.addTo = function (m) { origAdd(m); show(); return group; };
-    group.removeFrom = group.remove = function (m) { origRemove(m || map); hide(); return group; };
+    group.on("add", show);
+    group.on("remove", hide);
 
     map.on("moveend zoomend", () => { if (visible()) draw(); });
     map.on("resize", () => { if (visible()) { resize(); draw(); } });
