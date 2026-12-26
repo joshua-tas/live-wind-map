@@ -1651,7 +1651,18 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-26T16:00:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,6,7,131
 2026-12-26T16:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,8,10,151
 2026-12-26T16:00:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,13,14,89
+2026-12-26T16:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,5,6,180
 2026-12-26T16:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,8,9,165
+2026-12-26T16:00:00Z,rems_wind,rw634,Flinders (Lady Barron),-40.21141,148.24207,8,13,90
 2026-12-26T16:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,4,5,148
+2026-12-26T16:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,3.6,4.6,84
+2026-12-26T16:03:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,7.7,9.1,108
+2026-12-26T16:03:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,3.5,7.6,210
+2026-12-26T16:03:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,11.4,13.4,153
+2026-12-26T16:03:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,1.9,3.4,157
+2026-12-26T16:03:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,3.9,4.8,148
+2026-12-26T16:03:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,3.6,4.7,139
+2026-12-26T16:03:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,7.6,9.3,180
 2026-12-26T16:05:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,0.9,4.3,190
 2026-12-26T16:05:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,3,5,140
+2026-12-26T16:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,4,6,144
