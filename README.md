@@ -81,7 +81,37 @@ Layers, "Wind flow · Opus 5.6: Local Knowledge (beta)". Same terrain, station b
 - The height tiles leave a fringe of 0 to 1 m "land" up to 800 m off the western shore; this model treats anything under 1.2 m as water when it looks for the shore.
 - Test: John Garrow Light hidden, a year of hourly readings, the 288 westerly hours where Valley expects 12 kn or more: Valley 5.85 kn RMSE, Local Knowledge 5.77 (better in 96% of day resamples). That is a small gain at the edge of the Long Beach funnel only. **No station stands in the shadow, so the shadow itself is not tested by any reading.** On the usual hidden-station test the two models score the same (3.22 kn).
 
-### Look-ahead, +1 to +3 h (Opus 5.6: Valley, Ridgeline and Local Knowledge)
+### Opus 5.6: Derwent CFD 50 m
+Layers, "Wind flow · Opus 5.6: Derwent CFD 50 m (beta)". `flow-model-cfd50.js` with `data/cfd-derwent-50m.json` (4.5 MB, 3.4 MB zipped, read only when the model is switched on).
+- The data come from a 3D airflow calculation written for this map (steady RANS, k-epsilon, Coriolis, stable air above a 700 m mixed layer; 50 m cells, 40 levels, 16 wind directions). Inputs: AWS Terrain Tiles and ESA WorldCover 2021 (CC BY 4.0). No weather model and no station reading went into it. For each direction it holds the speed ratio (2% steps) and the turn.
+- The page strips the calculated land effect from each reading, blends between stations (as Valley does), and puts the land effect back. Over land it shows what a mast on open ground would read.
+- Checks: every direction settled to within 1.4%; no wind above 2.6 x open water; a smooth test ridge gave the textbook speed-up. **One check failed, grid size: 100 to 50 m still changed the 10 m wind by 12 to 31%, more than 200 to 100 m did (9 to 13% in the four directions compared). It is largest from south-west through north, so westerlies are its least certain directions.**
+- `options.fix` turns two sensors before use: John Garrow Light reads about 45 degrees too far clockwise and Hobart Port Tower about 24, in every month of Dec 2025 to Dec 2026. Fitted on days 1-21 and 29-31 of each month. The arrows on the map still show the raw reading. If a sensor is re-aligned, remove its entry (in `flowCombined` too).
+
+### Opus 5.6: Combined
+Layers, "Wind flow · Opus 5.6: Combined (beta)". `flow-model-combined.js`. No outside wind model or CFD data is used: only this site's own models, terrain, land cover and live stations. Sensor corrections as above; land effect = geometric mean of the 50 m CFD (evened out over about 600 m) and Valley, half each; stations count for less across a ridge (Ridgeline) or from water to land (Landfall); 35% of the speed is Landfall's, fading out between 300 and 700 m height; then the Local Knowledge rules, read from `flowLocal.options.rules` so there is one copy.
+
+Hidden-station test of all Derwent models, one year of hourly readings (every 5th hour), scored on days 22-28 of each month, all settings chosen on the other days. Speed excludes the summit; "direction" leaves out the two misaligned sensors as targets.
+
+| Model | Speed RMSE | Mean error | Direction | Speed RMSE, average wind 12 kn+ |
+|---|---|---|---|---|
+| Inverse distance | 3.87 | 2.96 | 24.4 | 4.88 |
+| Sonnet 5.5: Landfall | 3.33 | 2.52 | 23.7 | 4.22 |
+| Opus 5.6: Valley | 3.39 | 2.61 | 24.1 | 4.30 |
+| Opus 5.6: Ridgeline | 3.36 | 2.57 | 23.9 | 4.27 |
+| Opus 5.6: Local Knowledge | 3.39 | 2.61 | 24.1 | 4.31 |
+| Opus 4.6: Remarkable | 3.59 | 2.76 | 24.0 | 4.64 |
+| CFD Nowcast (smaller area) | 6.07 | 4.52 | 24.8 | 7.38 |
+| **Derwent CFD 50 m** | 3.39 | 2.58 | 19.4 | 4.31 |
+| **Combined** | **3.16** | **2.41** | **19.3** | **3.96** |
+
+- Combined beat every other model on speed in all 1000 day resamples (84 days). The held-out days have been looked at four times for versions of Combined (3.15 to 3.17 each time); this version's settings were chosen on the other days only.
+- Most of the direction gain is the two sensor corrections: Valley with them scores 19.5. The corrections have not been confirmed on the water yet.
+- Without one part, Combined scores: no 50 m CFD 3.21, no Valley 3.15, no Landfall 3.20, no local rules 3.16, no sensor corrections 3.19. An earlier version that included Nornir Windfield data scored 3.17, so leaving it out cost nothing.
+- In westerlies Combined (4.12) is no better than Valley (4.08), Landfall (4.05) or Ridgeline (4.03), and Derwent CFD 50 m is worse (4.33, reading about 1.5 kn low). No station stands in the shadow, the funnels or a lee, so those are untested.
+- Is 16 directions enough? Two in-between directions (11.25 and 281.25) were calculated and compared with the blend of their neighbours: 3 and 5% apart on the water, 7 and 8% on land. Going from 8 to 16 directions improved Combined by 0.01 kn on the practice days. The grid check above is the larger uncertainty.
+
+### Look-ahead, +1 to +3 h (Opus 5.6: Valley, Ridgeline, Local Knowledge, Derwent CFD 50 m and Combined)
 Both Opus overlays on the Derwent have **Now, +1 h, +2 h and +3 h** buttons, which also work on past times in the History bar. A look-ahead first works out what each station should read by then, and each overlay draws its own map from those readings. No forecast or model output is read.
 
 **One predictor, two maps.** It lives in `flow-model-own.js`; both overlays use the same expected readings and differ only in how they fill the map between stations. Inputs: every station's reading now, one and three hours ago, its neighbours, what is arriving from upwind, the summit, time of day, time of year and height of the sun, and BOM weather: pressure slope and change over 1 and 3 h, temperature and dew point change, dryness, land against sea temperature, sea breeze, mixing with the summit, cloud, rain, and the tide.

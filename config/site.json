@@ -727,5 +727,7 @@
  "flowCfdNowcast": {
   "area": "derwent",
   "cfd": "data/cfd-derwent-100m.json"
- }
+ },
+ "flowCfd50": {"area": "derwent", "terrain": "data/cfd-derwent-50m.json", "options": {"corr": 20, "nug": 0.3, "fix": {"John Garrow Light": -45, "Hobart Port Tower": -24}}},
+ "flowCombined": {"area": "derwent", "terrain": "data/terrain-derwent-45.json", "files": {"cfd": "data/cfd-derwent-50m.json", "landfall": "data/terrain-hobart.json"}, "options": {"corr": 12, "nug": 0.3, "wCfd": 0.5, "wVal": 0.5, "wLand": 0.35, "fix": {"John Garrow Light": -45, "Hobart Port Tower": -24}}}
 }

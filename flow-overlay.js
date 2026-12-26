@@ -110,7 +110,10 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
     }
     function ensureModel() {
       if (modelP) return modelP;
-      modelP = fetch(cfg.terrain).then((r) => r.json()).then((T) => { model = new C.Model(T, cfg.options); return model; });
+      // cfg.files = {option: url}: further data a model needs, read only when the overlay is first switched on
+      const files = Object.entries(cfg.files || {}), json = (u) => fetch(u).then((r) => r.ok ? r.json() : Promise.reject(new Error(u + " " + r.status)));
+      modelP = Promise.all([json(cfg.terrain), ...files.map((f) => json(f[1]))]).then(([T, ...d]) => { model = new C.Model(T, Object.assign({}, cfg.options, Object.fromEntries(files.map((f, i) => [f[0], d[i]])))); return model; });
+      modelP.catch((e) => { modelP = null; console.warn("wind flow data did not load:", e); });
       return modelP;
     }
     // ---------- compute + draw ----------
