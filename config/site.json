@@ -657,5 +657,10 @@
   "page": "https://rgyc.com.au/wind/10_beacon.htm",
   "img": "https://rgyc.com.au/wind/10_beacon.jpg",
   "area": "corio"
+ },
+ "flowRemarkable": {
+  "area": "derwent",
+  "terrain": "data/terrain-derwent-fine.json",
+  "options": {"mode": "cfd", "cfd": "data/cfd-derwent-remarkable.json", "cfdWeight": 0.3}
  }
 }
