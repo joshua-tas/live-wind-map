@@ -145,11 +145,15 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
         m.on("click", this._probe, this);
         document.addEventListener("visibilitychange", this._vis = () => { if (!document.hidden) this._loop(); });
         bar.classList.add("show"); document.body.classList.add("flow-on"); TM.use(KEY, true);
-        ensureModel().then(() => { if (!this._m) return; return TM.load(); }).then(() => { if (this._m) compute(); });
+        const go = this._go = () => {          // C.near: hold the download until the map is at this overlay's area
+          if (!this._m || (C.near && !C.near())) return;
+          m.off("moveend", go); ensureModel().then(() => { if (!this._m) return; return TM.load(); }).then(() => { if (this._m) compute(); });
+        };
+        m.on("moveend", go); go();
         this._reset();
       },
       onRemove(m) {
-        this._run = false; this._m = null; TM.use(KEY, false);
+        this._run = false; this._m = null; TM.use(KEY, false); m.off("moveend", this._go);
         m.off("move zoom viewreset resize", this._reset, this); m.off("click", this._probe, this);
         document.removeEventListener("visibilitychange", this._vis);
         L.DomUtil.remove(this._cv); L.DomUtil.remove(this._pc);

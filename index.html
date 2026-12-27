@@ -27,7 +27,15 @@ html,body{margin:0;height:100%;font:14px -apple-system,system-ui,sans-serif;back
 .panel.open{display:block;z-index:1001;max-height:calc(100dvh - 76px);overflow-y:auto}
 .panel label{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
 .panel small{display:block;color:#666;font-size:11px;margin-left:26px;margin-top:-3px}
-.panel input{width:18px;height:18px}
+.panel input{width:18px;height:18px;flex:none}
+.panel{width:290px;max-width:calc(100vw - 20px)}
+.panel .mhead{border-top:1px solid #ddd;margin-top:8px;padding-top:8px;font-weight:700;font-size:13px}
+.panel .mhead span{font-weight:400;color:#666;font-size:11px}
+.panel .msec{border:1px solid #d8dee8;border-radius:8px;margin-top:6px;padding:0 8px}
+.panel .msec[open]{padding-bottom:8px}
+.panel summary{cursor:pointer;padding:9px 0;font-size:14px;font-weight:600;color:#12355b}
+.panel summary em{float:right;font-style:normal;font-size:11px;color:#1e6fe0}
+.panel .msub{display:block;font-size:12px;color:#555;margin-top:8px}
 .legend{position:absolute;z-index:1000;left:10px;bottom:calc(env(safe-area-inset-bottom) + 22px);background:#fffffff2;border-radius:10px;padding:7px 10px;font-size:12px;box-shadow:0 2px 8px #0005}
 body.sheet-open .legend{display:none}
 .legend .ramp{height:10px;width:200px;border-radius:5px;border:1px solid #888;background:linear-gradient(90deg,#fff 0%,#1e6fe0 50%,#e0201b 100%);margin:3px 0 2px}
@@ -368,10 +376,11 @@ hb("#hbPlay").onclick=()=>{if(TIME.play){TIME.stop();return}if(!TIME.steps.lengt
   hb("#hbPlay").textContent="❚❚";TIME.play=setInterval(()=>{if(TIME.idx>=TIME.steps.length-1){TIME.stop();return}TIME.set(TIME.idx+3)},300)};
 $("#histBtn").onclick=e=>{e.stopPropagation();TIME.manual=!TIME.manual;TIME.show()};
 $("#hbScale").style.background=SCALE_CSS;
-const FLOW_GROUPS=[["flow","flowpps"],["flowopus","flowppb"],["flowown"],["flowlocal"],["flowremarkable"],["flowcfd"],["flowcfd50"],["flowcfdlm"],["flowcfdcorio"],["flowcfdsyd"],["flowcombined"]];   // one model = one tick = every area it runs in (Landfall, Valley, Ridgeline, Local Knowledge, Remarkable, CFD Nowcast, Derwent, Lake Macquarie, Corio Bay and Sydney CFD 50 m, Combined)
+const FLOW_GROUPS=[["flow","flowpps"],["flowopus","flowppb"],["flowown"],["flowlocal"],["flowremarkable"],["flowcfd"],["flowcfd50","flowcfdlm","flowcfdcorio","flowcfdsyd"],["flowcombined"]];   // one model = one tick = every area it runs in (Landfall, Valley, Ridgeline, Local Knowledge, Remarkable, CFD Nowcast, Derwent, Lake Macquarie, Corio Bay and Sydney CFD 50 m, Combined)
 const FLOW_CFG={flow:"flow",flowopus:"flowOpus",flowown:"flowOwn",flowlocal:"flowLocal",flowremarkable:"flowRemarkable",flowcfd:"flowCfdNowcast",flowcfd50:"flowCfd50",flowcfdlm:"flowCfdLm",flowcfdcorio:"flowCfdCorio",flowcfdsyd:"flowCfdSyd",flowcombined:"flowCombined",flowppb:"flowPpb",flowpps:"flowPps"};
 const FLOW_KEYS=FLOW_GROUPS.flat();   // models named after the AI model that built them (four for Hobart, two for Port Phillip); one shows at a time
 const aheadBy=window.FlowModelOwn&&CFG.flowOwn?{ahead:[1,2,3],wx:"data/wx.json",trained:CFG.flowOwn.trained,predict:FlowModelOwn.predictor(CFG.flowOwn.options)}:{};   // one look-ahead for the Derwent Opus models: station readings, BOM weather and tides, season; its files load on first use
+const nearArea=c=>()=>{const a=c&&AREAS_BY_ID(c.area);return !a||map.getBounds().intersects(L.latLng(a.center).toBounds(60000))};
 const flowCommon={time:TIME,dock:$("#dock"),hbar,map,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated};
 if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=FlowOverlay({...flowCommon,key:"flow",cfg:CFG.flow,Model:FlowModel.Model,name:"Sonnet 5.5: Landfall",note:"Hobart · modelled from live stations and terrain · off by default",
   about:"Estimated from the live station readings and the shape of the land (Hobart and the Derwent only). It is a beta model, not a forecast and not a measurement. Tested on the last 7 days of readings by hiding each station in turn: typical error about 2.2 kn and 35°. Light winds, sea breezes, gusts and the lee of Kunanyi are the weakest; the summit cannot be predicted from the low stations."});
@@ -386,13 +395,13 @@ window.FLOWREMARKABLE=FlowOverlay({...flowCommon,key:"flowremarkable",cfg:rc,Mod
   about:"The Valley model blended with computational fluid dynamics (CFD) from Nornir's Windfield. The CFD adds spatial detail on the water — kunanyi's wind shadow, valley funnelling and hill blockage — that the stations alone cannot test. On land the physics is unchanged. Tested on 7 days by hiding each station in turn: typical error about 2.2 kn and 32° (the same as Valley, since all stations are on land). The CFD patterns on the water are from a simulation, not measurements: expect them to differ from reality. Light-air regime is not yet included. It is a beta model for personal use only, not a forecast and not a measurement: do not rely on it for safety."});}
 if(CFG.flowCfdNowcast&&window.FlowOverlay&&window.CfdNowcast){const cc=CFG.flowCfdNowcast;const cfdUrl=cc.cfd||"data/cfd-derwent-100m.json";try{const cfdData=await(await fetch(cfdUrl)).json();window.FLOWCFD=FlowOverlay({...flowCommon,key:"flowcfd",cfg:{area:cc.area||"derwent",terrain:cfdUrl,options:{}},Model:function(t,o){return new CfdNowcast.Model(cfdData,o)},name:"CFD Nowcast",note:"Derwent · Nornir Windfield d50457055327 at 100 m × live stations · BETA · off by default",
   about:"Pure CFD nowcast: the Nornir Windfield computational fluid dynamics model (d50457055327, 100 m resolution, 16 wind directions) applied to the current live station readings. The stations set the overall wind speed and direction; the CFD ratios paint the spatial pattern — where the wind accelerates, funnels, or is sheltered by terrain. No physics model is blended in. 212×267 grid covering Risdon to Iron Pot. This is a beta model for personal use only, not a forecast and not a measurement: do not rely on it for safety."});}catch(e){console.warn("CFD Nowcast data load failed:",e)}}
-if(CFG.flowCfd50&&window.FlowOverlay&&window.FlowModelCfd50)window.FLOWCFD50=FlowOverlay({...flowCommon,key:"flowcfd50",cfg:{...CFG.flowCfd50},Model:FlowModelCfd50.Model,...aheadBy,name:"Opus 5.6: Derwent CFD 50 m",note:"Derwent · now and 1 to 3 h ahead · 3D airflow calculation at 50 m · off by default",
+if(CFG.flowCfd50&&window.FlowOverlay&&window.FlowModelCfd50)window.FLOWCFD50=FlowOverlay({...flowCommon,near:nearArea(CFG.flowCfd50),key:"flowcfd50",cfg:{...CFG.flowCfd50},Model:FlowModelCfd50.Model,...aheadBy,name:"Opus 5.6: Derwent CFD 50 m",note:"Derwent · now and 1 to 3 h ahead · 3D airflow calculation at 50 m · off by default",
   about:"A 3D airflow calculation (computational fluid dynamics) made for this map: 50 m cells, 40 levels, 16 wind directions, using ground height and land cover only. The live stations set the wind; the calculation says how the land changes it from place to place. Tested on a week of every month for a year by hiding each station in turn: typical error 2.6 kn and 23°, about as good as Valley for speed and better for direction. John Garrow Light and the Hobart Port Tower report directions about 45° and 24° too far clockwise all year, so this model corrects them; their arrows on the map still show the raw reading. It assumes breezy, settled conditions, so light airs and sea breezes are weak spots, and westerlies on the river are its least certain direction. Over land it shows what a mast on open ground would read. The look-ahead is the same as Valley's. It is a beta model, not a forecast and not a measurement: do not rely on it for safety. Land cover: ESA WorldCover 2021, CC BY 4.0."});
-if(CFG.flowCfdLm&&window.FlowOverlay&&window.FlowModelCfd50)window.FLOWCFDLM=FlowOverlay({...flowCommon,key:"flowcfdlm",cfg:CFG.flowCfdLm,Model:FlowModelCfd50.Model,name:"Opus 5.6: Lake Macquarie CFD 50 m",note:"Lake Macquarie · 3D airflow calculation at 50 m · accuracy not proven yet · off by default",
+if(CFG.flowCfdLm&&window.FlowOverlay&&window.FlowModelCfd50)window.FLOWCFDLM=FlowOverlay({...flowCommon,near:nearArea(CFG.flowCfdLm),key:"flowcfdlm",cfg:CFG.flowCfdLm,Model:FlowModelCfd50.Model,name:"Opus 5.6: Lake Macquarie CFD 50 m",note:"Lake Macquarie · 3D airflow calculation at 50 m · accuracy not proven yet · off by default",
   about:"A 3D airflow calculation (computational fluid dynamics) made for this map: 50 m cells, 40 levels, 16 wind directions, using ground height and land cover only. The live stations set the wind; the calculation says how the land changes it from place to place. Its accuracy is not proven. Hiding each of the 4 stations in turn, on under two days of readings (25 to 27 Dec 2026), the typical error was 3.1 kn and 31°, about level with a simple estimate from the nearest stations (2.9 kn and 29°). It read about 3 kn low at Nobbys and Norah Head, so exposed headlands are probably shown too light. The calculation still changes as its cells get finer, most in winds from west to north-north-west. It assumes breezy, settled conditions, so light airs and sea breezes are weak spots. Over land it shows what a mast on open ground would read. It is a beta model, not a forecast and not a measurement: do not rely on it for safety. Land cover: ESA WorldCover 2021, CC BY 4.0."});
-if(CFG.flowCfdCorio&&window.FlowOverlay&&window.FlowModelCfd50)window.FLOWCFDCORIO=FlowOverlay({...flowCommon,key:"flowcfdcorio",cfg:CFG.flowCfdCorio,Model:FlowModelCfd50.Model,name:"Opus 5.6: Corio Bay CFD 50 m",note:"Corio Bay, Geelong to Portarlington · 3D airflow calculation at 50 m · reads low in strong wind · off by default",
+if(CFG.flowCfdCorio&&window.FlowOverlay&&window.FlowModelCfd50)window.FLOWCFDCORIO=FlowOverlay({...flowCommon,near:nearArea(CFG.flowCfdCorio),key:"flowcfdcorio",cfg:CFG.flowCfdCorio,Model:FlowModelCfd50.Model,name:"Opus 5.6: Corio Bay CFD 50 m",note:"Corio Bay, Geelong to Portarlington · 3D airflow calculation at 50 m · reads low in strong wind · off by default",
   about:"A 3D airflow calculation (computational fluid dynamics) made for this map: 50 m cells, 40 levels, 16 wind directions, using ground height and land cover only. The live stations set the wind; the calculation says how the land changes it from place to place. Tested on 3 days of readings (24 to 27 Dec 2026) by hiding each of the 7 stations in turn: typical error 2.5 kn and 10°. It is less accurate than Valley and Landfall, which also cover this bay, on the same readings. In stronger wind (12 kn and over) it is weaker than both and reads about 2.3 kn low. On the water it is about level with them. The calculation still changes as its cells get finer, most in westerlies. It assumes breezy, settled conditions, so light airs and sea breezes are weak spots. Over land it shows what a mast on open ground would read. It is a beta model, not a forecast and not a measurement: do not rely on it for safety. Land cover: ESA WorldCover 2021, CC BY 4.0."});
-if(CFG.flowCfdSyd&&window.FlowOverlay&&window.FlowModelCfd50)window.FLOWCFDSYD=FlowOverlay({...flowCommon,key:"flowcfdsyd",cfg:CFG.flowCfdSyd,Model:FlowModelCfd50.Model,name:"Opus 5.6: Sydney CFD 50 m",note:"Sydney Harbour, Botany Bay and the coast · 3D airflow calculation at 50 m · off by default",
+if(CFG.flowCfdSyd&&window.FlowOverlay&&window.FlowModelCfd50)window.FLOWCFDSYD=FlowOverlay({...flowCommon,near:nearArea(CFG.flowCfdSyd),key:"flowcfdsyd",cfg:CFG.flowCfdSyd,Model:FlowModelCfd50.Model,name:"Opus 5.6: Sydney CFD 50 m",note:"Sydney Harbour, Botany Bay and the coast · 3D airflow calculation at 50 m · off by default",
   about:"A 3D airflow calculation (computational fluid dynamics) made for this map: 50 m cells, 40 levels, 16 wind directions, using ground height, land cover and average building heights. The live stations set the wind; the calculation says how the land changes it from place to place. Tested on 2½ windy days of readings (25 to 27 Dec 2026) by hiding each of the 10 stations in turn: typical error 3.1 kn and 17°, against 3.9 kn and 18° for a simple estimate from the nearest stations. It was also better on the water and at 12 kn and over. With their own readings hidden, Wedding Cake West, Sydney Airport and Kurnell were each predicted about 3 to 4 kn too low, so exposed water far from a station may read low. Single towers are not modelled: do not trust it close to the city, such as Farm Cove and Darling Harbour. Port Hacking is at the edge of the map and less certain. The calculation still changes as its cells get finer, most in winds from south-west to north-north-west. It assumes breezy, settled conditions, so light airs, sea breezes and arriving southerly changes are weak spots. Over land it shows what a mast on open ground would read. It is a beta model, not a forecast and not a measurement: do not rely on it for safety. Land cover: ESA WorldCover 2021, CC BY 4.0. Building heights: GHSL GHS-BUILT-H R2023A, European Commission JRC, CC BY 4.0."});
 if(CFG.flowCombined&&window.FlowOverlay&&window.FlowModelCombined)window.FLOWCOMBINED=FlowOverlay({...flowCommon,key:"flowcombined",cfg:{...CFG.flowCombined,options:{...CFG.flowCombined.options,rules:CFG.flowLocal?CFG.flowLocal.options.rules:[]}},Model:FlowModelCombined.Model,...aheadBy,name:"Opus 5.6: Combined",note:"Derwent · now and 1 to 3 h ahead · the site's own Derwent models and local knowledge in one · off by default",
   about:"The site's own Derwent models in one: the average of two estimates of what the land does (the 50 m airflow calculation made for this map, and Valley), station blending from Valley, Ridgeline and Landfall, about a third of Landfall's own speed, and the local sailing knowledge of the western shore shadow and the bay funnels on top. John Garrow Light and the Hobart Port Tower report directions about 45° and 24° too far clockwise all year, so this model corrects them; their arrows on the map still show the raw reading. Tested on a week of every month for a year by hiding each station in turn: typical error 2.4 kn and 23°, the lowest of the Derwent models. In westerlies it was no better than the others. No outside wind model is used. No station stands in the shadow or the funnels, so those are observation, not measurement. The look-ahead is the same as Valley's. It is a beta model, not a forecast and not a measurement: do not rely on it for safety. Land cover: ESA WorldCover 2021, CC BY 4.0."});
@@ -405,22 +414,54 @@ window.DRIFT=DriftOverlay({...driftCommon,key:"drift",note:"Derwent · CSIRO TAS
 window.DRIFTWIND=DriftOverlay({...driftCommon,key:"driftwind",windMode:true,note:"Derwent · tidal + wind-driven current from live stations · BETA · off by default"});}
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const LIVE_KEYS=["tpw","bom","pv","lw","cwop","beacon"];   // shown as the single "Live wind stations" tick
-{const v=LIVE_KEYS.some(k=>saved[k]!==false);LIVE_KEYS.forEach(k=>saved[k]=v)}
+const WATER_KEYS=["tpc","tide"];   // current meters and tide gauges: one tick
+for(const g of [LIVE_KEYS,WATER_KEYS]){const v=g.some(k=>saved[k]!==false);g.forEach(k=>saved[k]=v)}
 const panel=$("#panel");
 {const on=FLOW_GROUPS.filter(g=>g.some(k=>saved[k])),last=on[on.length-1];   // a model starts in all its areas together; never two models at once
   FLOW_GROUPS.forEach(g=>g.forEach(k=>saved[k]=g===last))}
 for(const k in layers){const on=saved[k]===undefined?!FLOW_KEYS.includes(k)&&!DRIFT_KEYS.includes(k):saved[k];layers[k].on=on;if(on)layers[k].group.addTo(map);
   panel.insertAdjacentHTML("beforeend",`<label><input type="checkbox" data-k="${k}" ${on?"checked":""}> ${layers[k].label}</label><small id="i-${k}">${layers[k].note}</small>`)}
-for(const g of FLOW_GROUPS){const ks=g.filter(k=>layers[k]);if(ks.length<2)continue;   // one row per model: the first member's row stands for all of them
-  const first=panel.querySelector(`input[data-k="${ks[0]}"]`).closest("label");
-  const areas=ks.map(k=>{const a=AREAS_BY_ID(CFG[FLOW_CFG[k]].area);return a?a.name:""}).filter(Boolean);
-  first.lastChild.textContent=" "+layers[ks[0]].label.replace(/ \(beta\)$/," (beta)")+" · "+areas.join(" + ");
-  panel.querySelector("#i-"+ks[0]).textContent=areas.join(" and ")+" together · modelled from live stations and terrain · off by default";
-  for(const k of ks.slice(1)){const l=panel.querySelector(`input[data-k="${k}"]`).closest("label");l.style.display="none";panel.querySelector("#i-"+k).style.display="none"}}
 {const ks=LIVE_KEYS.filter(k=>layers[k]);if(ks.length){   // one tick for every live wind station; the sources are not listed separately
   const first=panel.querySelector(`input[data-k="${ks[0]}"]`).closest("label");first.lastChild.textContent=" Live wind stations";
   first.insertAdjacentHTML("afterend",`<small>Measured readings from all sources</small>`);
   for(const k of ks){if(k!==ks[0])panel.querySelector(`input[data-k="${k}"]`).closest("label").style.display="none";panel.querySelector("#i-"+k).style.display="none"}}}
+{const ks=WATER_KEYS.filter(k=>layers[k]);if(ks.length>1){
+  const lab=k=>panel.querySelector(`input[data-k="${k}"]`).closest("label");
+  lab(ks[0]).lastChild.textContent=" Currents and tide gauges";
+  for(const k of ks.slice(1)){lab(k).style.display="none";panel.querySelector("#i-"+k).style.display="none"}
+  panel.querySelector("#i-"+ks[0]).textContent="Measured · live"}}
+/* wind models: one tick for the 50 m 3D airflow everywhere, then a fold-out list per place (most accurate first on the Derwent) */
+const AIR="3D airflow 50 m";
+const MODEL_SECTIONS=[
+  {id:"derwent",name:"Derwent / Hobart",areas:["derwent"],rows:[
+    ["flowcombined","Opus 5.6: Combined","Closest to the stations in tests · now to +3 h"],
+    ["flow","Sonnet 5.5: Landfall","Small download · now only"],
+    ["flowown","Opus 5.6: Ridgeline","Ridges and land upwind · now to +3 h"],
+    ["flowcfd50","Opus 5.6: "+AIR,"Airflow calculation · now to +3 h"],
+    ["flowopus","Opus 5.6: Valley","Terrain, cliffs and hills · now to +3 h"],
+    ["flowlocal","Opus 5.6: Local Knowledge","Valley plus westerly shadow and funnels"],
+    ["flowremarkable","Opus 4.6: Remarkable","Valley blended with Nornir CFD"],
+    ["flowcfd","CFD Nowcast","Nornir CFD only · least accurate in tests"]],
+   extra:["drift","driftwind"]},
+  {id:"port-phillip",name:"Port Phillip and Corio Bay",areas:["port-phillip","corio"],rows:[
+    ["flowppb","Opus 5.6: Valley","Both bays · terrain and land crossed"],
+    ["flowpps","Sonnet 5.5: Landfall","Both bays · land upwind"],
+    ["flowcfdcorio","Opus 5.6: "+AIR,"Corio Bay only"]]},
+  {id:"sydney",name:"Sydney Harbour",areas:["sydney"],rows:[["flowcfdsyd","Opus 5.6: "+AIR,"Harbour and Botany Bay"]]},
+  {id:"lake-macquarie",name:"Lake Macquarie",areas:["lake-macquarie"],rows:[["flowcfdlm","Opus 5.6: "+AIR,"Airflow calculation"]]}];
+{const row=k=>{const i=panel.querySelector(`input[data-k="${k}"]`);return i?[i.closest("label"),panel.querySelector("#i-"+k)]:null};
+  const air=["flowcfd50","flowcfdlm","flowcfdcorio","flowcfdsyd"].filter(k=>layers[k]);
+  panel.insertAdjacentHTML("beforeend",`<div class="mhead">Wind models <span>beta · one at a time</span></div>`+(air.length?`<label><input type="checkbox" id="airAll" ${layers[air[0]].on?"checked":""}> ${AIR}, everywhere</label><small>${air.map(k=>AREAS_BY_ID(CFG[FLOW_CFG[k]].area).name).join(" · ")}</small>`:""));
+  for(const sec of MODEL_SECTIONS){
+    const d=document.createElement("details");d.className="msec";d.dataset.areas=sec.areas.join(" ");d.innerHTML=`<summary>${sec.name}<em></em></summary>`;
+    for(const [k,name,note] of sec.rows){const r=row(k);if(!r)continue;r[0].lastChild.textContent=" "+name;r[1].textContent=note;d.append(...r)}
+    const ex=(sec.extra||[]).filter(k=>row(k));if(ex.length){d.insertAdjacentHTML("beforeend",`<b class="msub">Tidal current</b>`);for(const k of ex)d.append(...row(k))}
+    if(d.querySelector("input"))panel.append(d)}
+}
+function markSections(){   // name the model that is on beside its place, so a folded list still shows it
+  for(const d of panel.querySelectorAll(".msec")){const n=d.querySelectorAll("input:checked").length;d.querySelector("em").textContent=n?"on":""}
+  const a=$("#airAll");if(a)a.checked=!!(layers.flowcfd50&&layers.flowcfd50.on)}
+function openSection(id){for(const d of panel.querySelectorAll(".msec"))d.open=d.dataset.areas.split(" ").includes(id);markSections()}
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b style="font-size:13px">Daily logs</b><br><select id="logDay" style="font-size:14px;margin-top:4px"><option>loading…</option></select> <a id="logLink" href="#" target="_blank" rel="noopener" style="font-size:13px;color:#1e6fe0;font-weight:600">CSV ↗</a></div>`);
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:11px;color:#666;max-width:250px">Cookies only remember your area and favourite. Visits are counted by rough location (country, region, city), never by IP address.</div>`);
 if(SIBLINGS.length)panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:13px">${SIBLINGS.map(x=>`<div><a href="${x.url}" style="color:#1e6fe0;font-weight:600">${x.name} ↗</a></div>`).join("")}</div>`);
@@ -432,15 +473,17 @@ function flowBars(){   // when a model runs in two areas, show the control bar o
     for(const k of on){const b=document.querySelector(`.flowbar[data-k="${k}"]`);if(b)b.classList.toggle("far",k!==best)}}}
 map.on("moveend",flowBars);
 flowBars();
-panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").href="data/log/"+e.target.value+".csv";return}const k=e.target.dataset.k;if(!k)return;
+panel.addEventListener("change",e=>{if(e.target.id==="logDay"){$("#logLink").href="data/log/"+e.target.value+".csv";return}if(e.target.id==="airAll"){const b=panel.querySelector('input[data-k="flowcfd50"]');b.checked=e.target.checked;b.dispatchEvent(new Event("change",{bubbles:true}));return}
+  const k=e.target.dataset.k;if(!k)return;
   const setOn=(x,v)=>{if(!layers[x])return;layers[x].on=v;panel.querySelector(`input[data-k="${x}"]`).checked=v;v?layers[x].group.addTo(map):map.removeLayer(layers[x].group)};
-  if(LIVE_KEYS.includes(k)){LIVE_KEYS.forEach(x=>setOn(x,e.target.checked));localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast();return}
-  if(DRIFT_KEYS.includes(k)){if(e.target.checked)for(const o of DRIFT_KEYS)if(o!==k)setOn(o,false);setOn(k,e.target.checked);localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast();return}
+  const whole=[LIVE_KEYS,WATER_KEYS].find(g=>g.includes(k));
+  if(whole){whole.forEach(x=>setOn(x,e.target.checked));localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast();return}
+  if(DRIFT_KEYS.includes(k)){if(e.target.checked)for(const o of DRIFT_KEYS)if(o!==k)setOn(o,false);setOn(k,e.target.checked);markSections();localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast();return}
   const grp=FLOW_GROUPS.find(g=>g.includes(k));
   if(grp){if(e.target.checked)for(const o of FLOW_KEYS)if(!grp.includes(o))setOn(o,false);grp.forEach(x=>setOn(x,e.target.checked));flowBars()}
   else{layers[k].on=e.target.checked;
   e.target.checked?layers[k].group.addTo(map):map.removeLayer(layers[k].group)}
-  localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));drawPast()});
+  localStorage.setItem("layers-"+CFG.slug,JSON.stringify(Object.fromEntries(Object.keys(layers).map(x=>[x,layers[x].on]))));markSections();drawPast()});
 $("#layersBtn").onclick=e=>{e.stopPropagation();panel.classList.toggle("open")};
 $("#refresh").onclick=()=>loadAll();
 window.lwm={map,CFG,layers};   // for the marker-accuracy check in the add-area skill
@@ -457,7 +500,7 @@ function renderAreaMenu(){
     +`<div class="foot">★ favourite opens by default; otherwise the last area you viewed. Saved in a cookie on this device.</div>`;
 }
 function setArea(id,instant){
-  const a=areaOf(id);curArea=a?id:"all";
+  const a=areaOf(id);curArea=a?id:"all";openSection(curArea);
   const v=a?{c:a.center,z:a.zoom}:{c:CFG.center,z:CFG.zoom};
   if(instant)map.setView(v.c,v.z,{animate:false});else map.flyTo(v.c,v.z,{duration:1.2});
   $("#areaName").textContent=a?a.name:"All areas";document.title=(a?a.name+" · ":"")+CFG.name;
@@ -477,7 +520,15 @@ function visit(type){try{const u=CFG.visitLog;if(!u||navigator.doNotTrack==="1"|
 {const h=location.hash.slice(1),first=[h,ck.get("lwm_fav"),ck.get("lwm_last")].find(x=>x&&(x==="all"||areaOf(x)))||"all";
  setArea(first,true);visit("visit")}
 
-const setInfo=(k,t)=>{$("#i-"+k).textContent=t};
+const waterInfo={};   // currents and tide gauges share one short line: the older of the two ages, or what is missing
+const setInfo=(k,t)=>{
+  if(!WATER_KEYS.includes(k)){$("#i-"+k).textContent=t;return}
+  waterInfo[k]=t;
+  const got=WATER_KEYS.filter(x=>waterInfo[x]), bad=got.filter(x=>!waterInfo[x].startsWith("Measured"));
+  const mins=t=>{const m=/(\d+) (min|h) ago$/.exec(t);return m?m[1]*(m[2]==="h"?60:1):/just now$/.test(t)?0:1e9};
+  const old=got.filter(x=>!bad.includes(x)).sort((a,b)=>mins(waterInfo[b])-mins(waterInfo[a]))[0];
+  const line=[old?"Measured · "+waterInfo[old].split(" · ").pop():"",...bad.map(x=>(x==="tide"?"Tide gauges":"Currents")+" not available")].filter(Boolean).join(" · ");
+  for(const x of WATER_KEYS){const el=$("#i-"+x);if(el)el.textContent=line}};
 function addLoc(k,loc,stale,ring){
   if(["bom","pv","lw","tpw","cwop","beacon"].includes(k)&&!loc.cur)HOBS[k+"|"+loc.name]={k,loc};
   if(["bom","pv","lw","tpw","cwop","beacon"].includes(k)&&!loc.cur&&loc.kn!=null&&loc.dir!=null)FLOWOBS[loc.name]={name:loc.name,lat:loc.lat,lon:loc.lon,kn:loc.kn,dir:loc.dir,time:loc.time,stale:!!stale};
