@@ -104,6 +104,21 @@ Hidden-station test, readings to 27 Dec 2026 01:47 UTC, last 3 days, speed RMSE 
 - **Lake Macquarie is unproven**: under two days of readings, no better than inverse distance, about 3 kn low at Nobbys and Norah Head. Test it again when there are a few weeks.
 - Checks: all 16 directions finished and settled to within 1.0% (Lake Macquarie) and 0.7% (Corio); no wind above 1.52 x open water. **Failed: grid size in every direction** (100 to 50 m still changed the 10 m wind by 9 to 26% and 5 to 12%, more than 200 to 100 m did), and the leftover mass error is at or over the 8% limit in one direction for Lake Macquarie (22.5°) and two for Corio (22.5° and 112.5°).
 
+### Opus 5.6: Sydney CFD 50 m
+Layers, "Wind flow · Opus 5.6: Sydney CFD 50 m (beta)". The same model file and calculation as Derwent CFD 50 m, with `data/cfd-sydney-50m.json` (3.5 MB, 2.6 MB zipped, read only when switched on): 36 x 42 km, Narrabeen to Cronulla and west to Olympic Park. No outside wind model, no sensor corrections, no look-ahead.
+- Built-up land takes its roughness from mean building height (GHSL GHS-BUILT-H AGBH R2023A, 2018, 100 m, European Commission JRC, CC BY 4.0): 0.5 x height^0.7, 0.03 to 2.5 m. In an 8-direction trial this scored 4.10 kn against 4.17 with one value for all built-up land, better on all nine days. Single towers are not modelled.
+
+Hidden-station test, 24 Dec 18:00 to 27 Dec 09:30 UTC 2026 (air type and building heights chosen on 19 to 24 Dec), speed RMSE in kn (mean error in brackets):
+
+| | Readings | Inverse distance | Same blending, no land effect | Sydney CFD 50 m |
+|---|---|---|---|---|
+| All 10 stations | 1223 | 5.19 (3.85) | 4.85 (3.38) | **4.23 (3.05)** |
+| Water and shore stations | 771 | 4.77 | 4.15 | **3.94** |
+| Average wind 12 kn and over | 400 | 7.87 | 7.57 | **6.49** |
+
+- Only 8.5 windy days of readings: test again when there are more. Hidden, Wedding Cake West was predicted 4.2 kn too low, Sydney Airport 3.8 and Kurnell 3.4.
+- Checks: all 16 directions finished and settled to within 1.1%; no wind above 1.46 x open water. **Failed: grid size in every direction** (100 to 50 m still changed the 10 m wind by 10 to 26%, more than 200 to 100 m did), and the leftover mass error is at or over the 8% limit in two directions (202.5° and 292.5°).
+
 ### Opus 5.6: Combined
 Layers, "Wind flow · Opus 5.6: Combined (beta)". `flow-model-combined.js`. No outside wind model or CFD data is used: only this site's own models, terrain, land cover and live stations. Sensor corrections as above; land effect = geometric mean of the 50 m CFD (evened out over about 600 m) and Valley, half each; stations count for less across a ridge (Ridgeline) or from water to land (Landfall); 35% of the speed is Landfall's, fading out between 300 and 700 m height; then the Local Knowledge rules, read from `flowLocal.options.rules` so there is one copy.
 
