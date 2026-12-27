@@ -94,11 +94,11 @@ body.sheet-open .drift-bar{display:none}
     else surgeMetre = 0;
   }
 
-  // River outflow counts only when Macquarie Plains (above the tide) is high: see scripts/fetch-river.py.
+  // River outflow counts only when the river below Meadowbank Dam (above the tide) is high: see scripts/fetch-river.py.
   // RIVER_KN is [height m, extra down-river speed kn at the Tasman Bridge], measured in the top 4 m at the three
   // current meters, 2019-2026 (few days above 3 m). Direction and spread follow the model's steady pattern
   // (data.u[o], data.v[o]), which is RIVER_REF kn at the Bridge.
-  const RIVER_KN = [[2.0, 0.2], [2.4, 0.35], [3.3, 0.5], [5.1, 0.75]], RIVER_REF = 0.28;
+  const RIVER_KN = [[3.4, 0.2], [3.9, 0.35], [5.1, 0.5], [6.7, 0.75]], RIVER_REF = 0.28;
   let riverScale = 0, riverText = "";
 
   function riverSpeed(h) {
@@ -113,7 +113,7 @@ body.sheet-open .drift-bar{display:none}
   function updateRiver(rv) {
     riverScale = 0; riverText = "";
     if (!rv || rv.height24 == null || Date.now() - Date.parse(rv.updated) > 24 * 3600e3) return;
-    const at = `Macquarie Plains ${rv.height24.toFixed(2)} m`;
+    const at = `River below Meadowbank Dam ${rv.height24.toFixed(2)} m`;
     if (rv.on) {
       const kn = riverSpeed(rv.height24);
       riverScale = kn / RIVER_REF;
@@ -228,7 +228,7 @@ body.sheet-open .drift-bar{display:none}
         <span><i style="background:#a00f3c"></i>3+ kn</span>
         <span>Arrows show direction water flows</span>
       </div>
-      <div class="note">Source: CSIRO TASSE Storm Bay model (CC BY 4.0). Tidal harmonics${isWind ? " + wind response" : ""} with an air-pressure correction. River outflow is added only when the BOM Macquarie Plains gauge reaches 2 m. The top few metres usually drift down-river a little more than shown.</div>`;
+      <div class="note">Source: CSIRO TASSE Storm Bay model (CC BY 4.0). Tidal harmonics${isWind ? " + wind response" : ""} with an air-pressure correction. River outflow is added only when the BOM gauge below Meadowbank Dam reaches 3.4 m. The top few metres usually drift down-river a little more than shown.</div>`;
     dock.appendChild(bar);
 
     // remove any old drift-tray from a previous version
