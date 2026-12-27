@@ -88,6 +88,22 @@ Layers, "Wind flow · Opus 5.6: Derwent CFD 50 m (beta)". `flow-model-cfd50.js` 
 - Checks: every direction settled to within 1.4%; no wind above 2.6 x open water; a smooth test ridge gave the textbook speed-up. **One check failed, grid size: 100 to 50 m still changed the 10 m wind by 12 to 31%, more than 200 to 100 m did (9 to 13% in the four directions compared). It is largest from south-west through north, so westerlies are its least certain directions.**
 - `options.fix` turns two sensors before use: John Garrow Light reads about 45 degrees too far clockwise and Hobart Port Tower about 24, in every month of Dec 2025 to Dec 2026. Fitted on days 1-21 and 29-31 of each month. The arrows on the map still show the raw reading. If a sensor is re-aligned, remove its entry (in `flowCombined` too).
 
+### Opus 5.6: Lake Macquarie CFD 50 m and Corio Bay CFD 50 m
+Layers, "Wind flow · Opus 5.6: Lake Macquarie CFD 50 m (beta)" and "… Corio Bay CFD 50 m (beta)". The same model file and the same calculation as Derwent CFD 50 m, with `data/cfd-lake-macquarie-50m.json` (3.9 MB, 3.0 MB zipped; 39 x 45 km) and `data/cfd-corio-50m.json` (2.4 MB, 1.8 MB zipped; 45 x 39 km, Geelong to Portarlington), each read only when switched on. No outside wind model, no sensor corrections, no look-ahead (the look-ahead was trained on the Derwent only).
+
+Hidden-station test, readings to 27 Dec 2026 01:47 UTC, last 3 days, speed RMSE in kn (mean error in brackets):
+
+| | Readings | Inverse distance | CFD 50 m | Valley | Landfall |
+|---|---|---|---|---|---|
+| Corio, 7 stations | 790 | 3.45 (2.44) | 3.13 (2.46) | 2.78 | 2.95 |
+| Corio, water stations only | 298 | 2.23 | 2.07 | 2.18 | 2.05 |
+| Corio, 12 kn and over, all 7 days | 1002 | 3.52 | **3.75** | 3.26 | 2.99 |
+| Lake Macquarie, 4 stations | 201 | 4.11 (2.90) | 4.18 (3.05) | - | - |
+
+- **Corio is less accurate than Valley and Landfall**, which cover the same water, and reads about 2.3 kn low at 12 kn and over. The land is mostly flat, so finer cells add little.
+- **Lake Macquarie is unproven**: under two days of readings, no better than inverse distance, about 3 kn low at Nobbys and Norah Head. Test it again when there are a few weeks.
+- Checks: all 16 directions finished and settled to within 1.0% (Lake Macquarie) and 0.7% (Corio); no wind above 1.52 x open water. **Failed: grid size in every direction** (100 to 50 m still changed the 10 m wind by 9 to 26% and 5 to 12%, more than 200 to 100 m did), and the leftover mass error is at or over the 8% limit in one direction for Lake Macquarie (22.5°) and two for Corio (22.5° and 112.5°).
+
 ### Opus 5.6: Combined
 Layers, "Wind flow · Opus 5.6: Combined (beta)". `flow-model-combined.js`. No outside wind model or CFD data is used: only this site's own models, terrain, land cover and live stations. Sensor corrections as above; land effect = geometric mean of the 50 m CFD (evened out over about 600 m) and Valley, half each; stations count for less across a ridge (Ridgeline) or from water to land (Landfall); 35% of the speed is Landfall's, fading out between 300 and 700 m height; then the Local Knowledge rules, read from `flowLocal.options.rules` so there is one copy.
 
