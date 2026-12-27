@@ -335,7 +335,7 @@ if(CFG.cwop&&CFG.cwop.stations.length)addLayer("cwop","CWOP citizen stations","M
 if(CFG.beacon)addLayer("beacon","RGYC No. 10 Beacon","Measured · club display, read by our Action");
 if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
 if(HAS_TIDE)addLayer("tide","Tide gauges","Measured · live");
-const DRIFT_KEYS=["drift","driftwind","waterppb","waterppbw"];
+const DRIFT_KEYS=["drift","driftwind","waterppb","waterppbw","waterpd","waterpdw"];
 const HOBS={};   // every measured wind station drawn on the map (for the scroll-back history)
 const FLOWOBS={};   // latest measured wind readings, used by the (beta) wind-flow overlay
 let lastUpdated="";
@@ -415,7 +415,11 @@ window.DRIFT=DriftOverlay({...driftCommon,key:"drift",note:"Derwent · CSIRO TAS
 window.DRIFTWIND=DriftOverlay({...driftCommon,key:"driftwind",windMode:true,note:"Derwent · tidal + wind-driven current from live stations · BETA · off by default"});
 if(window.WaterCfdOverlay){const water={...driftCommon,files:["data/water-port-phillip.json","data/water-corio-bay.json"],about:"A calculation of the water flow made for this map, not a measurement and not a forecast. Speeds are averages over the depth, so the surface can run faster. Checked at four tide gauges it was not tuned on: the main tide is within 6% in height and about 4 to 13 minutes late. At The Rip, slack water is within about 17 minutes of the Bureau of Meteorology table, but the peak speeds read about a quarter too low: expect more current at the Heads than shown. No current readings were found inside the bay, so speeds there are untested, and so is the wind-driven part. River flow, surge and waves are not included. Seabed: Geoscience Australia, AusBathyTopo 30 m, CC BY 4.0. Tides: Bureau of Meteorology gauges through GESLA-4."};
 window.WATERPPB=WaterCfdOverlay({...water,key:"waterppb",title:"Tidal current · Port Phillip",source:"Own flow calculation (Opus 5.6) · tide only · not for navigation",note:"The bay, the Heads and Corio Bay · 3 h back and ahead · BETA · off by default"});
-window.WATERPPBW=WaterCfdOverlay({...water,key:"waterppbw",windMode:true,title:"Tide + wind current · Port Phillip",source:"Own flow calculation (Opus 5.6) · tide and live wind · not for navigation",note:"As above, plus the current a steady wind drives, from live stations · BETA · off by default"});}}
+window.WATERPPBW=WaterCfdOverlay({...water,key:"waterppbw",windMode:true,title:"Tide + wind current · Port Phillip",source:"Own flow calculation (Opus 5.6) · tide and live wind · not for navigation",note:"As above, plus the current a steady wind drives, from live stations · BETA · off by default"});
+const pd={...driftCommon,files:[{url:"data/water-port-dalrymple.json",box:[-41.5,-41.0,146.6,147.3],tides:[{name:"Low Head",lat:-41.06,lon:146.79,from:"eta"},{name:"Bell Bay",lat:-41.14,lon:146.87,from:"etaPlaces.Bell Bay"},{name:"Launceston",lat:-41.43,lon:147.13,from:"etaPlaces.Launceston"}]}],
+  about:"A calculation of the water flow made for this map, not a measurement and not a forecast. Water levels at five places, on months it was not tuned on, had a typical error of 0.10 m. No current measurements were found in the Tamar, so the speeds, and the wind-driven part, are untested. They are least certain in the narrow river above Batman Bridge. Speeds are averages from surface to bed, so the surface can run faster. River floods are not included. Depths: seabed contours from theLIST © State of Tasmania; Geoscience Australia AusBathyTopo Bass Strait 30 m 2022 and DEA Intertidal, CC BY 4.0; certain material reproduced under licence by permission of the Australian Hydrographic Service. Tides: TasPorts, Bureau of Meteorology gauges through GESLA, University of Tasmania."};
+window.WATERPD=WaterCfdOverlay({...pd,key:"waterpd",title:"Tidal current · Port Dalrymple",source:"Own flow calculation (Opus 5.6) · tide only · not for navigation",note:"Tamar, Low Head to Launceston · 3 h back and ahead · BETA · off by default"});
+window.WATERPDW=WaterCfdOverlay({...pd,key:"waterpdw",windMode:true,title:"Tide + wind current · Port Dalrymple",source:"Own flow calculation (Opus 5.6) · tide and live wind · not for navigation",note:"As above, plus the wind-driven current (untested) · BETA · off by default"});}}
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const LIVE_KEYS=["tpw","bom","pv","lw","cwop","beacon"];   // shown as the single "Live wind stations" tick
 const WATER_KEYS=["tpc","tide"];   // current meters and tide gauges: one tick
@@ -453,7 +457,8 @@ const MODEL_SECTIONS=[
     ["flowcfdcorio","Opus 5.6: "+AIR,"Corio Bay only"]],
    extra:["waterppb","waterppbw"]},
   {id:"sydney",name:"Sydney Harbour",areas:["sydney"],rows:[["flowcfdsyd","Opus 5.6: "+AIR,"Harbour and Botany Bay"]]},
-  {id:"lake-macquarie",name:"Lake Macquarie",areas:["lake-macquarie"],rows:[["flowcfdlm","Opus 5.6: "+AIR,"Airflow calculation"]]}];
+  {id:"lake-macquarie",name:"Lake Macquarie",areas:["lake-macquarie"],rows:[["flowcfdlm","Opus 5.6: "+AIR,"Airflow calculation"]]},
+  {id:"port-dalrymple",name:"Port Dalrymple (Tamar)",areas:["port-dalrymple"],rows:[],extra:["waterpd","waterpdw"]}];
 {const row=k=>{const i=panel.querySelector(`input[data-k="${k}"]`);return i?[i.closest("label"),panel.querySelector("#i-"+k)]:null};
   const air=["flowcfd50","flowcfdlm","flowcfdcorio","flowcfdsyd"].filter(k=>layers[k]);
   panel.insertAdjacentHTML("beforeend",`<div class="mhead">Wind models <span>beta · one at a time</span></div>`+(air.length?`<label><input type="checkbox" id="airAll" ${layers[air[0]].on?"checked":""}> ${AIR}, everywhere</label><small>${air.map(k=>AREAS_BY_ID(CFG[FLOW_CFG[k]].area).name).join(" · ")}</small>`:""));
@@ -725,7 +730,7 @@ async function loadAll(){
   res.forEach(r=>{if(r.status==="rejected")console.warn("source failed:",r.reason)});
   lastUpdated="updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
   $("#status").textContent="Updated "+lastUpdated.slice(8);
-  if(window.WATERPPBW)window.WATERPPBW.draw();if(window.FLOW)window.FLOW.refresh();if(window.FLOWOPUS)window.FLOWOPUS.refresh();if(window.FLOWOWN)window.FLOWOWN.refresh();if(window.FLOWLOCAL)window.FLOWLOCAL.refresh();if(window.FLOWREMARKABLE)window.FLOWREMARKABLE.refresh();if(window.FLOWCFD)window.FLOWCFD.refresh();if(window.FLOWCFD50)window.FLOWCFD50.refresh();if(window.FLOWCFDLM)window.FLOWCFDLM.refresh();if(window.FLOWCFDCORIO)window.FLOWCFDCORIO.refresh();if(window.FLOWCFDSYD)window.FLOWCFDSYD.refresh();if(window.FLOWCOMBINED)window.FLOWCOMBINED.refresh();if(window.FLOWPPB)window.FLOWPPB.refresh();if(window.FLOWPPS)window.FLOWPPS.refresh();
+  if(window.WATERPPBW)window.WATERPPBW.draw();if(window.WATERPDW)window.WATERPDW.draw();if(window.FLOW)window.FLOW.refresh();if(window.FLOWOPUS)window.FLOWOPUS.refresh();if(window.FLOWOWN)window.FLOWOWN.refresh();if(window.FLOWLOCAL)window.FLOWLOCAL.refresh();if(window.FLOWREMARKABLE)window.FLOWREMARKABLE.refresh();if(window.FLOWCFD)window.FLOWCFD.refresh();if(window.FLOWCFD50)window.FLOWCFD50.refresh();if(window.FLOWCFDLM)window.FLOWCFDLM.refresh();if(window.FLOWCFDCORIO)window.FLOWCFDCORIO.refresh();if(window.FLOWCFDSYD)window.FLOWCFDSYD.refresh();if(window.FLOWCOMBINED)window.FLOWCOMBINED.refresh();if(window.FLOWPPB)window.FLOWPPB.refresh();if(window.FLOWPPS)window.FLOWPPS.refresh();
 }
 loadAll();setInterval(loadAll,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll()});

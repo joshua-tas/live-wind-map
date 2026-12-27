@@ -208,6 +208,16 @@ Layers, "Wind flow · Port Phillip · Opus 5.6: Valley (beta)", off by default. 
 - Same fields as `data/tidal-derwent.json`, plus `useMean` (keep the first, steady number), `wdir` (current added by a steady 20 kn wind from 8 directions), `lev` (drawing order), `tides` (places for the tide graph) and `box` (area whose stations give the wind).
 - Credits: seabed AusBathyTopo Bass Strait 30 m 2022, Geoscience Australia, CC BY 4.0; tides from Bureau of Meteorology gauges through GESLA-4.
 
+## Water flow, Port Dalrymple and the Tamar (beta)
+`water-cfd-overlay.js` also draws `data/water-port-dalrymple.json` (Low Head to Launceston, 50 m cells) as two layers, off by default: tide only, and tide plus live wind. The data come from our own depth-averaged flow calculation, tuned on April 2018 water levels.
+
+- Water levels, June to August 2018, five places: typical error 0.10 m, against 0.17 m for delaying and scaling the Low Head tide. This was a second look at those months, after a timing fault was fixed. Main tide height within 3.3%, timing within 8 minutes.
+- **Current speeds are not measured or tested**, nor is the wind-driven part. Fastest about 4 to 4.5 kn at Batman Bridge on a spring tide.
+- One check narrowly failed: above Batman Bridge, halving the cell size changed speeds by 10.1% on average (pass mark 10%).
+- Bed roughness in the lower river is high, and depths near Launceston were increased up to twofold to match the measured tides. River floods are left out.
+- `etaPlaces` holds the tide at Bell Bay and Launceston; `eta` is Low Head. `wr` is the current added per m/s of wind.
+- Credits: seabed contours from theLIST © State of Tasmania; AusBathyTopo Bass Strait 30 m 2022, Geoscience Australia, and DEA Intertidal, CC BY 4.0; certain material reproduced under licence by permission of the Australian Hydrographic Service; tides from TasPorts, Bureau of Meteorology gauges through GESLA, and University of Tasmania loggers.
+
 ## History bar (scroll back 3 days)
 The **History** button (top right) opens a bar at the bottom of the page: slider, ◀ ▶ to step between each recorded time point (5-minute steps with at least 3 stations reporting), a play button and a Live button. The station arrows are redrawn from `data/recent.json` for the chosen time. Current meters and the tide gauge are hidden while looking at the past (they are not in the history). The wind-flow overlays use the same bar (it opens by itself while an overlay is on) so both always show the same time.
 
