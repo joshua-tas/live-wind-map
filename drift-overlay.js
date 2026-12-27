@@ -7,16 +7,19 @@
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
   const KN = 1.943844; // m/s to knots
 
-  // current colour ramp: 0–3 kn
-  const CUR_STOPS = [[0,[120,200,210,0.45]],[0.1,[90,195,200,0.55]],[0.3,[50,165,175,0.7]],[0.6,[30,120,185,0.8]],[1,[25,70,170,0.85]],[1.5,[40,40,155,0.9]],[2,[80,30,140,0.92]],[2.5,[130,15,100,0.95]],[3,[160,0,60,0.95]]];
+  // current colour ramp: the site's wind colours, scaled so that red is 4 kn (the wind's red is 25 kn)
+  const WIND = [[0,[150,30,200]],[5,[50,60,255]],[10,[70,190,40]],[15,[225,225,30]],[20,[255,150,20]],[25,[255,25,10]],[30,[185,0,0]],[45,[65,0,0]],[50,[125,125,125]]];
+  const CUR_STOPS = WIND.map(([kn, c]) => [kn * 4 / 25, c]);
   function curColour(kn) {
     if (kn <= CUR_STOPS[0][0]) return CUR_STOPS[0][1];
     for (let i = 1; i < CUR_STOPS.length; i++) if (kn <= CUR_STOPS[i][0]) {
       const a = CUR_STOPS[i-1], b = CUR_STOPS[i], t = (kn - a[0]) / (b[0] - a[0]);
-      return a[1].map((v, k) => Math.round((v + (b[1][k] - v) * t) * 100) / 100);
+      return a[1].map((v, k) => Math.round(v + (b[1][k] - v) * t));
     }
     return CUR_STOPS[CUR_STOPS.length - 1][1];
   }
+  const KEY_MAX = 5; // kn at the right end of the colour key
+  const KEY_CSS = "linear-gradient(90deg," + [0, 0.8, 1.6, 2.4, 3.2, 4, 5].map((kn) => `rgb(${curColour(kn)}) ${kn / KEY_MAX * 100}%`).join(",") + ")";
 
   const CSS = `
 .drift-bar{background:#ffffffe8;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
@@ -37,10 +40,15 @@ body.sheet-open .drift-bar{display:none}
 .drift-bar .fb-ahead{display:flex;gap:4px;margin-top:4px}
 .drift-bar .fb-ahead button{flex:1;font-size:12px;border:1px solid #116466;color:#116466;padding:2px 4px;min-width:0;min-height:30px}
 .drift-bar .fb-ahead button.on{background:#116466;color:#fff}
-.drift-bar .leg{display:flex;gap:8px;font-size:10.5px;color:#555;margin-top:4px;flex-wrap:wrap}
-.drift-bar .leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:3px;border-radius:2px}
+.drift-bar .cur-key{margin-top:6px;font-size:10.5px;color:#555}
+.drift-bar .cur-key i{display:block;height:8px;border-radius:4px;margin:0 8px}
+.drift-bar .cur-key div{position:relative;height:13px;margin:0 8px}
+.drift-bar .cur-key div span{position:absolute;transform:translateX(-50%)}
+.drift-bar .cur-key p{margin:1px 0 0}
+.drift-bar .shrink{border:1px solid #116466;color:#116466;font-size:12px;min-height:30px;white-space:nowrap}
+.drift-bar.small>.sub,.drift-bar.small .obs-info,.drift-bar.small .tide-leg,.drift-bar.small .note{display:none}
 .drift-bar .tide-graph{margin-top:6px}
-.drift-bar .tide-graph svg{display:block;width:100%;height:80px}
+.drift-bar .tide-graph svg{display:block;width:100%;height:100px}
 .drift-bar .tide-leg{display:flex;gap:8px;font-size:10px;color:#555;flex-wrap:wrap;margin-top:2px}
 .drift-bar .tide-leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:3px;border-radius:2px}
 .drift-bar .obs-info{font-size:11px;color:#116466;margin-top:3px;font-weight:600}
@@ -204,7 +212,7 @@ body.sheet-open .drift-bar{display:none}
     const bar = document.createElement("div");
     bar.className = "drift-bar";
     bar.innerHTML = `
-      <div class="r1"><b>${TITLE}</b><span class="fl-beta">BETA</span></div>
+      <div class="r1"><b>${TITLE}</b><span class="fl-beta">BETA</span><button type="button" class="shrink"></button></div>
       <div class="sub">${isWind ? "CSIRO Storm Bay tidal harmonics + wind-driven current from live readings" : "CSIRO Storm Bay tidal harmonics (8 constituents) · calibrated with live current meters · not for navigation"}</div>
       <div class="fb-ahead">
         <button data-h="-3">-3 h</button>
@@ -220,13 +228,9 @@ body.sheet-open .drift-bar{display:none}
       <div class="tide-graph"><svg></svg>
         <div class="tide-leg"><span><i style="border-top:1.5px dashed #999;background:none"></i>Predicted (MSL)</span><span><i style="background:#e55;height:1px"></i>Now</span><span style="margin-left:auto">metres above MSL</span></div>
       </div>
-      <div class="leg">
-        <span><i style="background:#50a5af"></i>< 0.3 kn</span>
-        <span><i style="background:#1e78b9"></i>0.6 kn</span>
-        <span><i style="background:#2828ab"></i>1.5 kn</span>
-        <span><i style="background:#501e8c"></i>2 kn</span>
-        <span><i style="background:#a00f3c"></i>3+ kn</span>
-        <span>Arrows show direction water flows</span>
+      <div class="cur-key"><i style="background:${KEY_CSS}"></i>
+        <div>${[0, 1, 2, 3, 4].map((kn) => `<span style="left:${kn / KEY_MAX * 100}%">${kn}</span>`).join("")}<span style="left:100%">kn</span></div>
+        <p>Water speed · arrows show the direction it flows</p>
       </div>
       <div class="note">Source: CSIRO TASSE Storm Bay model (CC BY 4.0). Tidal harmonics${isWind ? " + wind response" : ""} with an air-pressure correction. River outflow is added only when the BOM gauge below Meadowbank Dam reaches 3.4 m. The top few metres usually drift down-river a little more than shown.</div>`;
     dock.appendChild(bar);
@@ -234,6 +238,24 @@ body.sheet-open .drift-bar{display:none}
     // remove any old drift-tray from a previous version
     const oldTray = document.getElementById("drift-tray");
     if (oldTray) oldTray.remove();
+
+    // shrink to the time buttons and tide graph; remembered on this device
+    const shrinkBtn = bar.querySelector(".shrink");
+    function setSmall(on) {
+      bar.classList.toggle("small", on);
+      shrinkBtn.textContent = on ? "More ▴" : "Shrink ▾";
+      shrinkBtn.setAttribute("aria-expanded", String(!on));
+    }
+    let small = false;
+    try { small = localStorage.getItem("drift-small") === "1"; } catch (e) { /* private browsing */ }
+    setSmall(small);
+    shrinkBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      small = !small;
+      setSmall(small);
+      try { localStorage.setItem("drift-small", small ? "1" : "0"); } catch (err) { /* ignore */ }
+      draw();
+    });
 
     // ahead buttons
     const aheadBtns = bar.querySelectorAll(".fb-ahead button");
@@ -327,13 +349,13 @@ body.sheet-open .drift-bar{display:none}
 
         const pt = map.latLngToLayerPoint([lat, lon]).subtract(topLeft);
         const dir = Math.atan2(u, v);
-        const rgba = curColour(spd);
+        const rgba = curColour(spd); // [r, g, b]
 
         ctx.save();
         ctx.translate(pt.x, pt.y);
         ctx.rotate(dir);
 
-        ctx.strokeStyle = `rgba(${rgba[0]},${rgba[1]},${rgba[2]},${rgba[3]})`;
+        ctx.strokeStyle = `rgb(${rgba[0]},${rgba[1]},${rgba[2]})`;
         ctx.fillStyle = ctx.strokeStyle;
         ctx.lineWidth = Math.min(2.5, 1.2 + spd * 0.5);
 
@@ -361,7 +383,7 @@ body.sheet-open .drift-bar{display:none}
     function drawTideGraph(nowMs) {
       const svg = bar.querySelector(".tide-graph svg");
       if (!svg) return;
-      const W = 800, H = 80, l = 36, r = 8, t = 8, b = 16, iw = W - l - r, ih = H - t - b;
+      const W = Math.max(280, svg.clientWidth || 0), H = 100, l = 28, r = 8, t = 24, b = 30, iw = W - l - r, ih = H - t - b;
       const t0 = nowMs - 12 * 3600e3, t1 = nowMs + 12 * 3600e3;
 
       const pts = [];
@@ -394,8 +416,8 @@ body.sheet-open .drift-bar{display:none}
         const hh = new Date(x).toLocaleString("en-AU", { timeZone: TZ, hour: "2-digit", hour12: false });
         const major = hh === "00" || hh === "06" || hh === "12" || hh === "18";
         grid += `<line x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${t+ih}" stroke="${major ? "#c5cad3" : "#ebeef3"}"/>`;
-        if (major || x % (3 * 3600e3) === 0)
-          grid += `<text x="${X(x)}" y="${H-2}" font-size="9" fill="#888" text-anchor="middle">${hhmm(x)}</text>`;
+        if (major)
+          grid += `<text x="${X(x)}" y="${H-1}" font-size="10" fill="#667" text-anchor="middle">${hhmm(x)}</text>`;
       }
 
       const path = pts.map((p, i) => (i ? "L" : "M") + X(p.t).toFixed(1) + " " + Y(p.h).toFixed(1)).join(" ");
@@ -419,8 +441,8 @@ body.sheet-open .drift-bar{display:none}
           const label = isHigh ? "H" : "L";
           const px = X(p.t), py = Y(harmH);
           hlMarks += `<circle cx="${px}" cy="${py}" r="3" fill="${isHigh ? "#1a5" : "#c44"}" stroke="#fff" stroke-width="0.8"/>`;
-          hlMarks += `<text x="${px}" y="${py + (isHigh ? -6 : 10)}" font-size="9.5" font-weight="600" fill="${isHigh ? "#1a5" : "#c44"}" text-anchor="middle">${label} ${p.h.toFixed(1)}m</text>`;
-          hlMarks += `<text x="${px}" y="${py + (isHigh ? -15 : 19)}" font-size="8" fill="#666" text-anchor="middle">${hhmm(p.t)}</text>`;
+          hlMarks += `<text x="${px}" y="${py + (isHigh ? -6 : 13)}" font-size="11" font-weight="600" fill="${isHigh ? "#1a5" : "#c44"}" text-anchor="middle">${label} ${p.h.toFixed(1)}m</text>`;
+          hlMarks += `<text x="${px}" y="${py + (isHigh ? -17 : 24)}" font-size="10" fill="#556" text-anchor="middle">${hhmm(p.t)}</text>`;
         }
       } else {
         for (let i = 1; i < pts.length - 1; i++) {
@@ -430,8 +452,8 @@ body.sheet-open .drift-bar{display:none}
             const px = X(pts[i].t), py = Y(cur);
             const label = isHigh ? "H" : "L";
             hlMarks += `<circle cx="${px}" cy="${py}" r="3" fill="${isHigh ? "#1a5" : "#c44"}" stroke="#fff" stroke-width="0.8"/>`;
-            hlMarks += `<text x="${px}" y="${py + (isHigh ? -6 : 10)}" font-size="9.5" font-weight="600" fill="${isHigh ? "#1a5" : "#c44"}" text-anchor="middle">${label} ${cur.toFixed(1)}m</text>`;
-            hlMarks += `<text x="${px}" y="${py + (isHigh ? -15 : 19)}" font-size="8" fill="#666" text-anchor="middle">${hhmm(pts[i].t)}</text>`;
+            hlMarks += `<text x="${px}" y="${py + (isHigh ? -6 : 13)}" font-size="11" font-weight="600" fill="${isHigh ? "#1a5" : "#c44"}" text-anchor="middle">${label} ${cur.toFixed(1)}m</text>`;
+            hlMarks += `<text x="${px}" y="${py + (isHigh ? -17 : 24)}" font-size="10" fill="#556" text-anchor="middle">${hhmm(pts[i].t)}</text>`;
           }
         }
       }
@@ -439,7 +461,7 @@ body.sheet-open .drift-bar{display:none}
       let surgeText = "";
       if (Math.abs(surgeMetre) > 0.01) {
         const sign = surgeMetre > 0 ? "+" : "";
-        surgeText = `<text x="${W-r}" y="${t+9}" font-size="9" fill="#966" text-anchor="end">Surge: ${sign}${surgeMetre.toFixed(2)}m</text>`;
+        surgeText = `<text x="${W-r}" y="10" font-size="10" fill="#966" text-anchor="end">Surge: ${sign}${surgeMetre.toFixed(2)}m</text>`;
       }
 
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
