@@ -12601,3 +12601,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T12:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,5.4,8.3,146
 2026-12-27T12:54:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,7,7,189
 2026-12-27T12:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,7,9,142
+2026-12-27T12:57:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,7.4,9.5,158
+2026-12-27T12:57:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,5.1,6.7,147
+2026-12-27T12:57:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,1.1,2.7,69
+2026-12-27T12:57:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,7.7,11.2,153
+2026-12-27T12:57:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,5.5,9.2,178
+2026-12-27T12:57:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,6.4,8,177
+2026-12-27T12:57:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,6.1,8.4,182
+2026-12-27T12:57:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,6,9,146
