@@ -1681,7 +1681,26 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T16:00:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,6,6,159
 2026-12-27T16:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,4,6,167
 2026-12-27T16:00:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,5,7,218
+2026-12-27T16:00:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,6,6,180
 2026-12-27T16:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,6,7,76
+2026-12-27T16:00:00Z,rems_wind,rw634,Flinders (Lady Barron),-40.21141,148.24207,5,7,68
 2026-12-27T16:00:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,1,4,178
+2026-12-27T16:03:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,2.7,4.8,126
+2026-12-27T16:03:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,2.7,3.8,100
+2026-12-27T16:03:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,2.1,6.7,17
+2026-12-27T16:03:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,2.4,4.9,98
+2026-12-27T16:03:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,2,4.1,124
+2026-12-27T16:03:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,0.8,2.1,304
+2026-12-27T16:03:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,1.3,2.6,298
+2026-12-27T16:03:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,1.9,3.3,77
 2026-12-27T16:05:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,2,3,132
 2026-12-27T16:05:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,2,3,142
+2026-12-27T16:09:57Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,2,3,142
+2026-12-27T16:10:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,4.8,9.6,249
+2026-12-27T16:10:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,2.7,3.5,140
+2026-12-27T16:10:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.15,,73
+2026-12-27T16:10:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.18,,165
+2026-12-27T16:10:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.16,,68
+2026-12-27T16:10:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.11,,351
+2026-12-27T16:10:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.04,1.10,
+2026-12-27T16:10:05Z,lw,lw_2007,Sandringham YC,-37.945,144.995,2,5,103
