@@ -218,6 +218,16 @@ Layers, "Wind flow · Port Phillip · Opus 5.6: Valley (beta)", off by default. 
 - `etaPlaces` holds the tide at Bell Bay and Launceston; `eta` is Low Head. `wr` is the current added per m/s of wind.
 - Credits: seabed contours from theLIST © State of Tasmania; AusBathyTopo Bass Strait 30 m 2022, Geoscience Australia, and DEA Intertidal, CC BY 4.0; certain material reproduced under licence by permission of the Australian Hydrographic Service; tides from TasPorts, Bureau of Meteorology gauges through GESLA, and University of Tasmania loggers.
 
+## Water flow, Lake Macquarie and Swansea Channel (beta)
+`water-cfd-overlay.js` draws `data/water-lake-macquarie.json` (3,480 points, average of the top metre) as one layer, tide only, off by default. The file is fetched when the layer is first ticked. The data come from our own 3D flow calculation: 25 m cells, 8 layers, sandbanks that dry out. No outside flow model.
+
+- Lake levels at two gauges it was not tuned on: about 3 cm typical error over 28 hours (7 cm with no model), after removing an unexplained steady 0.3 m offset.
+- The lake's tide runs about 3 h 15 min behind the ocean (NSW tide charts: 3 h 10 min).
+- **Currents are untested**: no open current readings were found. The month's peak of 5.3 kn near the Swansea gauge may read high.
+- Wind-driven flow, floods and rain are not included. Our wind-driven results narrowly failed their grid check and have nothing to be tested against, so they are not on the map.
+- Fields as `data/tidal-derwent.json`, plus `useMean` (keep the first, steady number: a real part of the channel's flow) and `etaLake` (level at Belmont).
+- Credits: depths State of New South Wales and Office of Environment and Heritage, through AODN, CC BY 4.0; shoreline NSW Estuaries, CC BY; ocean tide fitted to Fort Denison readings, University of Hawaii Sea Level Center.
+
 ## History bar (scroll back 3 days)
 The **History** button (top right) opens a bar at the bottom of the page: slider, ◀ ▶ to step between each recorded time point (5-minute steps with at least 3 stations reporting), a play button and a Live button. The station arrows are redrawn from `data/recent.json` for the chosen time. Current meters and the tide gauge are hidden while looking at the past (they are not in the history). The wind-flow overlays use the same bar (it opens by itself while an overlay is on) so both always show the same time.
 

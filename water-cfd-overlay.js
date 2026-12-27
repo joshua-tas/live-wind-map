@@ -33,7 +33,7 @@
   g.WaterCfd = { basis, velocity, height, colour };
 
   g.WaterCfdOverlay = function (C) {
-    // C: map, TZ, dock, addLayer, layers, FLOWOBS, key, windMode, files, title, note, source, about
+    // C: map, TZ, dock, addLayer, layers, FLOWOBS, key, windMode, files, title, note, source, about, speedOf (what the speeds are, for the popup)
     const { map, TZ, key } = C, sets = [];
     C.addLayer(key, `${C.title} (beta)`, C.note);
     const layer = C.layers[key], group = layer.group;
@@ -122,7 +122,7 @@
       for (const d of sets) for (let j = 0; j < d.ncell; j++) { const q = (d.lat[j] - e.latlng.lat) ** 2 + ((d.lon[j] - e.latlng.lng) * 0.79) ** 2; if (q < bd) { bd = q; best = j; set = d; } }
       if (Math.sqrt(bd) * 111000 > 1200) return;
       const ms = Date.now() + ahead * 3.6e6, [u, v] = velocity(set, best, basis(set, ms), wind(sets[0]));
-      L.popup({ className: "drift-popup" }).setLatLng(e.latlng).setContent(`<b>${(Math.hypot(u, v) * KN).toFixed(2)} kn</b> toward ${Math.round((Math.atan2(u, v) / D2R + 360) % 360)}°<br><span style="font-size:11px;color:#666">${ahead ? (ahead > 0 ? "+" : "") + ahead + " h" : "Now"} · ${hhmm(ms)} · calculated, average over the depth · not for navigation</span>`).openOn(map);
+      L.popup({ className: "drift-popup" }).setLatLng(e.latlng).setContent(`<b>${(Math.hypot(u, v) * KN).toFixed(2)} kn</b> toward ${Math.round((Math.atan2(u, v) / D2R + 360) % 360)}°<br><span style="font-size:11px;color:#666">${ahead ? (ahead > 0 ? "+" : "") + ahead + " h" : "Now"} · ${hhmm(ms)} · calculated, ${C.speedOf || "average over the depth"} · not for navigation</span>`).openOn(map);
     });
     return { draw, bar, sets };
   };

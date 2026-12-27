@@ -335,7 +335,7 @@ if(CFG.cwop&&CFG.cwop.stations.length)addLayer("cwop","CWOP citizen stations","M
 if(CFG.beacon)addLayer("beacon","RGYC No. 10 Beacon","Measured · club display, read by our Action");
 if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
 if(HAS_TIDE)addLayer("tide","Tide gauges","Measured · live");
-const DRIFT_KEYS=["drift","driftwind","waterppb","waterppbw","waterpd","waterpdw"];
+const DRIFT_KEYS=["drift","driftwind","waterppb","waterppbw","waterpd","waterpdw","waterlm"];
 const HOBS={};   // every measured wind station drawn on the map (for the scroll-back history)
 const FLOWOBS={};   // latest measured wind readings, used by the (beta) wind-flow overlay
 let lastUpdated="";
@@ -419,7 +419,10 @@ window.WATERPPBW=WaterCfdOverlay({...water,key:"waterppbw",windMode:true,title:"
 const pd={...driftCommon,files:[{url:"data/water-port-dalrymple.json",box:[-41.5,-41.0,146.6,147.3],tides:[{name:"Low Head",lat:-41.06,lon:146.79,from:"eta"},{name:"Bell Bay",lat:-41.14,lon:146.87,from:"etaPlaces.Bell Bay"},{name:"Launceston",lat:-41.43,lon:147.13,from:"etaPlaces.Launceston"}]}],
   about:"A calculation of the water flow made for this map, not a measurement and not a forecast. Water levels at five places, on months it was not tuned on, had a typical error of 0.10 m. No current measurements were found in the Tamar, so the speeds, and the wind-driven part, are untested. They are least certain in the narrow river above Batman Bridge. Speeds are averages from surface to bed, so the surface can run faster. River floods are not included. Depths: seabed contours from theLIST © State of Tasmania; Geoscience Australia AusBathyTopo Bass Strait 30 m 2022 and DEA Intertidal, CC BY 4.0; certain material reproduced under licence by permission of the Australian Hydrographic Service. Tides: TasPorts, Bureau of Meteorology gauges through GESLA, University of Tasmania."};
 window.WATERPD=WaterCfdOverlay({...pd,key:"waterpd",title:"Tidal current · Port Dalrymple",source:"Own flow calculation (Opus 5.6) · tide only · not for navigation",note:"Tamar, Low Head to Launceston · 3 h back and ahead · BETA · off by default"});
-window.WATERPDW=WaterCfdOverlay({...pd,key:"waterpdw",windMode:true,title:"Tide + wind current · Port Dalrymple",source:"Own flow calculation (Opus 5.6) · tide and live wind · not for navigation",note:"As above, plus the wind-driven current (untested) · BETA · off by default"});}}
+window.WATERPDW=WaterCfdOverlay({...pd,key:"waterpdw",windMode:true,title:"Tide + wind current · Port Dalrymple",source:"Own flow calculation (Opus 5.6) · tide and live wind · not for navigation",note:"As above, plus the wind-driven current (untested) · BETA · off by default"});
+window.WATERLM=WaterCfdOverlay({...driftCommon,key:"waterlm",title:"Tidal current · Lake Macquarie",source:"Own flow calculation (Opus 5.6) · tide only · not for navigation",note:"The lake and Swansea Channel · 3 h back and ahead · BETA · off by default",speedOf:"average of the top metre",
+  files:["data/water-lake-macquarie.json"],
+  about:"A calculation of the tidal flow in the top metre of water, made for this map. It is not a measurement and not a forecast. Wind-driven flow, floods and rain are not included, and in the lake the wind often matters more than the tide. Lake levels at two gauges it was not tuned on were within about 3 cm over about one day of readings. No current measurements were found, so the speeds are untested, and the fastest speeds in the channel may read high. The channel's sand moves: depths date from 2012 (lake) and 2018 (channel). Depths: State of New South Wales and Office of Environment and Heritage, through AODN, CC BY 4.0. Shoreline: NSW Estuaries, State of New South Wales, CC BY. Ocean tide fitted to Fort Denison readings, University of Hawaii Sea Level Center."});}}
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
 const LIVE_KEYS=["tpw","bom","pv","lw","cwop","beacon"];   // shown as the single "Live wind stations" tick
 const WATER_KEYS=["tpc","tide"];   // current meters and tide gauges: one tick
@@ -457,7 +460,7 @@ const MODEL_SECTIONS=[
     ["flowcfdcorio","Opus 5.6: "+AIR,"Corio Bay only"]],
    extra:["waterppb","waterppbw"]},
   {id:"sydney",name:"Sydney Harbour",areas:["sydney"],rows:[["flowcfdsyd","Opus 5.6: "+AIR,"Harbour and Botany Bay"]]},
-  {id:"lake-macquarie",name:"Lake Macquarie",areas:["lake-macquarie"],rows:[["flowcfdlm","Opus 5.6: "+AIR,"Airflow calculation"]]},
+  {id:"lake-macquarie",name:"Lake Macquarie",areas:["lake-macquarie"],rows:[["flowcfdlm","Opus 5.6: "+AIR,"Airflow calculation"]],extra:["waterlm"]},
   {id:"port-dalrymple",name:"Port Dalrymple (Tamar)",areas:["port-dalrymple"],rows:[],extra:["waterpd","waterpdw"]}];
 {const row=k=>{const i=panel.querySelector(`input[data-k="${k}"]`);return i?[i.closest("label"),panel.querySelector("#i-"+k)]:null};
   const air=["flowcfd50","flowcfdlm","flowcfdcorio","flowcfdsyd"].filter(k=>layers[k]);
