@@ -382,6 +382,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T13:33:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,6.9,9.8,143
 2026-12-27T13:34:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,0.0,1.7,81
 2026-12-27T13:34:56Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,5,6,173
+2026-12-27T13:35:00Z,bom,94766,Canterbury Racecourse,-33.9057,151.1134,0,0,
 2026-12-27T13:35:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,4,7,101
 2026-12-27T13:36:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,7.5,9.7,156
 2026-12-27T13:36:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,4.7,7.9,152
@@ -396,6 +397,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T13:39:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,5.1,7.6,180
 2026-12-27T13:39:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,4.1,5.5,176
 2026-12-27T13:39:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.9,6.3,175
+2026-12-27T13:39:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,4.4,7.8,151
 2026-12-27T13:39:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,5,7,165
 2026-12-27T13:40:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,3.3,7.8,265
 2026-12-27T13:40:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,2.4,5.2,167
@@ -428,3 +430,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T13:40:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,6,7,214
 2026-12-27T13:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,12,14,94
 2026-12-27T13:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,4,6,99
+2026-12-27T13:42:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,1.4,2.5,315
+2026-12-27T13:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,5.3,7.7,182
+2026-12-27T13:44:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,5,6,180
+2026-12-27T13:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,3,5,137
