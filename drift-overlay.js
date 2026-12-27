@@ -55,8 +55,10 @@ body.sheet-open .drift-bar{display:none}
     const nc = data.ncoef, w = data.w, epoch = data.epochMs;
     const th = (ms - epoch) / 3.6e6; // hours since epoch
     const o = j * nc;
-    let u = data.u[o] / data.scale;
-    let v = data.v[o] / data.scale;
+    // Start at zero: data.u[o] / data.v[o] hold a constant down-river flow that the TasPorts
+    // current meters do not show (they average about 0 kn), so only the tidal harmonics are used.
+    let u = 0;
+    let v = 0;
     for (let i = 0; i < w.length; i++) {
       const x = w[i] * th, cx = Math.cos(x), sx = Math.sin(x);
       u += (data.u[o + 1 + 2*i] * cx + data.u[o + 2 + 2*i] * sx) / data.scale;
@@ -92,33 +94,43 @@ body.sheet-open .drift-bar{display:none}
     else surgeMetre = 0;
   }
 
-  let riverFlowMs = 0;
-  const Q_REF = 56;
-  const RIVER_EBB_COEF = 0.08;
-  const BAROCLINIC_COEF = 0.05;
+  // River outflow counts only when Macquarie Plains (above the tide) is high: see scripts/fetch-river.py.
+  // RIVER_KN is [height m, extra down-river speed kn at the Tasman Bridge], measured in the top 4 m at the three
+  // current meters, 2019-2026 (few days above 3 m). Direction and spread follow the model's steady pattern
+  // (data.u[o], data.v[o]), which is RIVER_REF kn at the Bridge.
+  const RIVER_KN = [[2.0, 0.2], [2.4, 0.35], [3.3, 0.5], [5.1, 0.75]], RIVER_REF = 0.28;
+  let riverScale = 0, riverText = "";
 
-  function updateRiverCorrection(dischargeM3s) {
-    if (dischargeM3s == null || dischargeM3s <= 0) { riverFlowMs = 0; return; }
-    const ratio = dischargeM3s / Q_REF;
-    riverFlowMs = (RIVER_EBB_COEF + BAROCLINIC_COEF) * Math.sqrt(ratio);
+  function riverSpeed(h) {
+    if (h <= RIVER_KN[0][0]) return RIVER_KN[0][1];
+    for (let i = 1; i < RIVER_KN.length; i++) if (h <= RIVER_KN[i][0]) {
+      const a = RIVER_KN[i-1], b = RIVER_KN[i];
+      return a[1] + (b[1] - a[1]) * (h - a[0]) / (b[0] - a[0]);
+    }
+    return RIVER_KN[RIVER_KN.length - 1][1];
+  }
+
+  function updateRiver(rv) {
+    riverScale = 0; riverText = "";
+    if (!rv || rv.height24 == null || Date.now() - Date.parse(rv.updated) > 24 * 3600e3) return;
+    const at = `Macquarie Plains ${rv.height24.toFixed(2)} m`;
+    if (rv.on) {
+      const kn = riverSpeed(rv.height24);
+      riverScale = kn / RIVER_REF;
+      riverText = `River outflow included: ${at}, about ${kn.toFixed(1)} kn extra down-river at the surface`;
+    } else riverText = `River outflow not included: ${at} (counts from ${rv.onHeight} m)`;
   }
 
   const SURGE_CUR_GAIN = 0.5;
 
-  function applyCorrections(u, v) {
+  function applyCorrections(u, v, j) {
     const surgeFactor = 1 + surgeMetre * SURGE_CUR_GAIN;
     u *= surgeFactor;
     v *= surgeFactor;
 
-    if (riverFlowMs > 0) {
-      const spd = Math.sqrt(u * u + v * v);
-      if (spd > 0.001) {
-        const isEbb = v < 0;
-        const factor = isEbb ? 1 : -0.3;
-        const scale = factor * riverFlowMs / spd;
-        u += u * scale;
-        v += v * scale;
-      }
+    if (riverScale > 0) {
+      u += riverScale * data.u[j * data.ncoef] / data.scale;
+      v += riverScale * data.v[j * data.ncoef] / data.scale;
     }
     return [u, v];
   }
@@ -204,6 +216,7 @@ body.sheet-open .drift-bar{display:none}
         <button data-h="3">+3 h</button>
       </div>
       <div class="obs-info"></div>
+      <div class="river-info sub"></div>
       <div class="tide-graph"><svg></svg>
         <div class="tide-leg"><span><i style="border-top:1.5px dashed #999;background:none"></i>Predicted (MSL)</span><span><i style="background:#e55;height:1px"></i>Now</span><span style="margin-left:auto">metres above MSL</span></div>
       </div>
@@ -215,7 +228,7 @@ body.sheet-open .drift-bar{display:none}
         <span><i style="background:#a00f3c"></i>3+ kn</span>
         <span>Arrows show direction water flows</span>
       </div>
-      <div class="note">Source: CSIRO TASSE Storm Bay model (CC BY 4.0). Tidal harmonics${isWind ? " + wind response" : ""} with storm surge, river flow and baroclinic corrections from BOM data.</div>`;
+      <div class="note">Source: CSIRO TASSE Storm Bay model (CC BY 4.0). Tidal harmonics${isWind ? " + wind response" : ""} with an air-pressure correction. River outflow is added only when the BOM Macquarie Plains gauge reaches 2 m. The top few metres usually drift down-river a little more than shown.</div>`;
     dock.appendChild(bar);
 
     // remove any old drift-tray from a previous version
@@ -305,7 +318,7 @@ body.sheet-open .drift-bar{display:none}
           const [wu, wv] = windUV(i, windE, windN);
           u += wu; v += wv;
         }
-        [u, v] = applyCorrections(u, v);
+        [u, v] = applyCorrections(u, v, i);
         u *= obsFac;
         v *= obsFac;
 
@@ -470,7 +483,7 @@ body.sheet-open .drift-bar{display:none}
       if (isWind) {
         // simplified - would need live wind
       }
-      [u, v] = applyCorrections(u, v);
+      [u, v] = applyCorrections(u, v, j);
       if (aheadH === 0) { u *= currentObsFactor; v *= currentObsFactor; }
       const spd = Math.sqrt(u*u + v*v) * KN;
       const dirTo = (Math.atan2(u, v) * R2D + 360) % 360;
@@ -519,16 +532,13 @@ body.sheet-open .drift-bar{display:none}
           }
         }
       } catch (e) { /* wx.json optional */ }
-      // load river data if available
+      // river outflow
       try {
         const r = await fetch("data/river.json?" + Date.now());
         if (!r.ok) throw 0;
-        const rv = await r.json();
-        if (rv.discharge != null) updateRiverCorrection(rv.discharge);
-        else if (rv.level != null) {
-          const q = rv.level <= 0.5 ? 10 : rv.level <= 1.5 ? 10 + (rv.level - 0.5) * 46 : rv.level <= 3 ? 56 + (rv.level - 1.5) * 96 : 200 + (rv.level - 3) * 150;
-          updateRiverCorrection(q);
-        }
+        updateRiver(await r.json());
+        bar.querySelector(".river-info").textContent = riverText;
+        if (visible()) draw();
       } catch (e) { /* river.json optional */ }
     }
 
@@ -550,7 +560,7 @@ body.sheet-open .drift-bar{display:none}
         if (j < 0) continue;
 
         let [u, v] = tidalUV(j, ms);
-        [u, v] = applyCorrections(u, v);
+        [u, v] = applyCorrections(u, v, j);
         const predKn = Math.sqrt(u*u + v*v) * KN;
         if (predKn < 0.02) continue; // avoid division by tiny numbers
 
