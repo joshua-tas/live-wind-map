@@ -12601,6 +12601,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T12:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,5.4,8.3,146
 2026-12-27T12:54:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,7,7,189
 2026-12-27T12:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,7,9,142
+2026-12-27T12:57:00Z,bom,95957,Wynyard Airport,-40.9964,145.7311,13,18,112.5
 2026-12-27T12:57:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,7.4,9.5,158
 2026-12-27T12:57:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,5.1,6.7,147
 2026-12-27T12:57:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,1.1,2.7,69
