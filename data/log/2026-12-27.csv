@@ -11904,11 +11904,15 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T11:30:00Z,bom,95985,Swan Island,-40.7292,148.125,9,11,135
 2026-12-27T11:30:00Z,bom,95986,Tasman Island,-43.2397,148.0025,9,12,202.5
 2026-12-27T11:30:00Z,bom,95988,Maria Island,-42.6621,148.0179,17,19,225
+2026-12-27T11:30:00Z,bom_tide,561063,Marmong Point water level,-32.97742,151.6194,0.29,,
+2026-12-27T11:30:00Z,bom_tide,561070,Belmont water level,-33.04025,151.6537,0.29,,
+2026-12-27T11:30:00Z,bom_tide,561090,Swansea Channel water level,-33.08679,151.64087,0.37,,
 2026-12-27T11:30:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,1.8,3.5,25
 2026-12-27T11:30:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,3.4,6.1,137
 2026-12-27T11:30:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,12,13.9,145
 2026-12-27T11:30:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,9.1,10.9,132
 2026-12-27T11:30:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,6.6,10.5,192
+2026-12-27T11:30:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,9.3,12.5,171
 2026-12-27T11:30:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,6,8.8,192
 2026-12-27T11:30:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,9,12.6,190
 2026-12-27T11:30:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,8.9,12.1,187
@@ -11966,6 +11970,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T11:39:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,10.4,12.9,150
 2026-12-27T11:39:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,8.3,9.7,149
 2026-12-27T11:39:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,6.6,9.4,175
+2026-12-27T11:39:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,7,9.9,168
 2026-12-27T11:39:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,6,10.6,193
 2026-12-27T11:39:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,8.5,10.7,192
 2026-12-27T11:39:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,8.5,10.8,185
@@ -12015,6 +12020,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T11:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,7,8,143
 2026-12-27T11:45:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,10.3,12.4,156
 2026-12-27T11:45:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,8.5,10.1,153
+2026-12-27T11:45:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,7.7,10.4,179
 2026-12-27T11:45:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,6.8,9.9,193
 2026-12-27T11:45:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,10,12.1,192
 2026-12-27T11:45:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,8.3,10.5,189
@@ -12056,5 +12062,18 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-27T11:50:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,7,7,203
 2026-12-27T11:50:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,7,9,37
 2026-12-27T11:50:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,5,6,56
+2026-12-27T11:50:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,5,7,204
+2026-12-27T11:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,17,19,84
 2026-12-27T11:50:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,7,10,167
+2026-12-27T11:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,10.7,12.9,160
+2026-12-27T11:51:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,9,10.6,149
+2026-12-27T11:51:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,5.9,9.6,184
+2026-12-27T11:51:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,7.3,9.2,155
+2026-12-27T11:51:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,6,9.4,190
+2026-12-27T11:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,8.3,10.5,191
+2026-12-27T11:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,9,11.1,187
+2026-12-27T11:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,8.5,13.4,151
 2026-12-27T11:52:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,0.9,4.3,63
+2026-12-27T11:54:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,5,5,173
+2026-12-27T11:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,9,12,162
+2026-12-27T11:57:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,0.9,4.3,82
