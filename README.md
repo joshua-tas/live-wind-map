@@ -199,6 +199,15 @@ Layers, "Wind flow · Port Phillip · Opus 5.6: Valley (beta)", off by default. 
 
 **Flow drawing** (`flow-overlay.js`): lines use exact screen positions (Leaflet's `latLngToLayerPoint` rounds to whole pixels), are drawn at up to twice the screen resolution with tapered trails, and the colours fade from one map to the next.
 
+## Water flow, Port Phillip and Corio Bay (beta)
+`water-cfd-overlay.js` draws `data/water-port-phillip.json` (the bay and the Heads, 100 m cells) and `data/water-corio-bay.json` (Corio Bay to Portarlington, 50 m cells) as two layers, off by default: tide only, and tide plus live wind. The data come from our own depth-averaged flow calculation, tuned on three tide gauges and tested on four others.
+
+- Main tide at the four hidden gauges: height within 6%, 4 to 13 minutes late. Copying a nearby gauge is as good or better at two of them.
+- The Rip, against the Bureau of Meteorology's 2022 tidal stream table: slack within about 17 minutes, **peak speed about a quarter too low**.
+- Currents elsewhere and the wind-driven part are untested: no open current readings were found.
+- Same fields as `data/tidal-derwent.json`, plus `useMean` (keep the first, steady number), `wdir` (current added by a steady 20 kn wind from 8 directions), `lev` (drawing order), `tides` (places for the tide graph) and `box` (area whose stations give the wind).
+- Credits: seabed AusBathyTopo Bass Strait 30 m 2022, Geoscience Australia, CC BY 4.0; tides from Bureau of Meteorology gauges through GESLA-4.
+
 ## History bar (scroll back 3 days)
 The **History** button (top right) opens a bar at the bottom of the page: slider, ◀ ▶ to step between each recorded time point (5-minute steps with at least 3 stations reporting), a play button and a Live button. The station arrows are redrawn from `data/recent.json` for the chosen time. Current meters and the tide gauge are hidden while looking at the past (they are not in the history). The wind-flow overlays use the same bar (it opens by itself while an overlay is on) so both always show the same time.
 
