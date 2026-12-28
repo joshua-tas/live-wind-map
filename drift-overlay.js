@@ -314,6 +314,7 @@ body.sheet-open .drift-bar{display:none}
           let su = 0, sv = 0, w = 0;
           for (const o of obs) {
             if (o[3] == null || o[4] == null || o[5]) continue;
+            if (o[1] < -43.3 || o[1] > -42.6 || o[2] < 147 || o[2] > 147.8) continue;   // Derwent stations only
             const kn = o[3], dir = o[4] * D2R;
             const ms_to_kn = kn / KN;
             su += -Math.sin(dir) * ms_to_kn;
@@ -489,7 +490,8 @@ body.sheet-open .drift-bar{display:none}
       if (canvas) { ctx.clearRect(0, 0, canvas.width, canvas.height); }
     }
 
-    group.on("add", show);
+    let asked = false, meterSeen = null;   // the data is fetched only when the layer is first switched on
+    group.on("add", () => { show(); if (!asked) { asked = true; load().then(() => { if (!data) asked = false; if (meterSeen) setCurrentObs(meterSeen); }); } });
     group.on("remove", hide);
 
     map.on("moveend zoomend", () => { if (visible()) draw(); });
@@ -572,6 +574,7 @@ body.sheet-open .drift-bar{display:none}
     // Accept live current meter observations and compute correction factor
     // meters: [{lat, lon, kn, dir}] where dir = direction water flows TOWARD
     function setCurrentObs(meters) {
+      if (meters && meters.length) meterSeen = meters;
       if (!data || !meters || !meters.length) { currentObsFactor = 1; currentObsInfo = ""; return; }
 
       const ms = Date.now();
@@ -608,7 +611,6 @@ body.sheet-open .drift-bar{display:none}
       if (visible()) draw();
     }
 
-    load();
     return { draw, setTideData, setCurrentObs, group };
   };
 })(window);
