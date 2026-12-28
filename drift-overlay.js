@@ -299,6 +299,7 @@ body.sheet-open .drift-bar{display:none}
       for (const o of C.FLOWOBS() || []) {
         if (o[3] == null || o[4] == null || o[5]) continue;
         if (o[1] < -43.3 || o[1] > -42.6 || o[2] < 147 || o[2] > 147.8) continue;   // Derwent stations only
+        if (/kunanyi/i.test(o[0])) continue;   // summit, 1270 m: not the wind on the river
         su -= Math.sin(o[4] * D2R) * o[3] / KN; sv -= Math.cos(o[4] * D2R) * o[3] / KN; w++;
       }
       return w ? [su / w - data.wmean[0], sv / w - data.wmean[1]] : null;
