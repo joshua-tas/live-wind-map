@@ -292,6 +292,26 @@ body.sheet-open .drift-bar{display:none}
     }
 
     // --- draw current arrows ---
+    // mean wind of the live Derwent stations, m/s east and north, less the mean already in the tidal data
+    function liveWind() {
+      if (!isWind || !data.wmean || !C.FLOWOBS) return null;
+      let su = 0, sv = 0, w = 0;
+      for (const o of C.FLOWOBS() || []) {
+        if (o[3] == null || o[4] == null || o[5]) continue;
+        if (o[1] < -43.3 || o[1] > -42.6 || o[2] < 147 || o[2] > 147.8) continue;   // Derwent stations only
+        su -= Math.sin(o[4] * D2R) * o[3] / KN; sv -= Math.cos(o[4] * D2R) * o[3] / KN; w++;
+      }
+      return w ? [su / w - data.wmean[0], sv / w - data.wmean[1]] : null;
+    }
+    // the current shown at one place, used by both the arrows and the pop-up
+    function shownUV(i, ms, wind) {
+      let [u, v] = tidalUV(i, ms);
+      if (wind) { const [wu, wv] = windUV(i, wind[0], wind[1]); u += wu; v += wv; }
+      [u, v] = applyCorrections(u, v, i);
+      const f = aheadH === 0 ? currentObsFactor : 1;   // live meters only correct "Now"
+      return [u * f, v * f];
+    }
+
     function draw() {
       if (!data || !canvas || !visible()) return;
       resize();
@@ -306,44 +326,14 @@ body.sheet-open .drift-bar{display:none}
       const skip = zoom >= 15 ? 1 : zoom >= 14 ? 3 : zoom >= 13 ? 5 : zoom >= 12 ? 8 : 12;
       const arrowLen = zoom >= 15 ? 20 : zoom >= 14 ? 18 : zoom >= 13 ? 15 : 12;
 
-      // get current wind for wind-driven overlay
-      let windE = 0, windN = 0;
-      if (isWind && data.wmean && C.FLOWOBS) {
-        const obs = C.FLOWOBS();
-        if (obs && obs.length) {
-          let su = 0, sv = 0, w = 0;
-          for (const o of obs) {
-            if (o[3] == null || o[4] == null || o[5]) continue;
-            if (o[1] < -43.3 || o[1] > -42.6 || o[2] < 147 || o[2] > 147.8) continue;   // Derwent stations only
-            const kn = o[3], dir = o[4] * D2R;
-            const ms_to_kn = kn / KN;
-            su += -Math.sin(dir) * ms_to_kn;
-            sv += -Math.cos(dir) * ms_to_kn;
-            w += 1;
-          }
-          if (w > 0) {
-            windE = su / w - data.wmean[0];
-            windN = sv / w - data.wmean[1];
-          }
-        }
-      }
-
-      // apply live current observation factor (only at aheadH=0)
-      const obsFac = aheadH === 0 ? currentObsFactor : 1;
+      const wind = liveWind();
 
       let drawn = 0;
       for (let i = 0; i < data.ncell; i += skip) {
         const lat = data.lat[i], lon = data.lon[i];
         if (lat < bounds.getSouth() || lat > bounds.getNorth() || lon < bounds.getWest() || lon > bounds.getEast()) continue;
 
-        let [u, v] = tidalUV(i, ms);
-        if (isWind) {
-          const [wu, wv] = windUV(i, windE, windN);
-          u += wu; v += wv;
-        }
-        [u, v] = applyCorrections(u, v, i);
-        u *= obsFac;
-        v *= obsFac;
+        const [u, v] = shownUV(i, ms, wind);
 
         const spd = Math.sqrt(u * u + v * v) * KN;
         if (spd < 0.005) continue;
@@ -503,12 +493,7 @@ body.sheet-open .drift-bar{display:none}
       if (j < 0) return;
 
       const ms = Date.now() + aheadH * 3600e3;
-      let [u, v] = tidalUV(j, ms);
-      if (isWind) {
-        // simplified - would need live wind
-      }
-      [u, v] = applyCorrections(u, v, j);
-      if (aheadH === 0) { u *= currentObsFactor; v *= currentObsFactor; }
+      const wind = liveWind(), [u, v] = shownUV(j, ms, wind);
       const spd = Math.sqrt(u*u + v*v) * KN;
       const dirTo = (Math.atan2(u, v) * R2D + 360) % 360;
       const h = tideHeight(ms);
@@ -518,12 +503,12 @@ body.sheet-open .drift-bar{display:none}
       if (dist > 500) return;
 
       const hhmm = d => new Date(d).toLocaleTimeString("en-AU", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
-      const calNote = currentObsFactor !== 1 ? ` · calibrated ×${currentObsFactor.toFixed(2)}` : "";
+      const calNote = aheadH === 0 && currentObsFactor !== 1 ? ` · calibrated ×${currentObsFactor.toFixed(2)}` : "";
       L.popup({ className: "drift-popup" })
         .setLatLng(e.latlng)
         .setContent(`<b>${spd.toFixed(2)} kn</b> toward ${Math.round(dirTo)}°` +
           (h != null ? `<br>Tide: ${h.toFixed(2)} m` : "") +
-          `<br><span style="font-size:11px;color:#666">${aheadH === 0 ? "Now" : (aheadH > 0 ? "+" : "") + aheadH + " h"} · ${hhmm(ms)} · tidal prediction${calNote}</span>`)
+          `<br><span style="font-size:11px;color:#666">${aheadH === 0 ? "Now" : (aheadH > 0 ? "+" : "") + aheadH + " h"} · ${hhmm(ms)} · ${wind ? "tide + live wind" : "tidal prediction"}${calNote}</span>`)
         .openOn(map);
     });
 
