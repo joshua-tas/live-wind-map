@@ -87,7 +87,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T13:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,18.2,25.9,18
 2026-12-22T13:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,4.5,13.6,274
 2026-12-22T13:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,4.5,13.6,274
-2026-12-22T13:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,4.3,21.8,301
+2026-12-22T13:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,4.3,21.8,301
 2026-12-22T13:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,15.3,26.0,13
 2026-12-22T13:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,5.6,13.8,5
 2026-12-22T13:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,9.0,22.0,252
@@ -538,7 +538,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T14:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,16.4,22.9,11
 2026-12-22T14:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,4.5,15.2,312
 2026-12-22T14:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,4.5,15.2,312
-2026-12-22T14:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,5.8,26.0,323
+2026-12-22T14:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,5.8,26.0,323
 2026-12-22T14:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,14.0,19.0,11
 2026-12-22T14:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,4.9,10.3,8
 2026-12-22T14:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,3.8,18.3,289
@@ -981,7 +981,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T15:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,11.9,15.9,18
 2026-12-22T15:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,4.3,15.7,326
 2026-12-22T15:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,4.3,15.7,326
-2026-12-22T15:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,5.1,26.8,336
+2026-12-22T15:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,5.1,26.8,336
 2026-12-22T15:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,11.4,14.0,15
 2026-12-22T15:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,3.7,6.8,6
 2026-12-22T15:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,4.8,12.8,275
@@ -1424,7 +1424,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T16:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,12.2,15.0,15
 2026-12-22T16:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,3.8,15.2,289
 2026-12-22T16:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,3.8,15.2,289
-2026-12-22T16:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,3.7,26.0,309
+2026-12-22T16:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,3.7,26.0,309
 2026-12-22T16:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,13.3,16.1,18
 2026-12-22T16:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,5.5,9.7,359
 2026-12-22T16:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,5.7,16.3,304
@@ -1862,7 +1862,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T17:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,13.1,16.9,9
 2026-12-22T17:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,3.2,13.4,277
 2026-12-22T17:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,3.2,13.4,277
-2026-12-22T17:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,2.7,22.0,315
+2026-12-22T17:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,2.7,22.0,315
 2026-12-22T17:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,14.3,17.7,12
 2026-12-22T17:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,7.6,14.0,346
 2026-12-22T17:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,5.4,14.2,344
@@ -2307,7 +2307,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T18:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,12.2,16.1,351
 2026-12-22T18:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,3.3,11.9,302
 2026-12-22T18:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,3.3,11.9,302
-2026-12-22T18:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,3.4,19.4,303
+2026-12-22T18:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,3.4,19.4,303
 2026-12-22T18:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,10.9,17.7,347
 2026-12-22T18:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,8.7,16.3,325
 2026-12-22T18:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,11.8,20.8,261
@@ -2755,7 +2755,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T19:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,12.4,15.2,341
 2026-12-22T19:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,3.1,11.7,281
 2026-12-22T19:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,3.1,11.7,281
-2026-12-22T19:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,3.8,16.9,260
+2026-12-22T19:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,3.8,16.9,260
 2026-12-22T19:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,9.9,13.4,339
 2026-12-22T19:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,8.8,16.9,321
 2026-12-22T19:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,8.5,23.7,264
@@ -3195,7 +3195,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T20:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,12.4,15.4,345
 2026-12-22T20:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,4.0,9.1,276
 2026-12-22T20:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,4.0,9.1,276
-2026-12-22T20:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,5.2,14.4,260
+2026-12-22T20:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,5.2,14.4,260
 2026-12-22T20:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,10.3,12.4,340
 2026-12-22T20:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,9.5,18.7,321
 2026-12-22T20:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,9.2,16.1,266
@@ -3646,7 +3646,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T21:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,12.8,15.7,350
 2026-12-22T21:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,2.7,10.3,266
 2026-12-22T21:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,2.7,10.3,266
-2026-12-22T21:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,1.8,15.0,311
+2026-12-22T21:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,1.8,15.0,311
 2026-12-22T21:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,12.1,14.4,343
 2026-12-22T21:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,9.1,19.4,325
 2026-12-22T21:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,9.9,19.4,268
@@ -4113,7 +4113,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T22:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,12.5,15.6,4
 2026-12-22T22:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,2.2,14.2,347
 2026-12-22T22:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,2.2,14.2,347
-2026-12-22T22:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,2.9,19.8,8
+2026-12-22T22:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,2.9,19.8,8
 2026-12-22T22:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,13.4,16.1,355
 2026-12-22T22:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,10.2,23.3,328
 2026-12-22T22:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,11.3,25.5,250
@@ -4567,7 +4567,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-22T23:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,13.9,16.3,31
 2026-12-22T23:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,2.6,11.9,234
 2026-12-22T23:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,2.6,11.9,234
-2026-12-22T23:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,1.4,14.6,135
+2026-12-22T23:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,1.4,14.6,135
 2026-12-22T23:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,12.0,13.8,13
 2026-12-22T23:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,10.3,24.1,334
 2026-12-22T23:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,12.0,24.7,247
@@ -5043,7 +5043,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T00:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,19.6,23.5,41
 2026-12-23T00:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,1.5,10.3,157
 2026-12-23T00:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,1.5,10.3,157
-2026-12-23T00:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,2.8,13.6,211
+2026-12-23T00:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,2.8,13.6,211
 2026-12-23T00:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,18.5,21.6,38
 2026-12-23T00:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,9.7,26.6,354
 2026-12-23T00:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,10.5,25.5,231
@@ -5532,7 +5532,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T01:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,21.0,24.7,44
 2026-12-23T01:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,8.8,19.0,176
 2026-12-23T01:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,8.8,19.0,176
-2026-12-23T01:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,10.2,25.9,197
+2026-12-23T01:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,10.2,25.9,197
 2026-12-23T01:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,19.3,22.2,43
 2026-12-23T01:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,11.2,29.9,352
 2026-12-23T01:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,10.7,23.1,212
@@ -6013,7 +6013,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T02:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,25.9,31.9,38
 2026-12-23T02:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,12.3,29.5,189
 2026-12-23T02:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,12.3,29.5,189
-2026-12-23T02:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,11.0,30.3,207
+2026-12-23T02:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,11.0,30.3,207
 2026-12-23T02:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,26.5,33.0,39
 2026-12-23T02:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,11.6,28.4,25
 2026-12-23T02:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,13.6,25.9,198
@@ -6491,7 +6491,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T03:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,26.8,34.2,35
 2026-12-23T03:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,11.1,30.3,192
 2026-12-23T03:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,11.1,30.3,192
-2026-12-23T03:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,10.8,32.5,206
+2026-12-23T03:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,10.8,32.5,206
 2026-12-23T03:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,25.8,33.4,37
 2026-12-23T03:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,12.2,30.3,39
 2026-12-23T03:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,15.1,33.4,205
@@ -6974,7 +6974,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T04:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,21.1,33.6,24
 2026-12-23T04:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,10.4,28.6,190
 2026-12-23T04:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,10.4,28.6,190
-2026-12-23T04:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,10.5,31.9,200
+2026-12-23T04:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,10.5,31.9,200
 2026-12-23T04:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,24.6,33.4,13
 2026-12-23T04:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,10.1,29.2,50
 2026-12-23T04:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,15.5,32.7,212
@@ -7509,7 +7509,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-23T05:00:00Z,openmeteo,om5,Offshore east,-33.848858,151.41968,19.3,26.6,3
 2026-12-23T05:00:00Z,openmeteo,om50,Seabreeze – Derwent Park,-42.8471,147.33334,10.2,26.4,188
 2026-12-23T05:00:00Z,openmeteo,om51,WillyWeather – Hobart,-42.8471,147.33334,10.2,26.4,188
-2026-12-23T05:00:00Z,openmeteo,om52,Holfuy – Mary Ann Bay (THPA),-42.9174,147.28487,10.6,30.7,198
+2026-12-23T05:00:00Z,openmeteo,om52,Mary Ann Bay (THPA),-42.9174,147.28487,10.6,30.7,198
 2026-12-23T05:00:00Z,openmeteo,om6,Offshore south,-34.059753,151.3125,13.4,31.1,322
 2026-12-23T05:00:00Z,openmeteo,om7,Northern beaches (offshore),-33.70826,151.26709,8.4,26.2,309
 2026-12-23T05:00:00Z,openmeteo,om8,Corio Bay,-38.066784,144.38762,14.0,32.9,221

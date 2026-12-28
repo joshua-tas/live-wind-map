@@ -22,10 +22,9 @@ The area picker has a **Tasmania** view. Stations within 50 km of the coast: Bur
 | Ports Victoria wind (8) | [Ports Victoria](https://ports.vic.gov.au/boating-and-events/tides-waves-winds-weather/) via OMC PortWeather | fetched by the Action | ~10 min |
 | TasPorts wind (9), current meters (3), tide gauges (2) | TasPorts REMS API: [Hobart](https://metocean.tasports.com.au/hobart-standby), [Bell Bay](https://metocean.tasports.com.au/bellbay-standby) | live in the browser | ~1 min |
 | CWOP citizen stations (Lovely Banks EW2958, Sydney city DW5330) | [Citizen Weather Observer Program](https://www.wxqa.com/), read-only over the public CWOP APRS-IS servers | fetched by the Action | ~15 min |
-| Link-only sites (off by default) | Seabreeze, WillyWeather, Windfinder, Holfuy, RGYC beacon, BayWinds … | link only | – |
+| Link-only sites (off by default) | Seabreeze, WillyWeather, Windfinder, RGYC beacon, BayWinds … | link only | – |
 
-Not included: Port Authority NSW harbour wind sensors (sold commercially, no open feed); the Holfuy Mary Ann Bay station (needs an
-API key from its owner); Weather Underground (personal API key needed); the ariss.net page for DW5330 (forbids use as a data backend).
+Not included: Port Authority NSW harbour wind sensors (sold commercially, no open feed); Weather Underground (personal API key needed); the ariss.net page for DW5330 (forbids use as a data backend).
 Readings are the property of the organisations above; this project only displays them. Model layers are estimates, not measurements.
 
 ## How it works
