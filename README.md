@@ -227,6 +227,9 @@ Layers, "Wind flow · Port Phillip · Opus 5.6: Valley (beta)", off by default. 
 - Fields as `data/tidal-derwent.json`, plus `useMean` (keep the first, steady number: a real part of the channel's flow) and `etaLake` (level at Belmont).
 - Credits: depths State of New South Wales and Office of Environment and Heritage, through AODN, CC BY 4.0; shoreline NSW Estuaries, CC BY; ocean tide fitted to Fort Denison readings, University of Hawaii Sea Level Center.
 
+## Model accuracy table
+The bottom of the Layers panel shows `data/accuracy.json`: each wind model's typical error with every station hidden in turn, beside a plain average of nearby stations on the same readings. The monthly review rewrites it.
+
 ## History bar (scroll back 3 days)
 The **History** button (top right) opens a bar at the bottom of the page: slider, ◀ ▶ to step between each recorded time point (5-minute steps with at least 3 stations reporting), a play button and a Live button. The station arrows are redrawn from `data/recent.json` for the chosen time. Current meters and the tide gauge are hidden while looking at the past (they are not in the history). The wind-flow overlays use the same bar (it opens by itself while an overlay is on) so both always show the same time.
 

@@ -500,6 +500,16 @@ function openSection(id){for(const d of panel.querySelectorAll(".msec"))d.open=d
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:6px;padding-top:6px"><b style="font-size:13px">Daily logs</b><br><select id="logDay" style="font-size:14px;margin-top:4px"><option>loading…</option></select> <a id="logLink" href="#" target="_blank" rel="noopener" style="font-size:13px;color:#1e6fe0;font-weight:600">CSV ↗</a></div>`);
 panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:11px;color:#666;max-width:250px">Cookies only remember your area and favourite. Visits are counted by rough location (country, region, city), never by IP address.</div>`);
 if(SIBLINGS.length)panel.insertAdjacentHTML("beforeend",`<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:6px;font-size:13px">${SIBLINGS.map(x=>`<div><a href="${x.url}" style="color:#1e6fe0;font-weight:600">${x.name} ↗</a></div>`).join("")}</div>`);
+/* model accuracy, last thing in the panel; the monthly review writes data/accuracy.json */
+panel.insertAdjacentHTML("beforeend",`<div id="acc" style="border-top:1px solid #ddd;margin-top:8px;padding-top:8px;max-width:250px;display:none"></div>`);
+fetch("data/accuracy.json?"+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(a=>{
+  const day=s=>new Date(s+"T00:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"}),ids=[...new Set(a.models.map(m=>m.area))];
+  const td=(v,c)=>`<td style="text-align:right;padding:1px 0 1px 7px;vertical-align:top${c||""}">${v}</td>`;
+  let h=`<b style="font-size:13px">Model accuracy</b><table style="width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums">`;
+  for(const id of ids){const ms=a.models.filter(m=>m.area===id).sort((x,y)=>(x.kn??99)-(y.kn??99)),ar=AREAS_BY_ID(id);
+    h+=`<tr style="font-weight:700"><td style="padding-top:6px">${ar?ar.name:id}</td>${td("kn",";padding-top:6px")}${td("no&nbsp;model",";padding-top:6px")}${td("deg",";padding-top:6px")}</tr>`;
+    for(const m of ms)h+=`<tr><td style="padding:1px 0">${m.name}</td>`+(m.kn==null?td("–")+td("–")+td("–"):td(m.kn.toFixed(1))+td(m.simple_kn.toFixed(1),";color:#666")+td(m.deg))+`</tr>`}
+  const el=$("#acc");el.innerHTML=h+`</table><div style="font-size:11px;color:#666;margin-top:6px">Typical error in wind speed (kn) and direction (deg), lower is better. No model: a plain average of nearby stations, on the same readings. Each station is hidden in turn and estimated from the others, ${a.days} days to ${day(a.to)}. Some settings were chosen on some of these days, so figures can flatter. A dash means not enough readings. Updated monthly.</div>`;el.style.display=""}).catch(e=>console.warn("accuracy table:",e));
 function AREAS_BY_ID(id){return (CFG.areas||[]).find(a=>a.id===id)}
 const BAR_AREAS={drift:["derwent"],driftwind:["derwent"],waterppb:["port-phillip","corio"],waterppbw:["port-phillip","corio"],waterpd:["port-dalrymple"],waterpdw:["port-dalrymple"],waterlm:["lake-macquarie"],flowppb:["port-phillip","corio"],flowpps:["port-phillip","corio"]};
 function flowBars(){   // a model or current panel shows only while its area is on screen; a model in two areas shows the nearer one's

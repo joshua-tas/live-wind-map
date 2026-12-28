@@ -4,7 +4,7 @@
 Reads data/log/*.csv and, if given, the archive (YYYY/*.csv.gz). Output: {"st": {name: [lat, lon, elev|null]}, "r": {name: [[unix_minute, kn, dir], ...]}}"""
 import argparse, datetime as dt, glob, gzip, json, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SKIP = ("openmeteo", "om", "rems_tide")                       # estimates and tide; currents are skipped below
+WIND = ("bom", "pv", "lw", "cwop", "rgyc", "rems_wind")        # measured wind from the sources the site shows
 a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("--archive", default=""); o = a.parse_args()
 T = json.load(open(os.path.join(ROOT, "data/terrain-derwent-own.json"))); st, R = {}, {}
 files = glob.glob(os.path.join(ROOT, "data/log/2*.csv")) + (glob.glob(os.path.expanduser(o.archive) + "/*/2*.csv.gz") if o.archive else [])
@@ -14,7 +14,7 @@ for f in sorted(files):
         for ln in fh:
             try:
                 t, src, _, rest = ln.rstrip("\n").split(",", 3)
-                if src in SKIP or src.startswith("rems_cur"): continue
+                if src not in WIND: continue
                 name, la, lo, kn, _, d = rest.rsplit(",", 5)
                 if not kn or not d: continue
                 la, lo = float(la), float(lo)

@@ -1,0 +1,121 @@
+{
+ "updated": "2026-12-28",
+ "from": "2026-12-15",
+ "to": "2026-12-28",
+ "days": 14,
+ "models": [
+  {
+   "key": "flow",
+   "name": "Sonnet 5.5: Landfall",
+   "area": "derwent",
+   "kn": 3.0,
+   "deg": 35,
+   "simple_kn": 3.6,
+   "simple_deg": 35
+  },
+  {
+   "key": "flowopus",
+   "name": "Opus 5.6: Valley",
+   "area": "derwent",
+   "kn": 3.2,
+   "deg": 33,
+   "simple_kn": 3.5,
+   "simple_deg": 32
+  },
+  {
+   "key": "flowown",
+   "name": "Opus 5.6: Ridgeline",
+   "area": "derwent",
+   "kn": 3.1,
+   "deg": 35,
+   "simple_kn": 3.6,
+   "simple_deg": 35
+  },
+  {
+   "key": "flowlocal",
+   "name": "Opus 5.6: Local Knowledge",
+   "area": "derwent",
+   "kn": 3.2,
+   "deg": 33,
+   "simple_kn": 3.5,
+   "simple_deg": 32
+  },
+  {
+   "key": "flowremarkable",
+   "name": "Opus 4.6: Remarkable",
+   "area": "derwent",
+   "kn": 3.3,
+   "deg": 33,
+   "simple_kn": 3.5,
+   "simple_deg": 32
+  },
+  {
+   "key": "flowcfd",
+   "name": "CFD Nowcast",
+   "area": "derwent",
+   "kn": 5.9,
+   "deg": 42,
+   "simple_kn": 3.4,
+   "simple_deg": 31
+  },
+  {
+   "key": "flowcfd50",
+   "name": "Opus 5.6: Derwent CFD 50 m",
+   "area": "derwent",
+   "kn": 3.1,
+   "deg": 30,
+   "simple_kn": 3.5,
+   "simple_deg": 32
+  },
+  {
+   "key": "flowcfdlm",
+   "name": "Opus 5.6: Lake Macquarie CFD 50 m",
+   "area": "lake-macquarie"
+  },
+  {
+   "key": "flowcfdcorio",
+   "name": "Opus 5.6: Corio Bay CFD 50 m",
+   "area": "corio",
+   "kn": 3.4,
+   "deg": 15,
+   "simple_kn": 3.7,
+   "simple_deg": 15
+  },
+  {
+   "key": "flowcfdsyd",
+   "name": "Opus 5.6: Sydney CFD 50 m",
+   "area": "sydney",
+   "kn": 4.1,
+   "deg": 18,
+   "simple_kn": 4.9,
+   "simple_deg": 18
+  },
+  {
+   "key": "flowcombined",
+   "name": "Opus 5.6: Combined",
+   "area": "derwent",
+   "kn": 3.0,
+   "deg": 29,
+   "simple_kn": 3.5,
+   "simple_deg": 32
+  },
+  {
+   "key": "flowppb",
+   "name": "Opus 5.6: Valley",
+   "area": "port-phillip",
+   "kn": 3.6,
+   "deg": 16,
+   "simple_kn": 4.6,
+   "simple_deg": 16
+  },
+  {
+   "key": "flowpps",
+   "name": "Sonnet 5.5: Landfall",
+   "area": "port-phillip",
+   "kn": 3.7,
+   "deg": 17,
+   "simple_kn": 4.6,
+   "simple_deg": 16
+  }
+ ]
+}
