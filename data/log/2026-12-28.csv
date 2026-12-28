@@ -10086,7 +10086,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-28T07:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,15,16.7,65
 2026-12-28T07:16:12Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,9.7,12.4,94
 2026-12-28T07:18:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,9,13.6,350
+2026-12-28T07:18:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,12.2,12.5,54
 2026-12-28T07:18:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,16.2,17.6,73
+2026-12-28T07:18:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,9.8,19.9,9
 2026-12-28T07:18:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,9,15.2,13
 2026-12-28T07:18:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,8.8,12.9,354
 2026-12-28T07:18:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,14.8,16.7,63
@@ -10133,6 +10135,16 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-28T07:21:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,6,12.7,349
 2026-12-28T07:21:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,14.4,16.7,59
 2026-12-28T07:22:12Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,5.9,10.8,101
+2026-12-28T07:24:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,11.6,16.1,339
+2026-12-28T07:24:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,5.4,6.6,86
+2026-12-28T07:24:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,11.7,12.4,53
+2026-12-28T07:24:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,14.9,17,68
+2026-12-28T07:24:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.9,18.8,38
+2026-12-28T07:24:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11.7,17.6,344
+2026-12-28T07:24:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,5.3,12.2,340
+2026-12-28T07:24:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,15.4,18,58
 2026-12-28T07:24:12Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,8.1,12.4,101
 2026-12-28T07:24:55Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,5,6,205
 2026-12-28T07:25:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,4,6,358
+2026-12-28T07:26:10Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,7.6,11.3,94
+2026-12-28T07:28:10Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,7.0,11.9,102
