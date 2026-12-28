@@ -25,6 +25,7 @@
 .drift-bar{background:#ffffffe8;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
   border-radius:14px;box-shadow:0 2px 10px #0004;padding:7px 10px 8px;font:13px -apple-system,system-ui,sans-serif;color:#12355b;display:none;margin-top:6px}
 .drift-bar.show{display:block}
+.drift-bar.far{display:none!important}
 body.sheet-open .drift-bar{display:none}
 .drift-bar .r1{display:flex;align-items:center;gap:6px}
 .drift-bar .r1 b{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -47,6 +48,7 @@ body.sheet-open .drift-bar{display:none}
 .drift-bar .cur-key p{margin:1px 0 0}
 .drift-bar .shrink{border:1px solid #116466;color:#116466;font-size:12px;min-height:30px;white-space:nowrap}
 .drift-bar.small>.sub,.drift-bar.small .obs-info,.drift-bar.small .tide-leg,.drift-bar.small .note{display:none}
+@media(max-width:600px){.drift-bar.small>.sub{display:block}.drift-bar{max-height:62dvh;overflow-y:auto}}
 .drift-bar .tide-graph{margin-top:6px}
 .drift-bar .tide-graph svg{display:block;width:100%;height:100px}
 .drift-bar .tide-leg{display:flex;gap:8px;font-size:10px;color:#555;flex-wrap:wrap;margin-top:2px}
@@ -210,7 +212,7 @@ body.sheet-open .drift-bar{display:none}
     // --- control bar (inside the dock) ---
     const dock = C.dock;
     const bar = document.createElement("div");
-    bar.className = "drift-bar";
+    bar.className = "drift-bar"; bar.dataset.k = KEY;
     bar.innerHTML = `
       <div class="r1"><b>${TITLE}</b><span class="fl-beta">BETA</span><button type="button" class="shrink"></button></div>
       <div class="sub">${isWind ? "CSIRO Storm Bay tidal harmonics + wind-driven current from live readings" : "CSIRO Storm Bay tidal harmonics (8 constituents) · calibrated with live current meters · not for navigation"}</div>
@@ -247,7 +249,7 @@ body.sheet-open .drift-bar{display:none}
       shrinkBtn.setAttribute("aria-expanded", String(!on));
     }
     let small = false;
-    try { small = localStorage.getItem("drift-small") === "1"; } catch (e) { /* private browsing */ }
+    try { const v = localStorage.getItem("drift-small"); small = v ? v === "1" : innerWidth <= 600; } catch (e) { small = innerWidth <= 600; }
     setSmall(small);
     shrinkBtn.addEventListener("click", (e) => {
       e.stopPropagation();

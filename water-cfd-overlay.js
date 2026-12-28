@@ -49,7 +49,7 @@
     C.dock.appendChild(bar);
     const $ = (s) => bar.querySelector(s), on = () => layer.on, hhmm = (t) => new Date(t).toLocaleTimeString("en-AU", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
     const setSmall = (v) => { small = v; bar.classList.toggle("small", v); $(".shrink").textContent = v ? "More ▴" : "Shrink ▾"; $(".shrink").setAttribute("aria-expanded", String(!v)); };
-    try { small = localStorage.getItem("drift-small") === "1"; } catch (e) { /* private browsing */ }
+    try { const v = localStorage.getItem("drift-small"); small = v ? v === "1" : innerWidth <= 600; } catch (e) { small = innerWidth <= 600; }
     setSmall(small);
     $(".shrink").onclick = (e) => { e.stopPropagation(); setSmall(!small); try { localStorage.setItem("drift-small", small ? "1" : "0"); } catch (x) { /* ignore */ } draw(); };
     const btns = bar.querySelectorAll(".fb-ahead button");
