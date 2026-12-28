@@ -4,7 +4,7 @@
 Reads data/log/*.csv and, if given, the archive (YYYY/*.csv.gz). Output: {"st": {name: [lat, lon, elev|null]}, "r": {name: [[unix_minute, kn, dir], ...]}}"""
 import argparse, datetime as dt, glob, gzip, json, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-WIND = ("bom", "pv", "lw", "cwop", "rgyc", "rems_wind")        # measured wind from the sources the site shows
+WIND = ("bom", "pv", "lw", "cwop", "rgyc", "rems_wind", "holfuy")        # measured wind from the sources the site shows
 a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("--archive", default=""); o = a.parse_args()
 T = json.load(open(os.path.join(ROOT, "data/terrain-derwent-own.json"))); st, R = {}, {}
 files = glob.glob(os.path.join(ROOT, "data/log/2*.csv")) + (glob.glob(os.path.expanduser(o.archive) + "/*/2*.csv.gz") if o.archive else [])

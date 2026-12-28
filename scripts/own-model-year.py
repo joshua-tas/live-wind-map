@@ -7,6 +7,7 @@ import sys, os, json, time, re, urllib.request, urllib.parse, datetime as dt
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); D, what = sys.argv[1], sys.argv[2]; os.makedirs(D, exist_ok=True)
 T1 = dt.date.fromisoformat(sys.argv[4]) if len(sys.argv) > 4 else dt.date.today(); T0 = dt.date.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else T1 - dt.timedelta(365)
 C = json.load(open(os.path.join(ROOT, "config/site.json")))
+B = json.load(open(os.path.join(ROOT, "data/terrain-derwent-own.json"))); NEAR = lambda s: B["s"] - .6 < s["lat"] < B["n"] + .6 and B["w"] - .7 < s["lon"] < B["e"] + .7      # every station the page feeds to the model
 def get(u, tries=4):
     for i in range(tries):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=300).read().decode("utf-8", "replace")
@@ -19,7 +20,7 @@ def save(name, f, pause):
     if s: open(p + ".part", "w").write(s); os.replace(p + ".part", p); print(name, len(s), flush=True)
     time.sleep(pause)
 if what == "bom":
-    ids = {{"94619": "94975"}.get(s["id"], s["id"]) for s in C["bom"]["stations"] if s.get("area") == "derwent"}     # Hobart Airport: page number -> number used in the reports
+    ids = {{"94619": "94975"}.get(s["id"], s["id"]) for s in C["bom"]["stations"] if NEAR(s)}     # Hobart Airport: page number -> number used in the reports
     def pull(pre, a, b):                                      # a number range at once, one calendar month at a time (longer spans come back with days missing); keep ours
         t = get("https://www.ogimet.com/cgi-bin/getsynop?block=%s&begin=%s0000&end=%s2359" % (pre, a.strftime("%Y%m%d"), (b - dt.timedelta(1)).strftime("%Y%m%d")))
         r = "".join(l + "\n" for l in (t or "").splitlines() if l[:5] in ids)

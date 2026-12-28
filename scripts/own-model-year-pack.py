@@ -3,7 +3,8 @@
 METAR.csv = Hobart Airport (YMHB) reports from the Iowa Environmental Mesonet: cloud amount and whether it rained (hourly rain amounts are not in the BOM reports)."""
 import sys, os, json, csv, glob, re, datetime as dt
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); D, METAR, OUT = sys.argv[1:4]
-C = json.load(open(os.path.join(ROOT, "config/site.json"))); S = {{"94619": "94975"}.get(s["id"], s["id"]): s for s in C["bom"]["stations"] if s.get("area") == "derwent"}
+C = json.load(open(os.path.join(ROOT, "config/site.json"))); B = json.load(open(os.path.join(ROOT, "data/terrain-derwent-own.json"))); NEAR = lambda s: B["s"] - .6 < s["lat"] < B["n"] + .6 and B["w"] - .7 < s["lon"] < B["e"] + .7
+S = {{"94619": "94975"}.get(s["id"], s["id"]): s for s in C["bom"]["stations"] if NEAR(s)}      # wind: every station the page feeds to the model; weather: only the ones in data/wx.json
 U = dt.timezone.utc; mins = lambda *a: int(dt.datetime(*a, tzinfo=U).timestamp() // 60)
 st, R, W = {}, {}, {}; bad = 0
 def put(name, lat, lon, t, kn, d):
@@ -25,7 +26,7 @@ for f in sorted(glob.glob(D + "/syn-*.csv")):
             if re.fullmatch(r"1[01]\d{3}", q): v[0] = int(q[2:]) / 10 * (-1 if q[1] == "1" else 1)
             elif re.fullmatch(r"2[01]\d{3}", q): v[1] = int(q[2:]) / 10 * (-1 if q[1] == "1" else 1)
             elif re.fullmatch(r"4\d{4}", q): x = int(q[1:]) / 10; v[3] = x + 1000 if x < 500 else x
-        if v[0] is not None or v[3] is not None: W.setdefault(s["name"], {})[t] = v
+        if s.get("area") == "derwent" and (v[0] is not None or v[3] is not None): W.setdefault(s["name"], {})[t] = v
 reg = C["rems"] if isinstance(C["rems"], list) else [C["rems"]]
 for f in sorted(glob.glob(D + "/rems-*.json")):
     r = reg[int(os.path.basename(f).split("-")[1])]; ks, _, kd = r["wind"].get("keys") or ["WS60s10m", "WS3s10m", "WD60s"]
