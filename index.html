@@ -352,6 +352,7 @@ if(CFG.bom&&CFG.bom.stations.length)addLayer("bom","BOM stations","Measured · u
 if(CFG.pv&&CFG.pv.stations.length)addLayer("pv","Ports Victoria","Measured · via GitHub Action");
 if(CFG.lw&&CFG.lw.stations.length)addLayer("lw","Club and paragliding stations","Measured · via GitHub Action");
 if(CFG.cwop&&CFG.cwop.stations.length)addLayer("cwop","CWOP citizen stations","Measured · citizen weather, ~15 min");
+if(CFG.holfuy&&CFG.holfuy.stations.length)addLayer("holfuy","Holfuy stations","Measured · via GitHub Action");
 if(CFG.beacon)addLayer("beacon","RGYC No. 10 Beacon","Measured · club display, read by our Action");
 if(HAS_CUR)addLayer("tpc","Currents (TasPorts)","Measured · live");
 if(HAS_TIDE)addLayer("tide","Tide gauges","Measured · live");
@@ -445,7 +446,7 @@ window.WATERLM=WaterCfdOverlay({...driftCommon,key:"waterlm",title:"Tidal curren
   files:["data/water-lake-macquarie.json"],
   about:"A calculation of the tidal flow in the top metre of water, made for this map. It is not a measurement and not a forecast. Wind-driven flow, floods and rain are not included, and in the lake the wind often matters more than the tide. Lake levels at two gauges it was not tuned on were within about 3 cm over about one day of readings. No current measurements were found, so the speeds are untested, and the fastest speeds in the channel may read high. The channel's sand moves: depths date from 2012 (lake) and 2018 (channel). Depths: State of New South Wales and Office of Environment and Heritage, through AODN, CC BY 4.0. Shoreline: NSW Estuaries, State of New South Wales, CC BY. Ocean tide fitted to Fort Denison readings, University of Hawaii Sea Level Center."});}}
 const saved=JSON.parse(localStorage.getItem("layers-"+CFG.slug)||"{}");
-const LIVE_KEYS=["tpw","bom","pv","lw","cwop","beacon"];   // shown as the single "Live wind stations" tick
+const LIVE_KEYS=["tpw","bom","pv","lw","cwop","beacon","holfuy"];   // shown as the single "Live wind stations" tick
 const WATER_KEYS=["tpc","tide"];   // current meters and tide gauges: one tick
 for(const g of [LIVE_KEYS,WATER_KEYS]){const v=g.some(k=>saved[k]!==false);g.forEach(k=>saved[k]=v)}
 const panel=$("#panel");
@@ -569,8 +570,8 @@ const setInfo=(k,t)=>{
   const line=[old?"Measured · "+waterInfo[old].split(" · ").pop():"",...bad.map(x=>(x==="tide"?"Tide gauges":"Currents")+" not available")].filter(Boolean).join(" · ");
   for(const x of WATER_KEYS){const el=$("#i-"+x);if(el)el.textContent=line}};
 function addLoc(k,loc,stale,ring){
-  if(["bom","pv","lw","tpw","cwop","beacon"].includes(k)&&!loc.cur)HOBS[k+"|"+loc.name]={k,loc};
-  if(["bom","pv","lw","tpw","cwop","beacon"].includes(k)&&!loc.cur&&loc.kn!=null&&loc.dir!=null)FLOWOBS[loc.name]={name:loc.name,lat:loc.lat,lon:loc.lon,kn:loc.kn,dir:loc.dir,time:loc.time,stale:!!stale};
+  if(["bom","pv","lw","tpw","cwop","beacon","holfuy"].includes(k)&&!loc.cur)HOBS[k+"|"+loc.name]={k,loc};
+  if(["bom","pv","lw","tpw","cwop","beacon","holfuy"].includes(k)&&!loc.cur&&loc.kn!=null&&loc.dir!=null)FLOWOBS[loc.name]={name:loc.name,lat:loc.lat,lon:loc.lon,kn:loc.kn,dir:loc.dir,time:loc.time,stale:!!stale};
   L.marker([loc.lat,loc.lon],{icon:markerIcon(loc,stale),zIndexOffset:ring?900:0}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(layers[k].group)}
 // Where markers crowd: a speed number that would sit on another is hidden until you zoom in (the arrow stays), and a tide box moves off the arrows.
 const TIDE_SPOTS=[[0,0],[44,0],[-44,0],[0,32],[0,-36],[46,30],[-46,30],[46,-30],[-46,-30]];
@@ -766,6 +767,22 @@ async function loadLW(){
     setInfo("lw",n?`Measured · ${n} station${n===1?"":"s"} · ${ago(d.updated)}`:"No stations returned");return true;
   }catch(e){setInfo("lw","Not available right now");return false}
 }
+/* ---------- Holfuy stations via data/holfuy.json (paragliding/flying clubs, written by the Action) ---------- */
+async function loadHolfuy(){
+  if(!layers.holfuy)return;const g=layers.holfuy.group;
+  try{
+    const r=await fetch("data/holfuy.json?"+Date.now());if(!r.ok)throw new Error(r.status);const d=await r.json();
+    const meta=Object.fromEntries((CFG.holfuy.stations||[]).map(x=>[x.id,x]));
+    g.clearLayers();let n=0;
+    for(const s of d.stations||[]){if(s.kn==null)continue;n++;const stale=ageMin(s.time)>STALE_MIN,m=meta[s.id]||{};
+      const series=(s.h||[]).map(a=>({t:new Date(a[0]),kn:a[1],gust:a[2],dir:a[3]})).filter(x=>x.kn!=null);
+      addLoc("holfuy",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,kind:"Measured · Holfuy wind station",
+        res24:"Holfuy readings, about every 2 minutes.",res1:"Holfuy readings, about every 2 minutes.",
+        extra:(m.url?link(m.url,"Holfuy – this station"):"")+`<div class="note">Data from the Holfuy graph feed. Station operated by ${m.url&&m.url.includes("thpa")?"THPA":"a flying club"}.</div>`},stale);}
+    setInfo("holfuy",n?`Measured · ${n} station${n===1?"":"s"} · ${ago(d.updated)}`:"No stations returned");return true;
+  }catch(e){setInfo("holfuy","Not available right now");return false}
+}
+
 /* ---------- daily log list ---------- */
 async function loadLogs(){
   try{const r=await fetch("data/log/index.json?"+Date.now());const days=(await r.json()).reverse();
@@ -775,7 +792,7 @@ async function loadLogs(){
 /* ---------- orchestration ---------- */
 async function loadAll(){
   $("#status").textContent="Updating…";
-  const res=await Promise.allSettled([loadBOM(),loadPV(),loadLW(),loadCWOP(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
+  const res=await Promise.allSettled([loadBOM(),loadPV(),loadLW(),loadCWOP(),loadHolfuy(),loadBeacon(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
   res.forEach(r=>{if(r.status==="rejected")console.warn("source failed:",r.reason)});
   lastUpdated="updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
   $("#status").textContent="Updated "+lastUpdated.slice(8);

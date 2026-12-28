@@ -2,7 +2,7 @@
 # Appends every reading we have to one CSV per local day: data/log/YYYY-MM-DD.csv   (local day = config tz)
 #   time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 # sources: bom | rems_wind | rems_cur (kn=speed, dir=flows TOWARDS) | rems_cur1-3 (depth bands) |
-#          rems_tide (kn column = measured metres, gust_kn column = predicted metres) | bom_tide (kn = measured metres) | pv | lw
+#          rems_tide (kn column = measured metres, gust_kn column = predicted metres) | bom_tide (kn = measured metres) | pv | lw | holfuy
 # Rows are de-duplicated on (time_utc, source, id), so re-running is safe and gaps backfill. Also writes data/log/index.json.
 set -u
 cd "$(dirname "$0")/.."
@@ -17,6 +17,7 @@ TO_ROWS='.[] | select(.[0] != null and .[6] != null)
 [ -s data/pv.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"pv",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/pv.json >> /tmp/rows.txt
 [ -s data/lw.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"lw",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/lw.json >> /tmp/rows.txt
 [ -s data/cwop.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"cwop",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/cwop.json >> /tmp/rows.txt
+[ -s data/holfuy.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"holfuy",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/holfuy.json >> /tmp/rows.txt
 [ -s data/rgyc_hist.json ] && jq -r '[.[] | [.t,"rgyc","beacon10","RGYC No.10 Beacon",-38.12328,144.40202,.kn,.gust,.dir]] | '"$TO_ROWS" data/rgyc_hist.json >> /tmp/rows.txt
 if [ -s data/rems.json ]; then
   jq -r '[.wind[] | . as $s | $s.h[] | [.[0],"rems_wind",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/rems.json >> /tmp/rows.txt
