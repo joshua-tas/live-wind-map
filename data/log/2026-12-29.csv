@@ -1283,5 +1283,36 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-28T15:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,13,15,95
 2026-12-28T15:10:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,12,18,43
 2026-12-28T15:11:46Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,9.7,11.9,33
+2026-12-28T15:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,14.4,16.3,355
+2026-12-28T15:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,14.6,15.2,10
+2026-12-28T15:12:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,12.9,16,31
+2026-12-28T15:12:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.3,9.2,340
+2026-12-28T15:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,4.8,6.1,31
+2026-12-28T15:13:45Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,9.7,11.3,24
 2026-12-28T15:14:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,8,11,59
 2026-12-28T15:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,11,16,40
+2026-12-28T15:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,13.8,16.3,355
+2026-12-28T15:15:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,14.6,15.2,10
+2026-12-28T15:15:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,15.3,17.4,84
+2026-12-28T15:15:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,8.2,9.8,41
+2026-12-28T15:15:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,9.4,13.3,29
+2026-12-28T15:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,13.3,15.5,30
+2026-12-28T15:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,4.6,8.8,338
+2026-12-28T15:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,5.5,7.7,27
+2026-12-28T15:15:47Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,10.8,12.4,32
+2026-12-28T15:17:50Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,10.3,12.4,27
+2026-12-28T15:20:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,7.2,9.6,199
+2026-12-28T15:20:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,8,8,32
+2026-12-28T15:20:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,6.8,8.7,327
+2026-12-28T15:20:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.28,,9
+2026-12-28T15:20:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.32,,359
+2026-12-28T15:20:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.55,,157
+2026-12-28T15:20:00Z,rems_cur1,rc604,Tasman Bridge South,-42.8673,147.3469,0.83,,152
+2026-12-28T15:20:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.12,,159
+2026-12-28T15:20:00Z,rems_cur2,rc604,Tasman Bridge South,-42.8673,147.3469,0.22,,17
+2026-12-28T15:20:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.26,,358
+2026-12-28T15:20:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.24,,360
+2026-12-28T15:20:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.19,1.22,
+2026-12-28T15:20:00Z,rems_wind,rw605,Burnie (TasPorts),-41.05531,145.91196,9,14,113
+2026-12-28T15:20:00Z,rems_wind,rw609,Port Admin (Bell Bay),-41.135,146.8696,3,4,60
+2026-12-28T15:20:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,12,16,39
