@@ -16,6 +16,7 @@
   "areas": [
     {
       "id": "sydney",
+      "bounds": [[-34.15, 150.9], [-33.5, 151.5]],
       "name": "Sydney Harbour",
       "center": [
         -33.86,
@@ -25,6 +26,7 @@
     },
     {
       "id": "port-phillip",
+      "bounds": [[-38.55, 144.05], [-37.7, 145.3]],
       "name": "Port Phillip Bay",
       "center": [
         -38.05,
@@ -34,6 +36,7 @@
     },
     {
       "id": "corio",
+      "bounds": [[-38.25, 144.25], [-37.98, 144.62]],
       "name": "Corio Bay (Geelong)",
       "center": [
         -38.15,
@@ -43,6 +46,7 @@
     },
     {
       "id": "derwent",
+      "bounds": [[-43.5, 146.95], [-42.7, 147.7]],
       "name": "Derwent / Hobart",
       "center": [
         -42.95,
@@ -52,6 +56,7 @@
     },
     {
       "id": "port-dalrymple",
+      "bounds": [[-41.5, 146.6], [-40.9, 147.25]],
       "name": "Port Dalrymple (Tamar)",
       "center": [
         -41.12,
@@ -61,6 +66,7 @@
     },
     {
       "id": "tasmania",
+      "bounds": [[-43.75, 143.7], [-39.4, 148.6]],
       "name": "Tasmania",
       "center": [
         -41.9,
@@ -70,6 +76,7 @@
     },
     {
       "id": "lake-macquarie",
+      "bounds": [[-33.3, 151.35], [-32.85, 151.85]],
       "name": "Lake Macquarie",
       "center": [
         -33.08,

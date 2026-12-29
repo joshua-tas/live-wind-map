@@ -548,15 +548,34 @@ function renderAreaMenu(){
   $("#areaMenu").innerHTML=[{id:"all",name:"All areas"},...AREAS].map(a=>`<div class="row${a.id===curArea?" cur":""}" data-a="${a.id}"><span class="a">${a.name}</span>${a.id==="all"?"":`<button class="star" data-f="${a.id}" aria-label="${fav===a.id?"Remove favourite":"Set as favourite"}" title="${fav===a.id?"Your favourite (opens by default)":"Make this my favourite"}">${fav===a.id?"★":"☆"}</button>`}</div>`).join("")
     +`<div class="foot">★ favourite opens by default; otherwise the last area you viewed. Saved in a cookie on this device.</div>`;
 }
-function setArea(id,instant){
+function showArea(id){   // make this the selected area: name, layers section, address and next-visit memory
   const a=areaOf(id);curArea=a?id:"all";openSection(curArea);
-  const v=a?{c:a.center,z:a.zoom}:{c:CFG.center,z:CFG.zoom};
-  if(instant)map.setView(v.c,v.z,{animate:false});else map.flyTo(v.c,v.z,{duration:1.2});
   $("#areaName").textContent=a?a.name:"All areas";document.title=(a?a.name+" · ":"")+CFG.name;
   ck.set("lwm_last",curArea);try{history.replaceState(null,"","#"+curArea)}catch(e){}
-  renderAreaMenu();closeSheet();
+  renderAreaMenu();
+}
+let picking=false;   // true while the map is travelling to a picked area, so the places passed on the way are ignored
+function setArea(id,instant){
+  const a=areaOf(id);showArea(id);closeSheet();
+  const v=a?{c:a.center,z:a.zoom}:{c:CFG.center,z:CFG.zoom};
+  picking=true;
+  if(instant)map.setView(v.c,v.z,{animate:false});else map.flyTo(v.c,v.z,{duration:1.2});
   if(!instant)visit("area");
 }
+// The selection follows the map: the smallest area under the middle of the screen that is not too small for the zoom
+// (up to 2 levels out from its own zoom), otherwise "All areas". So Hobart zoomed out becomes Tasmania.
+function areaInView(){
+  const c=map.getCenter(),z=map.getZoom(),size=a=>(a.bounds[1][0]-a.bounds[0][0])*(a.bounds[1][1]-a.bounds[0][1]);
+  const hit=AREAS.filter(a=>a.bounds&&z>=a.zoom-2&&L.latLngBounds(a.bounds).contains(c)).sort((x,y)=>size(x)-size(y))[0];
+  return hit?hit.id:"all";
+}
+const counted=new Set();
+map.on("dragstart",()=>{picking=false});   // a drag cuts a flight short, so follow again
+map.on("moveend",()=>{
+  if(picking){picking=false;return}
+  const id=areaInView();if(id===curArea)return;
+  showArea(id);if(!counted.has(id)){counted.add(id);visit("area")}
+});
 $("#areaBtn").onclick=e=>{e.stopPropagation();$("#areaMenu").classList.toggle("open");$("#panel").classList.remove("open")};
 $("#areaMenu").addEventListener("click",e=>{e.stopPropagation();
   const s=e.target.closest(".star");if(s){const f=s.dataset.f;ck.set("lwm_fav",ck.get("lwm_fav")===f?"":f);renderAreaMenu();return}
