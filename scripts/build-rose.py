@@ -27,13 +27,20 @@ def rows(path):
             except ValueError:
                 continue
 
+FIX = json.load(open(os.path.join(ROOT, "config", "site.json"), encoding="utf-8")).get("dirTable", {})
+def true_dir(name, d):              # same as trueDir() in index.html; recent.json and the logs stay raw
+    T = FIX.get(name)
+    if not T: return d
+    x = (d % 360) / 45; i = int(x) % 8; f = x - int(x)
+    return (d - (T[i] * (1 - f) + T[(i + 1) % 8] * f)) % 360
+
 def month_summary(files):
     out = {}
     for p in files:
         for t, name, kn, d in rows(p):
             o = out.setdefault(name, {"bins": [0] * 80, "calm": 0})
             if kn < 1: o["calm"] += 1; continue
-            b = int(round((d % 360) / 22.5)) % 16
+            b = int(round(true_dir(name, d) / 22.5)) % 16
             k = next(i for i, (lo, hi) in enumerate(BANDS) if lo <= kn < hi)
             o["bins"][b * 5 + k] += 1
     return out

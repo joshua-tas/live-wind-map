@@ -126,6 +126,7 @@ body.flow-on .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.08
       if (C.ahead && live && nObs) { if (!seen.length || at - seen[seen.length - 1].t >= 5) seen.push({ t: at, obs }); while (seen[0].t < at - 90) seen.shift(); }
       const next = ahead && nObs >= 3 ? lookAhead(obs, at) : null; if (next && next.length) obs = next;
       shownFor = next && next.length ? `expected ${fmtT(at + ahead * 60)} (+${ahead} h)` : "";
+      if (C.fixDir) obs = obs.map((o) => Object.assign({}, o, { dir: C.fixDir(o.name, o.dir) }));   // after the look-ahead, which works in raw readings
       F = nObs >= 3 ? model.run(obs) : null;
       $b("#fbSub").textContent = F ? (shownFor ? `Look-ahead · ${shownFor}, from ${live ? "the latest readings" : "readings at " + fmtT(t)}; arrows still show the readings` : live ? `Live · ${nObs} stations${C.updated ? " · " + C.updated() : ""}` : `Past map · ${fmtT(t)} · ${nObs} stations`) : (live ? "Waiting for live readings…" : "Not enough readings at this time");
       layer._paint();

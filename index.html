@@ -312,7 +312,7 @@ async function fillRose(loc,tok){
   const el=document.getElementById("rose");if(!el)return;
   const [recent,ridx]=await Promise.all([roseJson("data/recent.json",300e3),roseJson("data/rose/index.json",3600e3)]);
   const m=new Map();
-  for(const a of ((recent&&recent.s&&recent.s[loc.name])||[]))m.set(a[0],{kn:a[1],dir:a[2],t:a[0]*6e4});
+  for(const a of ((recent&&recent.s&&recent.s[loc.name])||[]))m.set(a[0],{kn:a[1],dir:trueDir(loc.name,a[2]),t:a[0]*6e4});
   for(const o of loc.series||[])if(o.kn!=null&&o.dir!=null)m.set(Math.round(+o.t/6e4),{kn:o.kn,dir:o.dir,t:+o.t});
   const months={};
   for(const mo of ((ridx&&ridx.months)||[])){const d=await roseJson("data/rose/"+mo+".json",3600e3);const x=d&&d[loc.name];if(x)months[mo]=x}
@@ -388,7 +388,7 @@ function drawPast(){HG.clearLayers();const t=TIME.t();if(t==null||!TIME.hist)ret
   for(const {k,loc} of Object.values(HOBS)){if(!layers[k]||!layers[k].on)continue;
     const a=TIME.hist.s[loc.name];if(!a)continue;let best=null,bd=1e9;for(const r of a){const d=Math.abs(r[0]-t);if(d<bd){bd=d;best=r}}
     if(!best||bd>20||best[1]==null)continue;
-    L.marker([loc.lat,loc.lon],{icon:markerIcon({...loc,kn:best[1],dir:best[2]},false,"hs")}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(HG)}}
+    L.marker([loc.lat,loc.lon],{icon:markerIcon({...loc,kn:best[1],dir:trueDir(loc.name,best[2])},false,"hs")}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(HG)}}
 hb("#hbRange").oninput=e=>{TIME.stop();TIME.set(+e.target.value)};
 hb("#hbPrev").onclick=()=>{TIME.stop();TIME.set(TIME.idx-1)};hb("#hbNext").onclick=()=>{TIME.stop();TIME.set(TIME.idx+1)};
 hb("#hbLive").onclick=()=>{TIME.stop();TIME.set(TIME.steps.length-1)};
@@ -403,7 +403,7 @@ const FLOW_CFG={flow:"flow",flowopus:"flowOpus",flowown:"flowOwn",flowlocal:"flo
 const FLOW_KEYS=FLOW_GROUPS.flat();   // models named after the AI model that built them (four for Hobart, two for Port Phillip); one shows at a time
 const aheadBy=window.FlowModelOwn&&CFG.flowOwn?{ahead:[1,2,3],wx:"data/wx.json",trained:CFG.flowOwn.trained,predict:FlowModelOwn.predictor(CFG.flowOwn.options)}:{};   // one look-ahead for the Derwent Opus models: station readings, BOM weather and tides, season; its files load on first use
 const nearArea=c=>()=>{const a=c&&AREAS_BY_ID(c.area);return !a||map.getBounds().intersects(L.latLng(a.center).toBounds(60000))};
-const flowCommon={time:TIME,dock:$("#dock"),hbar,map,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated};
+const flowCommon={fixDir:trueDir,time:TIME,dock:$("#dock"),hbar,map,scale:WIND_SCALE,css:SCALE_CSS,addLayer,layers,TZ,FLOWOBS,updated:()=>lastUpdated};
 if(CFG.flow&&window.FlowOverlay&&window.FlowModel)window.FLOW=FlowOverlay({...flowCommon,key:"flow",cfg:CFG.flow,Model:FlowModel.Model,name:"Sonnet 5.5: Landfall",note:"Hobart · modelled from live stations and terrain · off by default",
   about:"Estimated from the live station readings and the shape of the land (Hobart and the Derwent only). It is a beta model, not a forecast and not a measurement. Tested on the last 7 days of readings by hiding each station in turn: typical error about 2.2 kn and 35°. Light winds, sea breezes, gusts and the lee of Kunanyi are the weakest; the summit cannot be predicted from the low stations."});
 if(CFG.flowOpus&&window.FlowOverlay&&window.FlowModelOpus)window.FLOWOPUS=FlowOverlay({...flowCommon,key:"flowopus",cfg:CFG.flowOpus,Model:FlowModelOpus.Model,...aheadBy,name:"Opus 5.6: Valley",note:"Derwent · now and 1 to 3 h ahead · 45 m terrain, cliffs and hills · off by default",
@@ -432,7 +432,7 @@ if(CFG.flowPpb&&window.FlowOverlay&&window.FlowModelOpus)window.FLOWPPB=FlowOver
   about:"Estimated from the live station readings around Port Phillip Bay and a 240 m height grid: wind loses speed after crossing land and city and picks up again over open water, with small effects from hills. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.5 kn and 17°. It reads low at the Heads (Point Lonsdale, about 3.5 kn) and high in the city and Frankston. Bass Strait outside the Heads, hilltops, gusts and sudden wind changes are the least certain."});
 if(CFG.flowPps&&window.FlowOverlay&&window.FlowModel)window.FLOWPPS=FlowOverlay({...flowCommon,key:"flowpps",cfg:CFG.flowPps,Model:FlowModel.Model,name:"Sonnet 5.5: Landfall",place:"Port Phillip",note:"Port Phillip Bay · modelled from live stations and land upwind · off by default",
   about:"Estimated from the live station readings and the shape of the land around Port Phillip and Corio Bay. Wind that has crossed land is slowed, more the further it has come over land. It is a beta model, not a forecast and not a measurement. Tested on 7 days of readings by hiding each station in turn: typical error about 2.6 kn and 18°. Effects in the lee of hills have not been measured here. Light winds, sea breezes and gusts are the weakest."});
-if(window.DriftOverlay){const driftCommon={map,TZ,dock:$("#dock"),addLayer,layers,FLOWOBS:()=>Object.values(FLOWOBS).map(o=>[o.name,o.lat,o.lon,o.kn,o.dir,o.stale])};
+if(window.DriftOverlay){const driftCommon={map,TZ,dock:$("#dock"),addLayer,layers,FLOWOBS:()=>Object.values(FLOWOBS).map(o=>[o.name,o.lat,o.lon,o.kn,trueDir(o.name,o.dir),o.stale])};
 window.DRIFT=DriftOverlay({...driftCommon,key:"drift",note:"Derwent · CSIRO TASSE tidal harmonics · 6 h back and ahead · BETA · off by default"});
 window.DRIFTWIND=DriftOverlay({...driftCommon,key:"driftwind",windMode:true,note:"Derwent · tidal + wind-driven current from live stations · BETA · off by default"});
 if(window.WaterCfdOverlay){const water={...driftCommon,files:["data/water-port-phillip.json","data/water-corio-bay.json"],about:"A calculation of the water flow made for this map, not a measurement and not a forecast. Speeds are averages over the depth, so the surface can run faster. Checked at four tide gauges it was not tuned on: the main tide is within 6% in height and about 4 to 13 minutes late. At The Rip, slack water is within about 17 minutes of the Bureau of Meteorology table, but the peak speeds read about a quarter too low: expect more current at the Heads than shown. No current readings were found inside the bay, so speeds there are untested, and so is the wind-driven part. River flow, surge and waves are not included. Seabed: Geoscience Australia, AusBathyTopo 30 m, CC BY 4.0. Tides: Bureau of Meteorology gauges through GESLA-4."};
@@ -579,9 +579,14 @@ const setInfo=(k,t)=>{
   const old=got.filter(x=>!bad.includes(x)).sort((a,b)=>mins(waterInfo[b])-mins(waterInfo[a]))[0];
   const line=[old?"Measured · "+waterInfo[old].split(" · ").pop():"",...bad.map(x=>(x==="tide"?"Tide gauges":"Currents")+" not available")].filter(Boolean).join(" · ");
   for(const x of WATER_KEYS){const el=$("#i-"+x);if(el)el.textContent=line}};
+/* Sensors that read a wind direction wrongly: CFG.dirTable = {station: degrees to take off at readings of N, NE, E ... NW}. Logs and data files keep the raw reading. */
+function trueDir(name,d){const T=CFG.dirTable&&CFG.dirTable[name];if(!T||d==null)return d;const x=((d%360)+360)%360/45,i=Math.floor(x)%8,f=x-Math.floor(x);return Math.round(d-(T[i]*(1-f)+T[(i+1)%8]*f)+720)%360}
 function addLoc(k,loc,stale,ring){
+  const raw=loc.dir;
+  if(!loc.cur&&CFG.dirTable&&CFG.dirTable[loc.name]){const fix=a=>a&&a.map(x=>({...x,dir:trueDir(loc.name,x.dir)}));
+    loc={...loc,dir:trueDir(loc.name,loc.dir),series:fix(loc.series),series1:fix(loc.series1),kind:loc.kind+" · direction corrected"}}
   if(["bom","pv","lw","tpw","cwop","beacon","holfuy"].includes(k)&&!loc.cur)HOBS[k+"|"+loc.name]={k,loc};
-  if(["bom","pv","lw","tpw","cwop","beacon","holfuy"].includes(k)&&!loc.cur&&loc.kn!=null&&loc.dir!=null)FLOWOBS[loc.name]={name:loc.name,lat:loc.lat,lon:loc.lon,kn:loc.kn,dir:loc.dir,time:loc.time,stale:!!stale};
+  if(["bom","pv","lw","tpw","cwop","beacon","holfuy"].includes(k)&&!loc.cur&&loc.kn!=null&&loc.dir!=null)FLOWOBS[loc.name]={name:loc.name,lat:loc.lat,lon:loc.lon,kn:loc.kn,dir:raw,time:loc.time,stale:!!stale};
   L.marker([loc.lat,loc.lon],{icon:markerIcon(loc,stale),zIndexOffset:ring?900:0}).on("click",e=>{L.DomEvent.stopPropagation(e);openSheet(loc);lift([loc.lat,loc.lon])}).addTo(layers[k].group)}
 // Where markers crowd: a speed number that would sit on another is hidden until you zoom in (the arrow stays), and a tide box moves off the arrows.
 const TIDE_SPOTS=[[0,0],[44,0],[-44,0],[0,32],[0,-36],[46,30],[-46,30],[46,-30],[-46,-30]];

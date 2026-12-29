@@ -1,4 +1,8 @@
 {
+  "dirTable": {
+    "John Garrow Light": [41, 49, 44, 34, 45, 62, 47, 28],
+    "Hobart Port Tower": [26, 37, 28, 16, 21, 29, 17, 13]
+  },
   "slug": "live-wind-map",
   "name": "Live wind map",
   "short": "Live Wind",
@@ -1314,10 +1318,7 @@
     "options": {
       "corr": 20,
       "nug": 0.3,
-      "fix": {
-        "John Garrow Light": -45,
-        "Hobart Port Tower": -24
-      }
+      "fix": {}
     }
   },
   "flowCfdLm": {
@@ -1357,10 +1358,7 @@
       "wCfd": 0.5,
       "wVal": 0.5,
       "wLand": 0.35,
-      "fix": {
-        "John Garrow Light": -45,
-        "Hobart Port Tower": -24
-      }
+      "fix": {}
     }
   },
   "holfuy": {
