@@ -7004,8 +7004,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-29T01:09:00Z,bom,95977,Grove,-42.9844,147.0756,11,32,0
 2026-12-29T01:09:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,21.7,31.4,345
 2026-12-29T01:09:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,24.9,30.7,356
+2026-12-29T01:09:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,20.1,24.3,355
+2026-12-29T01:09:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,15.5,26,3
 2026-12-29T01:09:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,18.9,29.9,3
 2026-12-29T01:09:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,13.5,21.5,359
+2026-12-29T01:09:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,20.5,26,356
 2026-12-29T01:09:53Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,15.7,17.8,5
 2026-12-29T01:10:00Z,bom,95952,Mount Read,-41.8444,145.5417,26,33,22.5
 2026-12-29T01:10:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,7.8,10.4,61
@@ -7054,5 +7057,18 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-29T01:14:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,16,24,10
 2026-12-29T01:15:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,1.7,7.0,21
 2026-12-29T01:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,19,24,16
+2026-12-29T01:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,20.5,26,351
+2026-12-29T01:15:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,23.8,32.8,353
+2026-12-29T01:15:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,19.8,23.9,357
+2026-12-29T01:15:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,18.2,26.1,14
+2026-12-29T01:15:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,17.8,31.6,3
+2026-12-29T01:15:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,18.6,26.3,3
+2026-12-29T01:15:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,12.3,18.9,356
+2026-12-29T01:15:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,24.2,29.6,353
 2026-12-29T01:15:54Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,19.4,21.6,5
 2026-12-29T01:16:54Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,21.9,30,5
+2026-12-29T01:17:53Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,19.4,21.6,8
+2026-12-29T01:20:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,8.5,9.6,58
+2026-12-29T01:20:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,12,13,11
+2026-12-29T01:20:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,14.3,20.0,321
+2026-12-29T01:20:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,20,26,33
