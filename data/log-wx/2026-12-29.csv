@@ -305,7 +305,7 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2026-12-29T04:30:00Z,obs,95988,Maria Island,21.3,17.5,79,999,,0,,
 2026-12-29T05:00:00Z,obs,94619,Hobart Airport,31.3,13.1,33,996.3,0,0,,
 2026-12-29T05:00:00Z,obs,94951,Dunalley,23.7,22.1,91,998,,0,,
-2026-12-29T05:00:00Z,obs,94964,Bushy Park,30.9,15.7,40,,,0,,
+2026-12-29T05:00:00Z,obs,94964,Bushy Park,30.9,15.7,39,,,0,,
 2026-12-29T05:00:00Z,obs,94970,Hobart (Ellerslie Road),31.5,11.8,30,996.4,,0,,
 2026-12-29T05:00:00Z,obs,94988,Dennes Point (Bruny Island),25.1,15.7,56,996.5,,0,,
 2026-12-29T05:00:00Z,obs,95967,Cape Bruny,29.2,13.8,39,994.9,,0,,
