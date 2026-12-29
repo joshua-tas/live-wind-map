@@ -14245,7 +14245,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-29T12:55:54Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,16.7,22.1,334
 2026-12-29T12:56:54Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,14.8,19,260
 2026-12-29T12:57:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,22.7,28.6,273
+2026-12-29T12:57:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,19.9,24.1,258
 2026-12-29T12:57:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,9.1,16.1,228
 2026-12-29T12:57:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,19.6,29.6,238
+2026-12-29T12:57:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,9.8,15.4,245
 2026-12-29T12:58:01Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,16.2,21.1,339
 2026-12-29T12:59:54Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,21.1,26.5,341
