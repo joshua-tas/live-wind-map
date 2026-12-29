@@ -1,0 +1,5 @@
+time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,rain_since_9am_mm,sea_temp_c,tide_m
+2027-01-01T17:45:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,1.42
+2027-01-02T01:27:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.51
+2027-01-02T07:39:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.93
+2027-01-02T11:28:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.84
