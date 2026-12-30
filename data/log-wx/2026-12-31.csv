@@ -1,5 +1,5 @@
 time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,rain_since_9am_mm,sea_temp_c,tide_m
-2026-12-30T14:00:00Z,obs,94619,Hobart Airport,9.7,3.2,64,1012.1,0,0.2,,
+2026-12-30T14:00:00Z,obs,94619,Hobart Airport,9.7,3.2,64,1012.1,,0.2,,
 2026-12-30T14:00:00Z,obs,94951,Dunalley,12.2,9.2,82,1011.9,,0.2,,
 2026-12-30T14:00:00Z,obs,94964,Bushy Park,7.4,5.5,88,,,0,,
 2026-12-30T14:00:00Z,obs,94970,Hobart (Ellerslie Road),10.8,3.1,59,1012.2,,0.2,,
