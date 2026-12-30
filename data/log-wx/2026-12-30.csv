@@ -246,7 +246,7 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2026-12-30T02:00:00Z,obs,94951,Dunalley,16.3,13.6,84,1003.9,,0,,
 2026-12-30T02:00:00Z,obs,94964,Bushy Park,17.2,7.3,52,,,0,,
 2026-12-30T02:00:00Z,obs,94970,Hobart (Ellerslie Road),19.1,5.6,41,1004.1,,0,,
-2026-12-30T02:00:00Z,obs,94988,Dennes Point (Bruny Island),15.4,8.6,63,1004.1,,0.4,,
+2026-12-30T02:00:00Z,obs,94988,Dennes Point (Bruny Island),15.4,8.6,64,1004.1,,0.4,,
 2026-12-30T02:00:00Z,obs,95967,Cape Bruny,11.7,9.3,85,1004.4,,1.8,,
 2026-12-30T02:00:00Z,obs,95972,Campania,17.7,10.1,61,,,0.4,,
 2026-12-30T02:00:00Z,obs,95977,Grove,16,6.2,52,,,0,,
