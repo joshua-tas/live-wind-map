@@ -9679,6 +9679,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-31T06:12:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,17,22.6,191
 2026-12-31T06:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,23.8,30.9,187
 2026-12-31T06:13:49Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,15.1,17.3,253
+2026-12-31T06:15:00Z,bom_tide,561063,Marmong Point water level,-32.97742,151.6194,0.31,,
+2026-12-31T06:15:00Z,bom_tide,561070,Belmont water level,-33.04025,151.6537,0.31,,
+2026-12-31T06:15:00Z,bom_tide,561090,Swansea Channel water level,-33.08679,151.64087,0.31,,
 2026-12-31T06:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,26,32,194
 2026-12-31T06:15:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,22,24,212
 2026-12-31T06:15:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,21.8,26.6,170
@@ -9692,8 +9695,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-31T06:17:40Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,14.0,18.9,236
 2026-12-31T06:18:00Z,bom,94977,Hartz Mountain (Keoghs Pimple),-43.2006,146.7683,19,28,292.5
 2026-12-31T06:18:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,15,21,247.5
+2026-12-31T06:18:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,22.3,27.1,176
 2026-12-31T06:18:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,20.4,25,181
+2026-12-31T06:18:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,10,21.4,227
+2026-12-31T06:18:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,29.1,33.8,207
 2026-12-31T06:18:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,12,21.1,177
+2026-12-31T06:18:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,20,25.8,183
+2026-12-31T06:18:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,16.9,21.4,192
+2026-12-31T06:18:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,24.7,31.4,194
 2026-12-31T06:19:43Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,14.0,18.4,242
 2026-12-31T06:19:57Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,23,25,205
 2026-12-31T06:20:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,7.2,9.6,124
@@ -9737,8 +9746,10 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-31T06:21:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,24.2,29.6,193
 2026-12-31T06:23:47Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,16.2,22.1,256
 2026-12-31T06:24:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,23.1,27.6,173
+2026-12-31T06:24:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,20.7,27.2,186
 2026-12-31T06:24:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,9.8,20.4,226
 2026-12-31T06:24:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,30,34.8,208
+2026-12-31T06:24:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.3,19.2,186
 2026-12-31T06:24:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,18.7,25.5,183
 2026-12-31T06:24:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,15.7,19.8,197
 2026-12-31T06:24:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,21.6,27.9,186
@@ -9866,10 +9877,55 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-31T06:30:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,12,15,299
 2026-12-31T06:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,11,14,327
 2026-12-31T06:30:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,19,23,187
+2026-12-31T06:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,15,23,225
 2026-12-31T06:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,18,23,222
+2026-12-31T06:30:00Z,rems_wind,rw634,Flinders (Lady Barron),-40.21141,148.24207,5,8,135
 2026-12-31T06:30:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,23,31,191
 2026-12-31T06:31:41Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,14.6,17.3,241
+2026-12-31T06:33:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,19,24.4,177
+2026-12-31T06:33:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,11.9,21.6,179
 2026-12-31T06:34:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,22,24,219
 2026-12-31T06:35:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,2.6,5.2,188
 2026-12-31T06:35:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,34,202
 2026-12-31T06:35:53Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,15.7,21.1,246
+2026-12-31T06:36:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,21.7,25.6,175
+2026-12-31T06:36:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,19.2,25.3,175
+2026-12-31T06:36:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,14.5,25.2,238
+2026-12-31T06:36:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,27.8,32.4,203
+2026-12-31T06:36:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,12.6,19.7,182
+2026-12-31T06:36:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,17.6,25.3,182
+2026-12-31T06:36:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,16.2,21.7,194
+2026-12-31T06:36:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,24.1,30.5,187
+2026-12-31T06:39:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,1.7,4.3,342
+2026-12-31T06:40:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,8.4,11.3,114
+2026-12-31T06:40:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,23,25,207
+2026-12-31T06:40:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,5.4,11.3,123
+2026-12-31T06:40:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.21,,156
+2026-12-31T06:40:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.25,,123
+2026-12-31T06:40:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.44,,140
+2026-12-31T06:40:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.56,,151
+2026-12-31T06:40:00Z,rems_cur1,rc604,Tasman Bridge South,-42.8673,147.3469,0.86,,148
+2026-12-31T06:40:00Z,rems_cur1,rc619,Risdon,-42.8349,147.3267,0.62,,138
+2026-12-31T06:40:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.12,,190
+2026-12-31T06:40:00Z,rems_cur2,rc604,Tasman Bridge South,-42.8673,147.3469,0.09,,148
+2026-12-31T06:40:00Z,rems_cur2,rc619,Risdon,-42.8349,147.3267,0.17,,124
+2026-12-31T06:40:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.10,,158
+2026-12-31T06:40:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.11,,43
+2026-12-31T06:40:00Z,rems_tide,rt616,Low Head tide gauge,-41.0676,146.7979,3.16,3.14,
+2026-12-31T06:40:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,0.93,0.93,
+2026-12-31T06:40:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,15,18,309
+2026-12-31T06:40:00Z,rems_wind,rw602,Hobart Port Tower,-42.8831,147.3398,12,14,306
+2026-12-31T06:40:00Z,rems_wind,rw605,Burnie (TasPorts),-41.05531,145.91196,13,15,284
+2026-12-31T06:40:00Z,rems_wind,rw606,Devonport Fairway,-41.16551,146.336,13,14,342
+2026-12-31T06:40:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,14,15,306
+2026-12-31T06:40:00Z,rems_wind,rw608,Low Head,-41.0671,146.798,14,17,334
+2026-12-31T06:40:00Z,rems_wind,rw609,Port Admin (Bell Bay),-41.135,146.8696,13,17,342
+2026-12-31T06:40:00Z,rems_wind,rw610,Long Reach,-41.163,146.9192,18,21,351
+2026-12-31T06:40:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,12,15,326
+2026-12-31T06:40:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,15,17,297
+2026-12-31T06:40:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,11,13,15
+2026-12-31T06:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,13,14,295
+2026-12-31T06:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,11,15,329
+2026-12-31T06:40:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,17,24,187
+2026-12-31T06:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,21,28,212
+2026-12-31T06:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,33,211
