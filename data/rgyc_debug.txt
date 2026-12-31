@@ -1,1 +1,1 @@
-2026-12-31T07:31:07Z picture from 2026-12-31T07:30:48Z dial kn=[20.9] wedge=[180] gust=[26] min=[16]
+2026-12-31T07:49:00Z picture from 2026-12-31T07:48:48Z dial kn=[19.7] wedge=[181] gust=[2] min=[15] rejected by sanity check
