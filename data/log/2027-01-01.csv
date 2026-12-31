@@ -4757,6 +4757,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-31T21:05:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,13,14,244
 2026-12-31T21:06:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,13.6,17,229
 2026-12-31T21:06:29Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,4.3,7.6,312
+2026-12-31T21:07:00Z,bom,95936,Melbourne (Olympic Park),-37.8255,144.9816,0,0,
 2026-12-31T21:07:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,0.9,3.5,35
 2026-12-31T21:08:00Z,bom,94962,Maatsuyker Island Lighthouse,-43.6578,146.2711,29,38,292.5
 2026-12-31T21:08:29Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,4.3,5.9,319
@@ -4802,7 +4803,16 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-31T21:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,12,15,271
 2026-12-31T21:10:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,16,20,240
 2026-12-31T21:10:29Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,3.2,7.0,288
+2026-12-31T21:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,13.1,19.2,227
+2026-12-31T21:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,13.5,16.9,231
+2026-12-31T21:12:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,5.1,11.5,219
+2026-12-31T21:12:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,12.3,15,230
+2026-12-31T21:12:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,6,12.3,213
+2026-12-31T21:12:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11.5,15.9,221
+2026-12-31T21:12:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,11.7,15.1,242
+2026-12-31T21:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,11.1,15.1,246
 2026-12-31T21:15:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,4.3,9.6,275
 2026-12-31T21:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,19,23,229
 2026-12-31T21:15:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,15,16,252
 2026-12-31T21:15:48Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,10.9,13,260
+2026-12-31T21:18:23Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,5.9,7.6,251
