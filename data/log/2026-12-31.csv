@@ -13379,6 +13379,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-31T12:43:44Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,1.1,2.7,87
 2026-12-31T12:44:57Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,19,22,205
 2026-12-31T12:45:00Z,bom,95967,Cape Bruny,-43.4886,147.1444,19,29,292.5
+2026-12-31T12:45:00Z,bom_tide,561063,Marmong Point water level,-32.97742,151.6194,0.16,,
+2026-12-31T12:45:00Z,bom_tide,561070,Belmont water level,-33.04025,151.6537,0.17,,
+2026-12-31T12:45:00Z,bom_tide,561090,Swansea Channel water level,-33.08679,151.64087,0.08,,
 2026-12-31T12:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,21,26,234
 2026-12-31T12:45:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,13.2,16.6,211
 2026-12-31T12:45:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,16.5,21.2,217
