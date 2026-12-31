@@ -9370,7 +9370,25 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-31T05:40:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,9,15,340
 2026-12-31T05:40:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,20,24,184
 2026-12-31T05:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,14,298
+2026-12-31T05:40:00Z,rems_wind,rw634,Flinders (Lady Barron),-40.21141,148.24207,6,13,135
 2026-12-31T05:40:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,24,32,213
 2026-12-31T05:41:52Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,15.7,18.9,237
+2026-12-31T05:42:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,20.5,24.9,176
+2026-12-31T05:42:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,19.2,23.2,179
+2026-12-31T05:42:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,12.4,23.3,237
+2026-12-31T05:42:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,26.2,30.4,202
+2026-12-31T05:42:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,13.1,22.6,189
+2026-12-31T05:42:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,16.3,24,186
+2026-12-31T05:42:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,16.9,21.5,205
+2026-12-31T05:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,23.9,29,174
+2026-12-31T05:43:47Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,15.7,18.4,250
 2026-12-31T05:45:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.9,1.7,172
+2026-12-31T05:45:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,2.6,14.8,146
+2026-12-31T05:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,25,32,202
 2026-12-31T05:45:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,25,27,208
+2026-12-31T05:45:49Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,13.0,17.3,264
+2026-12-31T05:47:46Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,14.6,18.4,256
+2026-12-31T05:49:49Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,22.1,30,173
+2026-12-31T05:49:57Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,23,23,205
+2026-12-31T05:50:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,6.7,7.8,170
+2026-12-31T05:50:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,12.1,15.6,215
