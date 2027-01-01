@@ -12737,6 +12737,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T11:12:00Z,bom,94977,Hartz Mountain (Keoghs Pimple),-43.2006,146.7683,21,29,270
 2027-01-01T11:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,17,19.7,162
 2027-01-01T11:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,15,17.3,165
+2027-01-01T11:12:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,2.7,7.7,218
 2027-01-01T11:12:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,11,13.3,192
 2027-01-01T11:12:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,9.1,13.3,170
 2027-01-01T11:12:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,12.9,16.5,171
@@ -12796,6 +12797,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T11:20:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,14,18,196
 2027-01-01T11:21:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,15.2,18.9,158
 2027-01-01T11:21:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,14.6,17.7,165
+2027-01-01T11:21:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,3.3,8.5,220
 2027-01-01T11:21:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,10.5,13.2,183
 2027-01-01T11:21:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,7.8,12.4,176
 2027-01-01T11:21:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,9.1,14.6,165
@@ -12815,18 +12817,30 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T11:24:56Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,13,13,201
 2027-01-01T11:25:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,15,18,183
 2027-01-01T11:25:15Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,8.1,11.9,212
+2027-01-01T11:27:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,16.1,19,163
 2027-01-01T11:27:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,14.1,17,169
 2027-01-01T11:27:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,11,13.7,178
+2027-01-01T11:27:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,8.5,14.1,169
 2027-01-01T11:27:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11.3,15.2,168
 2027-01-01T11:27:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,11.7,14.1,188
+2027-01-01T11:27:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,6.4,9.5,144
 2027-01-01T11:27:19Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,8.6,14.0,225
 2027-01-01T11:29:56Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,13,15,195
 2027-01-01T11:30:00Z,bom,94619,Hobart Airport,-42.8333,147.5119,6,10,135
+2027-01-01T11:30:00Z,bom,94759,Terrey Hills,-33.6908,151.2253,3,5,180
+2027-01-01T11:30:00Z,bom,94766,Canterbury Racecourse,-33.9057,151.1134,7,9,157.5
+2027-01-01T11:30:00Z,bom,94767,Sydney Airport,-33.9465,151.1731,12,16,157.5
+2027-01-01T11:30:00Z,bom,94768,Sydney Observatory Hill,-33.8593,151.2048,8,,157.5
+2027-01-01T11:30:00Z,bom,94769,Fort Denison,-33.8551,151.2254,8,12,157.5
+2027-01-01T11:30:00Z,bom,94774,Newcastle Nobbys,-32.9184,151.7985,15,19,157.5
+2027-01-01T11:30:00Z,bom,94776,Williamtown,-32.7939,151.8364,8,11,157.5
+2027-01-01T11:30:00Z,bom,94780,Little Bay,-33.9829,151.2502,10,15,157.5
 2027-01-01T11:30:00Z,bom,94846,Aireys Inlet,-38.4583,144.0883,4,6,270
 2027-01-01T11:30:00Z,bom,94847,Point Wilson,-38.0958,144.5359,7,9,157.5
 2027-01-01T11:30:00Z,bom,94850,King Island Airport,-39.8804,143.8857,6,8,247.5
 2027-01-01T11:30:00Z,bom,94853,South Channel Island,-38.3065,144.8016,11,13,202.5
 2027-01-01T11:30:00Z,bom,94854,Avalon,-38.0288,144.4783,5,6,157.5
+2027-01-01T11:30:00Z,bom,94857,Geelong Racecourse,-38.1737,144.3766,1,3,157.5
 2027-01-01T11:30:00Z,bom,94863,She Oaks,-37.9075,144.1303,2,3,112.5
 2027-01-01T11:30:00Z,bom,94870,Moorabbin Airport,-37.98,145.0962,8,11,180
 2027-01-01T11:30:00Z,bom,94871,Frankston Beach,-38.148,145.1152,5,7,180
@@ -12848,6 +12862,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T11:30:00Z,bom,94983,Larapuna (Eddystone Point),-40.9928,148.3467,7,10,337.5
 2027-01-01T11:30:00Z,bom,94987,Friendly Beaches,-41.9953,148.2794,10,13,112.5
 2027-01-01T11:30:00Z,bom,94988,Dennes Point (Bruny Island),-43.0639,147.3567,15,19,247.5
+2027-01-01T11:30:00Z,bom,95752,Wattamolla,-34.1407,151.1185,16,22,157.5
+2027-01-01T11:30:00Z,bom,95756,Kurnell,-34.0039,151.2111,11,14,180
+2027-01-01T11:30:00Z,bom,95765,Sydney Olympic Park,-33.8338,151.0718,4,6,157.5
+2027-01-01T11:30:00Z,bom,95766,Sydney Harbour (Wedding Cake West),-33.8405,151.2643,11,15,180
+2027-01-01T11:30:00Z,bom,95767,Cooranbong,-33.0887,151.4636,0,0,
+2027-01-01T11:30:00Z,bom,95768,North Head,-33.8152,151.2986,12,17,157.5
+2027-01-01T11:30:00Z,bom,95770,Norah Head,-33.2814,151.5766,17,20,157.5
+2027-01-01T11:30:00Z,bom,95771,Cessnock Airport,-32.7914,151.3369,3,4,202.5
 2027-01-01T11:30:00Z,bom,95864,St Kilda Harbour RMYS,-37.864,144.9639,13,15,180
 2027-01-01T11:30:00Z,bom,95872,Fawkner Beacon,-37.9483,144.9269,14,16,180
 2027-01-01T11:30:00Z,bom,95936,Melbourne (Olympic Park),-37.8255,144.9816,5,9,180
@@ -12907,7 +12929,21 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T11:30:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,8,10,241
 2027-01-01T11:30:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,7,10,250
 2027-01-01T11:30:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,6,7,245
+2027-01-01T11:30:00Z,rems_wind,rw632,Stanley (TasPorts),-40.76617,145.29786,7,8,270
 2027-01-01T11:30:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,9,12,245
+2027-01-01T11:30:00Z,rems_wind,rw634,Flinders (Lady Barron),-40.21141,148.24207,17,21,270
 2027-01-01T11:30:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,14,17,192
+2027-01-01T11:33:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,15,18.4,158
+2027-01-01T11:33:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,14,17.3,169
+2027-01-01T11:33:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,3.1,6.9,213
+2027-01-01T11:33:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,10.8,13,183
+2027-01-01T11:33:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,7.3,11.2,170
+2027-01-01T11:33:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11.2,16.3,178
+2027-01-01T11:33:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,10.4,13.4,180
+2027-01-01T11:33:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,5.2,9.2,148
 2027-01-01T11:34:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,13,15,186
 2027-01-01T11:35:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,12,16,189
+2027-01-01T11:37:14Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,12.4,15.7,245
+2027-01-01T11:40:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,10,12,197
+2027-01-01T11:40:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,7,9,245
+2027-01-01T11:40:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,13,16,173
