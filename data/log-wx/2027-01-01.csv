@@ -322,5 +322,6 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2027-01-01T05:30:00Z,obs,95977,Grove,20.4,6,39,,,0,,
 2027-01-01T05:30:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),11.8,2.5,53,,,0,,
 2027-01-01T05:30:00Z,obs,95988,Maria Island,17.6,10,61,1014.4,,0,,
+2027-01-01T06:00:00Z,obs,94970,Hobart (Ellerslie Road),23.5,1.8,24,1013.9,,0,,
 2027-01-01T06:08:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.96
 2027-01-01T11:11:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.75
