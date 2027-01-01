@@ -1932,7 +1932,27 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T16:23:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,0.0,0.0,340
 2027-01-01T16:23:20Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,8.1,11.3,253
 2027-01-01T16:23:47Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,7.3,9,264
+2027-01-01T16:24:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,9.2,11.5,182
+2027-01-01T16:24:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,8.7,10.9,190
+2027-01-01T16:24:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,4.2,7.7,194
+2027-01-01T16:24:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,8.8,11,194
+2027-01-01T16:24:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,2.2,4.2,98
+2027-01-01T16:24:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,6.8,9.7,182
+2027-01-01T16:24:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,6.7,8.6,212
+2027-01-01T16:24:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,8.5,11.4,214
 2027-01-01T16:24:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,7,7,250
 2027-01-01T16:25:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,2,2,137
 2027-01-01T16:25:20Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,8.6,11.9,254
 2027-01-01T16:27:14Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,8.1,11.3,248
+2027-01-01T16:30:00Z,cwop,EW2108,South Lake Macquarie (CWOP EW2108),-33.13283,151.59,0.0,2.6,147
+2027-01-01T16:30:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,4.0,6.1,254
+2027-01-01T16:30:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,11,11,211
+2027-01-01T16:30:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,6.2,7.8,337
+2027-01-01T16:30:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.21,,7
+2027-01-01T16:30:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.45,,102
+2027-01-01T16:30:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.29,,358
+2027-01-01T16:30:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.15,,350
+2027-01-01T16:30:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.32,1.36,
+2027-01-01T16:30:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,11,12,305
+2027-01-01T16:30:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,14,16,323
+2027-01-01T16:30:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,3,4,143
