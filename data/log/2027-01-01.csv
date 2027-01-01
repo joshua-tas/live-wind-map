@@ -7822,6 +7822,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T02:30:00Z,bom,95985,Swan Island,-40.7292,148.125,15,22,292.5
 2027-01-01T02:30:00Z,bom,95986,Tasman Island,-43.2397,148.0025,15,27,202.5
 2027-01-01T02:30:00Z,bom,95988,Maria Island,-42.6621,148.0179,10,15,90
+2027-01-01T02:30:00Z,bom_tide,561063,Marmong Point water level,-32.97742,151.6194,0.31,,
+2027-01-01T02:30:00Z,bom_tide,561070,Belmont water level,-33.04025,151.6537,0.26,,
+2027-01-01T02:30:00Z,bom_tide,561090,Swansea Channel water level,-33.08679,151.64087,0.31,,
 2027-01-01T02:30:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,12.1,20.9,175
 2027-01-01T02:30:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,13,14,216
 2027-01-01T02:30:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,7.4,13.0,235
@@ -7894,6 +7897,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T02:38:30Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,18.4,24.3,228
 2027-01-01T02:39:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,10.8,13.6,173
 2027-01-01T02:39:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,10,12.4,183
+2027-01-01T02:39:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,8.1,11.2,248
 2027-01-01T02:39:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,10.5,12.6,194
 2027-01-01T02:39:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,10.1,16.8,155
 2027-01-01T02:39:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,11.3,16.3,169
@@ -8001,6 +8005,23 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T02:50:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,23,31,196
 2027-01-01T02:50:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,14,17,208
 2027-01-01T02:50:31Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,15.1,18.9,226
+2027-01-01T02:51:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,12.1,14.3,173
+2027-01-01T02:51:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,9.6,12.9,185
+2027-01-01T02:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,9.9,15.8,182
+2027-01-01T02:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,10.3,12.9,185
+2027-01-01T02:54:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,12.4,14.2,172
+2027-01-01T02:54:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,8.8,11.3,181
+2027-01-01T02:54:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,7.5,11.2,245
+2027-01-01T02:54:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,10.3,12.9,190
+2027-01-01T02:54:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,10.2,16,164
+2027-01-01T02:54:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,8.3,13.4,185
+2027-01-01T02:54:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,10.3,15.2,177
+2027-01-01T02:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,1.8,4.5,229
+2027-01-01T02:54:32Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,18.4,23.8,245
 2027-01-01T02:54:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,13,15,206
 2027-01-01T02:55:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.9,8.7,160
 2027-01-01T02:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,13,16,203
+2027-01-01T02:56:31Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,17.8,21.1,246
+2027-01-01T03:00:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,15.5,20.9,163
+2027-01-01T03:00:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,11,12,208
+2027-01-01T03:00:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,12,16,194
