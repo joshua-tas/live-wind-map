@@ -3746,6 +3746,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T19:30:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,4,6,113
 2027-01-01T19:31:58Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,3.8,5.4,53
 2027-01-01T19:32:46Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,7.8,10,272
+2027-01-01T19:33:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,2.5,5,192
+2027-01-01T19:33:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,5.5,8.4,256
+2027-01-01T19:33:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,7.3,9.8,235
 2027-01-01T19:33:54Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,3.8,5.4,60
 2027-01-01T19:34:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,2,3,113
 2027-01-01T19:35:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,4,5,88
@@ -3760,6 +3763,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T19:36:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,6.6,8.6,227
 2027-01-01T19:37:58Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,3.8,4.9,72
 2027-01-01T19:39:00Z,cwop,GW3249,Devonport (CWOP GW3249),-41.1795,146.324,0.0,0.0,340
+2027-01-01T19:39:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,7.7,10,250
+2027-01-01T19:39:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,6.4,9,226
+2027-01-01T19:39:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,3.1,5.3,182
+2027-01-01T19:39:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,5.2,7.9,288
+2027-01-01T19:39:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,6,8.2,247
+2027-01-01T19:39:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,6.7,10.4,261
+2027-01-01T19:39:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,7.7,9.9,270
+2027-01-01T19:39:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,6.4,8.3,235
 2027-01-01T19:39:48Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,3,5,100
 2027-01-01T19:39:52Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,4.3,5.4,71
 2027-01-01T19:40:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,4.6,8.7,263
@@ -3794,3 +3805,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T19:40:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,14,249
 2027-01-01T19:40:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,3,5,113
 2027-01-01T19:41:58Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,4.3,5.9,57
+2027-01-01T19:45:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.0,0.0,163
+2027-01-01T19:45:00Z,cwop,EW2108,South Lake Macquarie (CWOP EW2108),-33.13283,151.59,1.7,5.2,157
+2027-01-01T19:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,4,5,105
+2027-01-01T19:45:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,3,3,137
