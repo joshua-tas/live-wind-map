@@ -171,7 +171,7 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2027-01-01T22:00:00Z,obs,95977,Grove,16.4,6.8,53,,,0,,
 2027-01-01T22:00:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),7.4,2.5,71,,,0,,
 2027-01-01T22:00:00Z,obs,95988,Maria Island,15.9,6.1,52,1018.7,,0,,
-2027-01-01T22:30:00Z,obs,94619,Hobart Airport,17.4,5.4,45,1018.5,0,0,,
+2027-01-01T22:30:00Z,obs,94619,Hobart Airport,17.4,5.4,45,1018.5,,0,,
 2027-01-01T22:30:00Z,obs,94951,Dunalley,17.9,10.3,61,1018.6,,0,,
 2027-01-01T22:30:00Z,obs,94964,Bushy Park,17.4,5.7,46,,,0,,
 2027-01-01T22:30:00Z,obs,94970,Hobart (Ellerslie Road),18.1,4.7,41,1018.3,,0,,
@@ -181,6 +181,14 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2027-01-01T22:30:00Z,obs,95977,Grove,17.2,6.7,50,,,0,,
 2027-01-01T22:30:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),9.3,4.1,70,,,0,,
 2027-01-01T22:30:00Z,obs,95988,Maria Island,16.1,6.3,52,1018.4,,0,,
+2027-01-01T23:00:00Z,obs,94619,Hobart Airport,18.4,5.9,44,1018,0,0,,
+2027-01-01T23:00:00Z,obs,94964,Bushy Park,18.2,7,48,,,0,,
+2027-01-01T23:00:00Z,obs,94970,Hobart (Ellerslie Road),19.2,5.3,40,1017.8,,0,,
+2027-01-01T23:00:00Z,obs,95967,Cape Bruny,17.4,6.9,50,1017.6,,0,,
+2027-01-01T23:00:00Z,obs,95972,Campania,18.1,5.7,44,,,0,,
+2027-01-01T23:00:00Z,obs,95977,Grove,17.7,6.3,47,,,0,,
+2027-01-01T23:00:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),10,4.2,67,,,0,,
+2027-01-01T23:00:00Z,obs,95988,Maria Island,16.4,6.5,52,1018.1,,0,,
 2027-01-02T01:27:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.51
 2027-01-02T07:39:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.93
 2027-01-02T11:28:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.84
