@@ -1,1 +1,1 @@
-2027-01-01T03:35:30Z image download failed
+2027-01-01T03:53:32Z picture from 2027-01-01T03:52:48Z dial kn=[7.5] wedge=[153] gust=[12] min=[4]
