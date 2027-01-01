@@ -4398,6 +4398,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T20:48:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,3.6,5.9,281
 2027-01-01T20:48:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,6.3,7.2,273
 2027-01-01T20:48:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,6.4,10.2,263
+2027-01-01T20:48:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,8.1,9.9,272
 2027-01-01T20:48:01Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,4.9,7.0,26
 2027-01-01T20:49:58Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,7.0,8.6,32
 2027-01-01T20:50:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,3.1,7.0,251
@@ -4441,9 +4442,54 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T20:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,5.9,10.2,258
 2027-01-01T20:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,8.4,10.3,272
 2027-01-01T20:51:52Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,7.0,8.6,39
+2027-01-01T20:54:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,8.3,13.2,182
+2027-01-01T20:54:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,6.3,9.4,276
+2027-01-01T20:54:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,5.8,7.5,272
+2027-01-01T20:54:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,5.4,7.5,270
 2027-01-01T20:54:28Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,5.4,8.1,41
 2027-01-01T20:54:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,2,4,180
 2027-01-01T20:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,4,7,70
 2027-01-01T20:55:55Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,4.9,8.1,49
+2027-01-01T20:57:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,6.5,9.2,252
+2027-01-01T20:57:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,7.5,10.4,185
+2027-01-01T20:57:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,2.3,4.4,241
+2027-01-01T20:57:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,5.8,9.2,275
+2027-01-01T20:57:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,2.4,5.1,280
+2027-01-01T20:57:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,5,6.1,277
+2027-01-01T20:57:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,5.4,7.7,285
+2027-01-01T20:57:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,7.7,10,271
 2027-01-01T20:57:46Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,9.5,11,269
 2027-01-01T20:57:59Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,4.3,5.9,10
+2027-01-01T20:59:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,4,4,137
+2027-01-01T21:00:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,2.9,6.1,251
+2027-01-01T21:00:00Z,lw,sh_singlehill,Single Hill,-42.8742,147.5018,9.7,13.0,311
+2027-01-01T21:00:00Z,rems_cur,rc603,Tasman Bridge North,-42.8629,147.3467,0.26,,157
+2027-01-01T21:00:00Z,rems_cur,rc604,Tasman Bridge South,-42.8673,147.3469,0.26,,131
+2027-01-01T21:00:00Z,rems_cur,rc619,Risdon,-42.8349,147.3267,0.51,,141
+2027-01-01T21:00:00Z,rems_cur1,rc603,Tasman Bridge North,-42.8629,147.3467,0.72,,144
+2027-01-01T21:00:00Z,rems_cur1,rc604,Tasman Bridge South,-42.8673,147.3469,0.67,,129
+2027-01-01T21:00:00Z,rems_cur1,rc619,Risdon,-42.8349,147.3267,0.61,,145
+2027-01-01T21:00:00Z,rems_cur2,rc603,Tasman Bridge North,-42.8629,147.3467,0.09,,177
+2027-01-01T21:00:00Z,rems_cur2,rc604,Tasman Bridge South,-42.8673,147.3469,0.17,,135
+2027-01-01T21:00:00Z,rems_cur2,rc619,Risdon,-42.8349,147.3267,0.33,,131
+2027-01-01T21:00:00Z,rems_cur3,rc603,Tasman Bridge North,-42.8629,147.3467,0.08,,200
+2027-01-01T21:00:00Z,rems_cur3,rc604,Tasman Bridge South,-42.8673,147.3469,0.18,,121
+2027-01-01T21:00:00Z,rems_tide,rt616,Low Head tide gauge,-41.0676,146.7979,3.30,3.40,
+2027-01-01T21:00:00Z,rems_tide,rt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.00,1.07,
+2027-01-01T21:00:00Z,rems_wind,rw601,Tasman Bridge North,-42.8658,147.3457,9,12,350
+2027-01-01T21:00:00Z,rems_wind,rw602,Hobart Port Tower,-42.8831,147.3398,10,11,343
+2027-01-01T21:00:00Z,rems_wind,rw605,Burnie (TasPorts),-41.05531,145.91196,16,16,315
+2027-01-01T21:00:00Z,rems_wind,rw606,Devonport Fairway,-41.16551,146.336,3,3,203
+2027-01-01T21:00:00Z,rems_wind,rw607,Tasman Bridge South,-42.866,147.3475,10,12,338
+2027-01-01T21:00:00Z,rems_wind,rw608,Low Head,-41.0671,146.798,4,5,208
+2027-01-01T21:00:00Z,rems_wind,rw609,Port Admin (Bell Bay),-41.135,146.8696,3,4,189
+2027-01-01T21:00:00Z,rems_wind,rw610,Long Reach,-41.163,146.9192,1,2,21
+2027-01-01T21:00:00Z,rems_wind,rw611,Berth 6 (Bell Bay),-41.1418,146.8547,1,1,228
+2027-01-01T21:00:00Z,rems_wind,rw612,Hobart Beacon (Newtown),-42.8432,147.3312,11,12,342
+2027-01-01T21:00:00Z,rems_wind,rw613,John Garrow Light,-42.9162,147.3682,2,2,221
+2027-01-01T21:00:00Z,rems_wind,rw625,Devonport Berth 1E,-41.17888,146.36557,3,3,163
+2027-01-01T21:00:00Z,rems_wind,rw626,Devonport Berth 3W,-41.18469,146.36222,3,3,132
+2027-01-01T21:00:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,14,22,248
+2027-01-01T21:00:01Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,4.3,5.4,18
+2027-01-01T21:00:10Z,lw,lw_2007,Sandringham YC,-37.945,144.995,2,6,84
+2027-01-01T21:01:55Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,5.4,7.0,25
