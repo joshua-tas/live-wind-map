@@ -1,1 +1,1 @@
-2027-01-01T09:43:34Z picture from 2027-01-01T09:42:48Z dial kn=[11.3] wedge=[165] gust=[14] min=[9]
+2027-01-01T09:58:40Z picture from 2027-01-01T09:57:47Z dial kn=[11.4] wedge=[164] gust=[14] min=[8]
