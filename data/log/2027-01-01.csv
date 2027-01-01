@@ -13649,6 +13649,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T12:54:59Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,8,10,169
 2027-01-01T12:55:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,11,14,176
 2027-01-01T12:55:21Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,7.0,10.3,267
+2027-01-01T12:57:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,9.6,12.2,155
 2027-01-01T12:57:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,3.4,7.4,227
+2027-01-01T12:57:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,4.6,8.6,167
+2027-01-01T12:57:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,9.1,12,171
 2027-01-01T12:57:19Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,12.4,20.0,279
 2027-01-01T12:59:19Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,15.1,18.4,259
