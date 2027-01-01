@@ -1,5 +1,5 @@
 time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,rain_since_9am_mm,sea_temp_c,tide_m
-2027-01-01T14:00:00Z,obs,94619,Hobart Airport,13.9,4.8,54,1018.4,0,0,,
+2027-01-01T14:00:00Z,obs,94619,Hobart Airport,13.9,4.8,54,1018.4,,0,,
 2027-01-01T14:00:00Z,obs,94951,Dunalley,13.3,8.2,71,1018.5,,0,,
 2027-01-01T14:00:00Z,obs,94964,Bushy Park,10.4,5.6,72,,,0,,
 2027-01-01T14:00:00Z,obs,94970,Hobart (Ellerslie Road),14.6,3.1,46,1018.2,,0,,
