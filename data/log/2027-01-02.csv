@@ -1813,6 +1813,11 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T16:06:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,9.1,10.6,219
 2027-01-01T16:07:20Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,5.4,8.1,256
 2027-01-01T16:07:47Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,7.9,10,237
+2027-01-01T16:08:00Z,bom,94977,Hartz Mountain (Keoghs Pimple),-43.2006,146.7683,24,29,292.5
+2027-01-01T16:09:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,8.1,10.1,181
+2027-01-01T16:09:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,10.4,14.1,190
+2027-01-01T16:09:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,7.6,10.5,188
+2027-01-01T16:09:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,8.1,10.3,227
 2027-01-01T16:09:16Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,6.5,10.8,268
 2027-01-01T16:10:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,3.9,11.3,239
 2027-01-01T16:10:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,1,2,187
@@ -1847,3 +1852,16 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-01T16:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,10,13,261
 2027-01-01T16:10:02Z,lw,lw_2007,Sandringham YC,-37.945,144.995,2,3,12
 2027-01-01T16:11:20Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,5.9,7.6,256
+2027-01-01T16:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,10.5,12.2,200
+2027-01-01T16:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,8.3,10.1,181
+2027-01-01T16:12:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,4.7,7.5,191
+2027-01-01T16:12:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,10.7,12.7,182
+2027-01-01T16:12:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,3.5,7.3,16
+2027-01-01T16:12:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,8.3,11.1,195
+2027-01-01T16:12:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,7.9,9.9,224
+2027-01-01T16:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,9.2,10.7,217
+2027-01-01T16:13:16Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,5.4,7.0,253
+2027-01-01T16:14:56Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,2,3,285
+2027-01-01T16:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,3,5,82
+2027-01-01T16:15:16Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,5.9,7.6,260
+2027-01-01T16:17:20Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,5.4,8.6,257
