@@ -43,6 +43,7 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2027-01-02T16:00:00Z,obs,94951,Dunalley,15.7,10.7,72,1012.4,,0,,
 2027-01-02T16:00:00Z,obs,94964,Bushy Park,15.4,8.4,63,,,0,,
 2027-01-02T16:00:00Z,obs,94970,Hobart (Ellerslie Road),15.3,7.3,59,1012.3,,0,,
+2027-01-02T16:00:00Z,obs,94988,Dennes Point (Bruny Island),15.8,8.3,62,1012.4,,0,,
 2027-01-02T16:00:00Z,obs,95967,Cape Bruny,14.6,8.8,68,1011.4,,0,,
 2027-01-02T16:00:00Z,obs,95972,Campania,15.3,7.8,61,,,0,,
 2027-01-02T16:00:00Z,obs,95977,Grove,15.1,8.1,63,,,0,,
