@@ -363,7 +363,7 @@ time_utc,kind,id,name,temp_c,dewpoint_c,humidity_pct,pressure_hpa,cloud_oktas,ra
 2027-01-02T07:30:00Z,obs,95979,Kunanyi / Mount Wellington (1270 m),11.2,4.7,64,,,0,,
 2027-01-02T07:30:00Z,obs,95988,Maria Island,20.6,12.8,61,1012.2,,0,,
 2027-01-02T07:39:00Z,tide,TAS_TP003,Hobart (BOM tide table),,,,,,,,0.93
-2027-01-02T08:00:00Z,obs,94619,Hobart Airport,19.3,8.9,51,1013.1,0,0,,
+2027-01-02T08:00:00Z,obs,94619,Hobart Airport,19.3,8.9,51,1013.1,,0,,
 2027-01-02T08:00:00Z,obs,94951,Dunalley,19.5,15.8,79,1013.2,,0,,
 2027-01-02T08:00:00Z,obs,94964,Bushy Park,19.6,7.7,46,,,0,,
 2027-01-02T08:00:00Z,obs,94970,Hobart (Ellerslie Road),18.2,9.5,57,1013.4,,0,,
