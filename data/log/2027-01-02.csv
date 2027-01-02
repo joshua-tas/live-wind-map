@@ -11877,6 +11877,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-02T10:04:58Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,13,16,179
 2027-01-02T10:05:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,16,19,198
 2027-01-02T10:05:45Z,rgyc,beacon10,RGYC No.10 Beacon,-38.12328,144.40202,10.8,14,165
+2027-01-02T10:06:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,4.6,9.6,218
+2027-01-02T10:06:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,15.1,17.8,189
 2027-01-02T10:06:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,8.8,13.4,163
 2027-01-02T10:06:03Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,13.5,17.8,256
 2027-01-02T10:07:00Z,bom,94983,Larapuna (Eddystone Point),-40.9928,148.3467,15,25,292.5
@@ -11921,6 +11923,17 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-02T10:10:00Z,rems_wind,rw629,King Island (Grassy),-40.06523,144.06119,12,16,237
 2027-01-02T10:10:00Z,rems_wind,rw633,Burnie Breakwall,-41.0513,145.92131,13,17,260
 2027-01-02T10:10:04Z,lw,lw_2007,Sandringham YC,-37.945,144.995,15,18,192
+2027-01-02T10:12:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,18.1,21.6,164
+2027-01-02T10:12:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,14.8,17.7,161
+2027-01-02T10:12:00Z,pv,pv_hovell,Hovell Pile,-38.3271,144.8987,4.6,9.8,214
+2027-01-02T10:12:00Z,pv,pv_lonsdale,Point Lonsdale,-38.2919,144.6139,15.1,17.4,190
+2027-01-02T10:12:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,8.6,15.8,182
+2027-01-02T10:12:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,14.3,20.2,171
+2027-01-02T10:12:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,12.2,15.8,186
+2027-01-02T10:12:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,7.9,11.9,159
 2027-01-02T10:12:02Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,10.8,15.7,276
+2027-01-02T10:13:59Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,10.8,14.6,277
 2027-01-02T10:15:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,14,17,182
 2027-01-02T10:15:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,14,14,180
+2027-01-02T10:16:06Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,10.8,15.7,274
+2027-01-02T10:17:55Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,13.0,18.4,269
