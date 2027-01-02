@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "kn": 2.9,
-  "dir": 73,
-  "gust": 4,
-  "min": 2,
-  "time": "2027-01-01T23:49:45Z",
-  "source": "boxes"
+  "kn": 1.0,
+  "dir": 77,
+  "gust": 3,
+  "min": 0,
+  "time": "2027-01-02T00:09:44Z",
+  "source": "dial"
 }
