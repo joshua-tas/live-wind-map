@@ -13447,7 +13447,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-02T12:51:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,4,6.4,118
 2027-01-02T12:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,8,9.5,107
 2027-01-02T12:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,6.3,9.2,111
+2027-01-02T12:52:00Z,bom,95985,Swan Island,-40.7292,148.125,21,32,270
 2027-01-02T12:52:01Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,8.1,11.3,296
+2027-01-02T12:53:00Z,bom,95958,Scotts Peak Dam,-43.0425,146.2722,23,29,315
 2027-01-02T12:53:59Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,7.6,11.3,306
 2027-01-02T12:54:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,8.9,10.4,90
 2027-01-02T12:54:00Z,pv,pv_fawkner,Fawkner Beacon (Ports Victoria),-37.95,144.93,7.4,9.1,130
@@ -13457,6 +13459,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-02T12:54:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,8.2,9.5,108
 2027-01-02T12:54:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,7.9,11.6,117
 2027-01-02T12:54:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,3.1,4.4,123
+2027-01-02T12:56:00Z,bom,94983,Larapuna (Eddystone Point),-40.9928,148.3467,19,32,292.5
 2027-01-02T12:56:01Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,7.6,10.8,305
 2027-01-02T12:57:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.895,147.2358,39,51,247.5
 2027-01-02T12:57:00Z,pv,pv_breakwater,Breakwater Pier (Williamstown),-37.8639,144.9021,8.6,10.2,97
