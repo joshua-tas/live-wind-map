@@ -13450,6 +13450,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-02T12:51:00Z,pv,pv_southwharf,South Wharf,-37.8203,144.9183,4,6.4,118
 2027-01-02T12:51:00Z,pv,pv_vts,Melbourne VTS,-37.8228,144.9083,8,9.5,107
 2027-01-02T12:51:00Z,pv,pv_webb,Webb Dock,-37.8433,144.9061,6.3,9.2,111
+2027-01-02T12:51:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,2.8,4.1,120
 2027-01-02T12:52:00Z,bom,95985,Swan Island,-40.7292,148.125,21,32,270
 2027-01-02T12:52:01Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,8.1,11.3,296
 2027-01-02T12:53:00Z,bom,95958,Scotts Peak Dam,-43.0425,146.2722,23,29,315
