@@ -13384,6 +13384,9 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2027-01-02T12:42:00Z,pv,pv_wilsonspit,Geelong (Wilson Spit),-38.1122,144.5042,3.3,4.8,130
 2027-01-02T12:42:03Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,8.6,13.5,278
 2027-01-02T12:43:57Z,holfuy,holfuy_617,Mary Ann Bay,-42.97635,147.39341,6.5,9.2,291
+2027-01-02T12:45:00Z,bom_tide,561063,Marmong Point water level,-32.97742,151.6194,0.09,,
+2027-01-02T12:45:00Z,bom_tide,561070,Belmont water level,-33.04025,151.6537,0.09,,
+2027-01-02T12:45:00Z,bom_tide,561090,Swansea Channel water level,-33.08679,151.64087,-0.13,,
 2027-01-02T12:45:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,0.9,2.6,288
 2027-01-02T12:45:00Z,lw,lw_2007,Sandringham YC,-37.945,144.995,5,6,108
 2027-01-02T12:45:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,2,2,175
