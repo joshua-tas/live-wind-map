@@ -1,0 +1,6 @@
+time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
+2027-01-02T13:00:00Z,cwop,DW5330,Sydney city (CWOP DW5330),-33.87083,151.2205,2.6,4.3,281
+2027-01-02T13:00:00Z,cwop,EW2958,Lovely Banks (CWOP EW2958),-38.06917,144.32717,0.0,1.7,271
+2027-01-02T13:00:00Z,lw,ffwx_crackneck,Crackneck Lookout,-33.394327,151.482946,4.2,10.4,10
+2027-01-02T13:00:00Z,lw,lw_2011,Black Rock YC (BRYC),-37.969,145.01,2,3,146
+2027-01-02T13:00:03Z,lw,lw_2007,Sandringham YC,-37.945,144.995,5,8,112
